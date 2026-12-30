@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtemp } from 'node:fs/promises'
+import { mkdir, mkdtemp } from 'node:fs/promises'
 import { setTimeout as delay } from 'node:timers/promises'
 import { simulator } from '../tools/simulator.mjs'
 import { identity } from '../identity.mjs'
@@ -13,6 +13,7 @@ test('client limits its window, checks each acknowledgement, drains errors and r
   timeout:30000,
   skip:process.platform !== 'linux' ? 'The SDK simulator requires Linux or WSL.' : false
 }, async t=>{
+  await mkdir('.cache',{recursive:true})
   const sim=await simulator()
   t.after(sim.close)
   const machine=await identity(sim.env)
