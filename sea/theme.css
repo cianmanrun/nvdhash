@@ -30,7 +30,7 @@ body #nav.nav .mark{
 #nav :focus-visible,.landing :focus-visible,.voyage-rail :focus-visible{outline-color:var(--bone)}
 .sea-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .voyage{position:relative;isolation:isolate;display:flow-root}
-.ocean{position:fixed;inset:0;z-index:-1;pointer-events:none;background:#3d3458 url(wide.jpg) center/100% 100% no-repeat}
+.ocean{position:fixed;inset:0;z-index:-1;pointer-events:none;background:#3d3458 url(wide-bfa8a1ab4cda.webp) center/100% 100% no-repeat}
 .ocean canvas{width:100%;height:100%;display:block;opacity:0;transition:opacity .45s}
 .ocean.ready canvas{opacity:1}
 .landing{
@@ -157,7 +157,7 @@ body #nav.nav .mark{
  .caption p{max-width:56ch}
 }
 @media(max-aspect-ratio:92/100){
- .ocean{background-image:url(tall.jpg)}
+ .ocean{background-image:url(tall-664d4e49ef88.webp)}
  .cargo{--size:clamp(26px,7vw,62px)}
  .cargo:nth-child(1){--x:11%;--y:40%;--size:10vw}
  .cargo:nth-child(2){--x:9%;--y:26%}

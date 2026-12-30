@@ -8,7 +8,7 @@ export function mountOcean(root) {
   const chapters = [...root.querySelectorAll('.landing,.chapter')]
   const stops = [0, .2, .4, .6, .79, 1]
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
-  let anchors, p = 0, last = -1, raf = 0, footerTop = Infinity, fallback = false
+  let anchors, p = 0, last = -1, raf = 0, footerTop = Infinity, fallback = true
 
   const step = chapters.map((el, i) => {
     const btn = document.createElement('button')
@@ -100,12 +100,17 @@ export function mountOcean(root) {
   }
   canvas.addEventListener('webglcontextlost',onError,{signal})
   const words = q('h1').textContent.split(' ')
-  import('./scene.js').then(({start}) => {
+  import('./scene-ecf38a385f98.js').then(({start}) => {
     if (signal.aborted) return
     return start(canvas, {
       signal, progress: () => p, paused: () => scrollY >= footerTop,
       lines: tall => (tall ? [words.slice(0,2),words.slice(2,4),words.slice(4)] : [words.slice(0,3),words.slice(3)]).map(l => l.join(' ')),
-      onFrame: (_,n) => { if(n===1 && !fallback) ocean.classList.add('ready') },
+      onFrame: (_,n) => { if(n===1) {
+        fallback = false
+        ocean.classList.add('ready')
+        ocean.classList.remove('still')
+        ocean.style.backgroundImage = ''
+      } },
       onError
     })
   }).catch(onError)
