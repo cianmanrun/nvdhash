@@ -1,4 +1,4 @@
-import { S, t, esc, views, pv, link, marketValue, move } from '../ui.js'
+import { cfg, S, t, esc, views, pv, link, marketValue, move } from '../ui.js'
 import { mountOcean } from '../../sea/tour.js'
 
 const LABS = [['qwen', 'Qwen'], ['deepseek', 'DeepSeek'], ['mistral', 'Mistral'], ['huggingface', 'SmolLM'], ['granite', 'Granite'], ['phi', 'Phi'], ['olmo', 'OLMo']]
@@ -34,7 +34,7 @@ export default async function () {
     <div class="block"><i><img src="img/labs/${k}.png" alt="${n}"></i><i></i><i></i><i></i><i></i><i></i></div>
     <span>${n} · ${t(P + 'labs')}</span></div>`).join('')}</div>
   <h1 class="sea-sr" data-l="fixed">${t(P + 'h')}</h1>
-  <div class="caption"><p>${t(P + 'p')}</p>
+  <div class="caption"><p>${t(P + 'p')}</p>${cfg.pages || !cfg.platform ? '<small>Public inference available in AI Lab · Sealed launches offline</small>' : ''}
   <div>${link('/launch', t(P + 'cta.launch'), 'buy')}${link('/market', t(P + 'cta.trade'), 'ghost')}</div></div>
 </section>
 <section class="chapter steps"><header><h2>${t(P + 'steps.h')}</h2><p>${t(P + 'steps.p')}</p></header><ol>${t(P + 'steps.list').map(([a, p, v], i) => `<li style="--i:${i}"><b>${v}</b><h3>${a}</h3><p>${p}</p></li>`).join('')}</ol></section>
@@ -49,7 +49,7 @@ export default async function () {
   <h3>${t('launch.cls.cpu.t')}</h3>
   <ol class="chain">${t(P + 'cert.chain').map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>
   <h3>${t('launch.cls.gpu.t')}</h3><p class="note">${t('launch.cls.gpu.d')}</p></div></section>
-<section class="chapter tests"><div><h2>${t(P + 'test.h')}</h2><p>${t(P + 'test.p')}</p><dl>${t(P + 'test.rows').map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>${link('/docs/evaluation', t(P + 'test.more'), 'tx')}</div></section>
+<section class="chapter tests"><div><h2>${t(P + 'test.h')}</h2><p>${t(P + 'test.p')}</p><dl>${t(P + 'test.rows').map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>${link('/lab', 'Run Qwen and verify a reply', 'buy')} ${link('/docs/evaluation', t(P + 'test.more'), 'tx')}</div></section>
 <section class="harbour"><h2>${t(P + 'end.h')}</h2>${link('/docs', t(P + 'end.go'), 'buy')}</section></div>`
 
   return { html, mount: mountOcean, title: t('title.home') }

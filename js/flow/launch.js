@@ -15,6 +15,7 @@ const prepaid = ({ prepay, prepayLamports }) => {
 }
 
 export function watchPending(root) {
+  if (cfg.pages) return { refresh() {}, off() {} }
   const box = $('[data-pending]', root)
   let ac, close, disposed
   async function refresh(focus = false) {
@@ -70,7 +71,7 @@ export function summary(root, items) {
   let timer, last, fetchPrice, quote
   const render = value => {
     quote = value
-    price.textContent = '≈ ' + sol(value?.cost ?? COST)
+    price.textContent = items.length ? '≈ ' + sol(value?.cost ?? COST) : '—'
     const prepay = $('[data-prepay]', root)
     if (prepay) prepay.textContent = value ? prepaid(value) : '—'
     $('[data-total]', root).textContent = value ? '≈ ' + sol(value.total) : '—'
@@ -82,7 +83,7 @@ export function summary(root, items) {
     clearTimeout(timer)
     render(null)
     fetchPrice = null
-    if (!params || buy && !/^(0|[1-9]\d{0,10})(\.\d{1,9})?$/.test(buy)) return
+    if (!items.length || !params || buy && !/^(0|[1-9]\d{0,10})(\.\d{1,9})?$/.test(buy)) return
     let request
     const read = () => request ||= estimate(params, buy, owner, { signal, fileBytes, draft: cfg.draft }).then(value => {
       if (fetchPrice === read && !signal.aborted) { render(value); return value }
@@ -92,7 +93,7 @@ export function summary(root, items) {
     else timer = setTimeout(read, 250)
   }
   const resume = async (pick, selected) => {
-    if (!cfg.draft && A.on && pick.info)
+    if (items.length && !cfg.draft && A.on && pick.info)
       return resumeForm(items.filter(m => machineClass(m) === selected), A.address, pick).catch(() => null)
   }
   return { update, resume, render, price: () => quote || fetchPrice?.(), off: () => { clearTimeout(timer); ac.abort() } }

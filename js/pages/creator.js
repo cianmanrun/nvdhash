@@ -76,6 +76,10 @@ export default async function () {
         if (cfg.draft) $('[data-connect]', box).onclick = () => { state = null; load() }
         return
       }
+      if (cfg.pages) {
+        box.innerHTML = blank('<p>Wallet connected. Creator positions and fee claims require the active launch service.</p>')
+        return
+      }
       stop = new AbortController()
       const { signal } = stop, current = () => !signal.aborted && (cfg.draft || A.on && A.address === owner)
       box.innerHTML = blank('<p aria-busy="true">…</p>')

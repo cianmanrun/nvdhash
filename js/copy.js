@@ -1,7 +1,7 @@
 // 全站的字都在这里。同一样东西只用一个叫法：encrypted balance 加密余额、owner view 本人视角、chain view 链上视角、relayer 代发方
 export const copy = {
   en: {
-    nav: { creator: 'Creator', market: 'Market', launch: 'Launch', ask: 'Ask', trade: 'Trade', orders: 'Orders', balance: 'Balance', docs: 'Docs', search: 'Search', connect: 'Connect wallet', menu: 'Menu' },
+    nav: { lab: 'AI Lab', creator: 'Creator', market: 'Market', launch: 'Launch', ask: 'Ask', trade: 'Trade', orders: 'Orders', balance: 'Balance', docs: 'Docs', search: 'Search', connect: 'Connect wallet', menu: 'Menu' },
     view: { owner: 'Creator view', chain: 'Public view', hidden: 'Not recorded on chain' },
     title: { model: '{s} · Tensum', creator: 'Creator · Tensum', models: 'Market · Tensum', launch: 'Launch · Tensum', ask: 'Ask · Tensum', home: 'Tensum · Launchpad for AI models with sealed weights', trade: '{s} · Tensum', orders: 'Orders · Tensum', balance: 'Balance · Tensum', docs: 'Docs · Tensum' },
     hero: { h: 'Private trading on Solana', p: 'Deposits become an encrypted balance. Orders execute from the Tensum program, and the chain records the trade without the trader.', buy: 'Buy', wallet: 'Wallet', after: 'Balance after', amount: 'Amount', go: 'Review order' },

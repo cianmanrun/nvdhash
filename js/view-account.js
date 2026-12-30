@@ -18,17 +18,24 @@ let stop, session, request = 0
 export const activeWallet = () => session
 async function attach(w, silent) {
   const id = ++request
-  const { accounts } = await w.provider.features['standard:connect'].connect(silent ? { silent: true } : undefined)
+  let timer
+  const {accounts = []} = await Promise.race([
+    w.provider.features['standard:connect'].connect(silent ? { silent: true } : undefined),
+    new Promise((_, reject) => { timer = setTimeout(() => reject(Object.assign(Error('Wallet timed out'), {code:'WALLET'})), silent ? 6000 : 60000) })
+  ]).finally(() => clearTimeout(timer))
   if (id !== request) return
-  const a = accounts.find((x) => x.chains.includes('solana:mainnet') && /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(x.address))
+  const a = accounts.find((x) => x.chains?.includes('solana:mainnet') && /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(x.address))
   if (!a) throw Object.assign(Error('NETWORK'), { code: 'NETWORK' })
   stop?.()
   stop = w.provider.features['standard:events']?.on('change', ({ accounts: L }) => {
-    if (L && !L.some(x => x.address === A.address && x.chains.includes('solana:mainnet'))) disconnect()
+    if (L && !L.some(x => x.address === A.address && x.chains?.includes('solana:mainnet'))) disconnect()
   })
   session = { provider: w.provider, account: a }
-  Object.assign(A, empty(), { on: true, address: a.address, wallet: w.name }); save('selora.wallet', w.name); say()
+  Object.assign(A, empty(), { on: true, address: a.address, wallet: w.name }); save('tensum.wallet', w.name); say()
 }
 export const connect = (w) => attach(w)
-export function disconnect() { ++request; stop?.(); stop = session = null; Object.assign(A, empty()); save('selora.wallet', ''); say() }
-export const resume = () => { const n = load('selora.wallet'), go = () => { const w = n && wallets().find((x) => x.found && x.name === n); if (w && !A.on && !request) attach(w, true).catch(() => {}) }; go(); setTimeout(go, 600) }
+export function disconnect() {
+  const provider = session?.provider
+  Promise.resolve().then(() => provider?.features?.['standard:disconnect']?.disconnect()).catch(() => {})
+  ++request; stop?.(); stop = session = null; Object.assign(A, empty()); save('tensum.wallet', ''); say() }
+export const resume = () => { const n = load('tensum.wallet'), go = () => { const w = n && wallets().find((x) => x.found && x.name === n); if (w && !A.on && !request) attach(w, true).catch(() => {}) }; go(); setTimeout(go, 600) }
