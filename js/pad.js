@@ -12,26 +12,77 @@ async function json(url, missing) {
   return null
 }
 const mintOK = (s) => /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(s) || cfg.draft && /^d[1-9]\d?$/.test(s)
-let token = null
-export const official = () => cfg.draft ? null : token
-function applyOfficial(data) {
-  const m = data?.official
-  if (cfg.draft || m?.kind !== 'official' || typeof m.mint !== 'string' || typeof data.ca !== 'string' || !mintOK(m.mint) || !mintOK(data.ca) ||
-      !['pump.fun', 'PumpSwap'].includes(m.venue) || !m.name || !m.symbol) return
-  cfg.ca = data.ca
-  token = m
+let token=null, version=-1, sequence=-1
+export function official() {
+  if (cfg.draft) return null
+  return token || {mint:cfg.ca||'',name:'Tensum',symbol:'TENSUM',venue:'pump.fun'}
+}
+export function setCA(ca) {
+  if(cfg.draft || (ca && !mintOK(ca)) || (cfg.ca || '')===(ca || '')) return
+  cfg.ca=ca || null
+  token=null
   document.dispatchEvent(new Event('official'))
 }
-// 首页和文档等页面没有行情流。首次取得 CA 后，报价只由 Market 的快照和实时流更新。
-export function watchOfficial() {
-  if (cfg.draft || cfg.ca) return
-  async function poll() {
-    if (cfg.ca) return
-    const data = await json('/api/official')
-    if (!cfg.ca) applyOfficial(data)
-    if (!cfg.ca) setTimeout(poll, 10000)
+function applyOfficial(data) {
+  if(cfg.draft || !data)return
+  const m=data.official
+  if(cfg.liveCA) {
+    const rev=data.revision, seq=data.sequence
+    if(!Number.isSafeInteger(rev) || !Number.isSafeInteger(seq) || rev<version || (rev===version && seq<=sequence)) return
+    if(data.ca!==null && (!mintOK(data.ca) || data.ca!==m?.mint)) return
+    if(data.ca===null){
+      version=rev;sequence=seq;setCA(null);return
+    }
   }
-  setTimeout(poll, 10000)
+  if(m?.kind!=='official' || !mintOK(m.mint) || m.mint!==data.ca || !['pump.fun','PumpSwap'].includes(m.venue)) return
+  if(cfg.liveCA){version=data.revision;sequence=data.sequence}
+  cfg.ca=m.mint
+  token={...m,name:'Tensum',symbol:'TENSUM'}
+  document.dispatchEvent(new Event('official'))
+}
+export function watchOfficial(legacy){
+  if(cfg.draft)return
+  const base=(cfg.lab||'')+'/lab-api/official'
+  let source, fallback, legacyStarted=false, epoch=0
+  const refresh=async()=>{
+    if(document.hidden || !navigator.onLine)return
+    const data=await json(base)
+    applyOfficial(data)
+    if(cfg.pages && version<0 && !legacyStarted && legacy){
+      legacyStarted=true
+      legacy(mint=>{if(version<0)setCA(mint)})
+    }
+    return data
+  }
+  function stop(){
+    epoch++
+    source?.close()
+    source=null
+    clearInterval(fallback)
+  }
+  async function listen(){
+    stop()
+    const turn=epoch
+    if(document.hidden||!navigator.onLine)return
+    if(cfg.pages){
+      await refresh()
+      if(turn!==epoch)return
+      if(version<0){fallback=setInterval(listen,30000);return}
+    }else refresh()
+    if(window.EventSource) {
+      source=new EventSource(base+'/live')
+      source.addEventListener('official',event=>{
+        try { applyOfficial(JSON.parse(event.data)) } catch { refresh() }
+      })
+    }
+    fallback=setInterval(()=>{if(source?.readyState!==1)refresh()},1800)
+  }
+  document.addEventListener('visibilitychange',listen)
+  window.addEventListener('pageshow',e=>{if(e.persisted)listen()})
+  window.addEventListener('pagehide',stop)
+  window.addEventListener('online',listen)
+  window.addEventListener('offline',stop)
+  listen()
 }
 function modelItem(m) {
   if (!m || !mintOK(m.mint)) return null
