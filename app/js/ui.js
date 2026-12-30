@@ -51,7 +51,40 @@ export function ago(d) {
 // 只有本人能读的字段：切到链上视角时盖一条墨
 export const pv = (html) => `<span class="pv">${html}<i></i></span>`
 export const coin = (m, c = '') => m?.image ? `<img class="coin ${c}" src="${esc(m.image)}" alt="" loading="lazy">` : `<span class="coin ${c}"></span>`
-export const her = (c = '') => `<div class="her ${c}"><img class="up" src="img/up.webp" alt="Paramis" width="1400" height="1400"><img class="down" src="img/down.webp" alt="" width="1400" height="1400"></div>`
+// The source art stays intact. Clip the black surround along the brim, cheeks and jacket.
+const contour = 'M72 1254 Q104 1180 146 1144 Q222 1096 367 1023 C390 968 401 914 443 900 Q429 837 389 797 C318 744 296 721 299 667 Q299 641 329 582 C209 530 146 433 171 367 C188 313 238 306 288 330 C323 348 354 371 391 387 Q400 316 432 273 L483 193 C535 108 582 180 631 177 C691 176 720 114 769 183 Q839 295 852 390 C896 372 956 309 1012 315 C1065 318 1097 379 1073 442 Q1032 545 917 584 C966 664 961 719 858 797 Q811 836 800 900 Q833 914 844 949 Q911 916 961 1057 L934 1048 L945 1065 Q1051 1111 1099 1144 Q1142 1189 1175 1254 Z'
+let serial = 0
+export const her = (c='') => {
+  const id = 'cowboy'+(++serial)
+  const art = '<image width="1254" height="1254" href="img/paramis.webp"/>'
+  const lens = 'M320 465 Q326 442 377 441 Q514 428 579 474 Q597 491 577 548 C565 605 527 635 443 628 Q346 623 331 546 Z'
+  const shade = (mirror='') => `<g transform="${mirror}">
+    <path d="${lens}" fill="url(#${id}-glass)" stroke="#170e0b" stroke-width="18"/>
+    <path d="${lens}" fill="none" stroke="#da9346" stroke-width="5"/>
+    <path d="M345 480 Q359 453 451 460 L367 543 Q348 533 345 480 M471 461 L492 464 L377 575 L373 565 Z" fill="#fcf5dc" opacity=".13"/>
+    <path d="M353 469 Q385 449 478 458" fill="none" stroke="#fff3ce" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="336" cy="465" r="5" fill="#ffdf95"/>
+  </g>`
+  const eye = (mirror='') => `<g transform="${mirror}"><g clip-path="url(#${id}-eye)">
+    <g class="lid"><path d="M337 311 H540 V458 Q515 571 394 554 Q348 552 337 504Z" fill="url(#${id}-lid)" stroke="#110e03" stroke-width="9"/></g>
+  </g></g>`
+  return `<div class="her ${c}"><svg viewBox="0 0 1254 1254" class="cowboy" role="img" aria-label="Paramis cowboy frog" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="${id}-cut"><path d="${contour}"/></clipPath>
+    <clipPath id="${id}-eye"><path d="M361 502 C382 477 462 475 511 514 C489 579 350 594 361 502Z"/></clipPath>
+    <linearGradient id="${id}-lid" x2="0" y2="1"><stop stop-color="#475614"/><stop offset="1" stop-color="#a2b536"/></linearGradient>
+    <linearGradient id="${id}-glass" x2=".21" y2="1"><stop stop-color="#372d34"/><stop offset=".66" stop-color="#0c0c13"/><stop offset="1" stop-color="#231b1f"/></linearGradient>
+  </defs>
+  <g clip-path="url(#${id}-cut)">${art}
+    ${eye()}${eye('translate(1248 0) scale(-1 1)')}
+    <g class="shades">
+      <path d="M272 465 L351 474 M539 503 Q624 462 709 503 M897 474 L976 465" stroke="#130e10" stroke-width="26" fill="none"/>
+      <path d="M553 498 Q624 465 695 498" stroke="#e4a35a" stroke-width="6" fill="none"/>
+      ${shade()}${shade('translate(1248 0) scale(-1 1)')}
+    </g>
+  </g></svg></div>`
+}
+
 export const views = () => `<div class="sw" role="group">${['owner', 'chain'].map((v, i) => `<button data-view="${v}" aria-pressed="${S.priv === !!i}">${t('view.' + v)}</button>`).join('')}</div>`
 export function setView(p) {
   S.priv = p; document.body.classList.toggle('private', p)
