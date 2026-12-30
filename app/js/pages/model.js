@@ -10,7 +10,7 @@ const missing = () => `<section class="blank"><h1>${t('model.missing')}</h1>${li
 const machineKey = (m) => JSON.stringify([m.verified, m.commitment, m.endpoint, m.machines, m.versions])
 export default async function (mint) {
   let m = await model(mint)
-  if (!m) return { html: missing(), title: t('title.models') }
+  if (!m || m.hidden) return { html: missing(), title: t('title.models') }
   const [{ swapHTML, mountSwap }, { machineHTML, mountMachine }, { migrationHTML, mountMigration }] = await Promise.all([
     import('../model/swap.js'), import('../model/machine.js'), import('../model/migrate.js')
   ])

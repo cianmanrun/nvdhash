@@ -18,7 +18,9 @@ export function start(env=process.env,deps={}) {
   // 缺配置时不展示旧数据库里的行情，也不覆写机器映射。
   const offline=!(env.RPC_URL || deps.rpc) || !platform
   const official = env.CA ? { mint:env.CA, name:'Paramis', symbol:env.OFFICIAL_SYMBOL || 'PARAMIS', venue:'pump.fun' } : null
-  const config={ ...deps.config, official, hidden:[], genesis:null }
+  // Delist the launch probe by mint, preserving its ledger and creator records.
+  const hidden = [...new Set([...(deps.config?.hidden ?? []), '2Fxmo7kgKtPWUpQkxLxTgPjtbfPXyDKFV1VNy54zzCEY'])]
+  const config={ ...deps.config, official, hidden, genesis:null }
   if(env.TENSUM_CPU==='tdx.large'){
     config.machine={...defaults.machine,first:'tdx.large',sizes:{...defaults.machine.sizes,'tdx.large':0.23756}}
   }
