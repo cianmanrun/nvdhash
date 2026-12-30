@@ -238,16 +238,9 @@ body #nav.nav .mark{
 }
 
 
-body #nav.nav .mark{display:inline-flex;align-items:center;gap:.43em;flex-shrink:0}
-#nav .mark img{width:clamp(33px,2.65vw,52px);height:auto;border-radius:24%}
 #nav .xl[aria-disabled],.foot .xl[aria-disabled]{opacity:.72}
 .memo-history{margin:-.45em 0 1.4em}
 .memo-history summary{cursor:pointer;color:var(--soft);font-size:.92em}
-@media(max-width:560px){
-  #nav .mark img{width:29px}
-}
 @media(max-width:389px){
-  body #nav.nav .mark{gap:4px;font-size:13px}
-  #nav .mark img{width:24px}
   #nav .r{gap:4px}
 }

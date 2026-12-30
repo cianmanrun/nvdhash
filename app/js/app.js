@@ -38,7 +38,7 @@ function social(cls) {
 
 function chrome(key) {
   const n = (k, p) => `<a href="${href(p)}" data-go="${p}"${key === k ? ' aria-current="page"' : ''}>${t('nav.' + k)}</a>`
-  $('#nav').innerHTML = `${link('/', '<img src="img/icon.png?v=tensum" width="36" height="36" alt="">Tensum', 'mark')}<nav>${n('market', '/market')}${n('launch', '/launch')}${n('docs', '/docs')}</nav>${social('opt xl')}
+  $('#nav').innerHTML = `${link('/', 'Tensum', 'mark')}<nav>${n('market', '/market')}${n('launch', '/launch')}${n('docs', '/docs')}</nav>${social('opt xl')}
   <div class="r">${caButton()}${link('/market', t('nav.market'), 'pill' + (key === 'market' ? ' on' : ''))}${link('/launch', t('nav.launch'), 'pill hot')}<button class="go${A.on ? ' at' : ''}" data-wallet>${A.on ? short(A.address) : t('nav.connect')}</button></div>`
   document.body.dataset.page = key; document.documentElement.lang = 'en'
 }
