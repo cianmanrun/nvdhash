@@ -39,13 +39,20 @@ export async function start(canvas, options) {
   const paint = options.onFrame
   options.onFrame = (p,n) => {
     paint(p,n)
-    if(n!==1 || !preview || r.reduce || navigator.connection?.saveData) return
+    if(n!==1 || !preview) return
     // Let the first interactive frame reach the compositor before streaming detail.
-    setTimeout(() => {
+    const refine = async (tries=0) => {
       if (signal.aborted) return
-      full().then(detail=>{if (!signal.aborted) E.refine(detail)})
-        .catch(e=>{if (!signal.aborted) console.warn('Retaining compact scene',e)})
-    },450)
+      try {
+        const detail = await full()
+        if (signal.aborted) return
+        E.refine(detail)
+        E.invalidate()
+      } catch(e) {
+        if (!signal.aborted && tries < 2) setTimeout(()=>refine(tries+1),2000*(tries+1))
+      }
+    }
+    setTimeout(refine,200)
   }
   run(E, r, (p, t) => { const A = E.actor; lay(); E.U.uTa.value = 1 - ss(0.03, 0.1, p); title.visible = p < 0.1; E.P.uFlash.value.set(0.72, 1, 0.88, .38 * ss(0.655, 0.735, p) * (1 - ss(0.735, 0.785, p))); E.P.uFogA.value = p > 0.735 ? 0.0011 : 0.0017
     M.bots.forEach(([x, y, z, role, o], i) => { const T = t + i * 1.37, k = { c: o.c, t: T, seed: i }; let X = x, yaw = o.yaw || 0

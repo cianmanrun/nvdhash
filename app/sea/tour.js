@@ -100,7 +100,7 @@ export function mountOcean(root) {
   }
   canvas.addEventListener('webglcontextlost',onError,{signal})
   const words = q('h1').textContent.split(' ')
-  import('./scene-ecf38a385f98.js').then(({start}) => {
+  import('./scene-edcf705eebd9.js').then(({start}) => {
     if (signal.aborted) return
     return start(canvas, {
       signal, progress: () => p, paused: () => scrollY >= footerTop,

@@ -3,9 +3,6 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { gzipSync, gunzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
-import { fileURLToPath } from 'node:url'
-import { createRequire } from 'node:module'
-const sharp = createRequire(new URL('../server/package.json',import.meta.url))('sharp')
 const dir = new URL('../app/sea/',import.meta.url)
 const baked = gunzipSync(readFileSync(new URL('world.bin',dir)))
 const out = (name,ext,bytes) => {
@@ -30,7 +27,3 @@ for (let i=0; i<tint.length;i++) {
 const volume = Buffer.from(lit.subarray(nf*16))
 for (let i=0;i<volume.length;i++) volume[i]=Math.min(255, Math.round(volume[i]/16)*16)
 out('dawn','bin',gzipSync(Buffer.concat([base,tint,volume]),{level:9}))
-for (const name of ['wide','tall']) {
-  const image=sharp(fileURLToPath(new URL(name+'.jpg',dir)))
-  out(name,'webp',await image.resize({width:name==='wide'?1440:810,withoutEnlargement:true}).webp({quality:76,effort:5}).toBuffer())
-}

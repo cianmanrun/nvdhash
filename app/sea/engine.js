@@ -135,7 +135,7 @@ export function make(canvas, w, cfg) {
       const hy = 6 + bob; actor.box(0, hy, 0, 3.9, 3.1, 3.3, c).box(0, hy, 1.66, 3.2, 2.2, 0.16, '#0c1213'); const bl = Math.sin(t * 0.9 + (o.seed || 0)) > 0.985 ? 0.15 : 1; actor.box(-0.72, hy + 0.05, 1.77, 0.62, 0.95 * bl, 0.08, g, g, o.ei ?? 2.2).box(0.72, hy + 0.05, 1.77, 0.62, 0.95 * bl, 0.08, g, g, o.ei ?? 2.2); if (o.ant !== false) actor.box(1.1, hy + 2.1, 0, 0.25, 1.2, 0.25, d).box(1.1, hy + 2.8, 0, 0.55, 0.55, 0.55, g, g, 1.6); return actor } }
   // 天空、合成
   const tri = new THREE.BufferGeometry(); tri.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3)); const fsS = new THREE.Scene(), fsM = new THREE.Mesh(tri); fsM.frustumCulled = false; fsS.add(fsM); const fc = new THREE.Camera()
-  const P = { iVP: { value: new THREE.Matrix4() }, tA: { value: null }, tB: { value: null }, tC: { value: null }, tD: { value: null }, px: { value: new THREE.Vector2() }, k: { value: 0 }, uFogV: { value: fogv }, uFmax: { value: w.fmax }, uFogA: { value: cfg.air ?? 0.01 }, uSteps: { value: low ? 10 : Q.has('high') ? 26 : 16 }, uAR: { value: 1 }, uExp: { value: cfg.exposure || 1 }, uBloom: { value: cfg.bloom ?? 0.5 }, uVig: { value: cfg.vig ?? 0.35 }, uSat: { value: cfg.sat ?? 1.05 }, uLift: { value: new V3(...(cfg.lift || [0, 0, 0])) }, uGain: { value: new V3(...(cfg.gain || [1, 1, 1])) }, uFade: { value: 1 }, uFlash: { value: new THREE.Vector4(0, 0, 0, 0) } }
+  const P = { iVP: { value: new THREE.Matrix4() }, tA: { value: null }, tB: { value: null }, tC: { value: null }, tD: { value: null }, px: { value: new THREE.Vector2() }, k: { value: 0 }, uFogV: { value: fogv }, uFmax: { value: w.fmax }, uFogA: { value: cfg.air ?? 0.01 }, uSteps: { value: low ? 10 : 26 }, uAR: { value: 1 }, uExp: { value: cfg.exposure || 1 }, uBloom: { value: cfg.bloom ?? 0.5 }, uVig: { value: cfg.vig ?? 0.35 }, uSat: { value: cfg.sat ?? 1.05 }, uLift: { value: new V3(...(cfg.lift || [0, 0, 0])) }, uGain: { value: new V3(...(cfg.gain || [1, 1, 1])) }, uFade: { value: 1 }, uFlash: { value: new THREE.Vector4(0, 0, 0, 0) } }
   const fsMat = (f, o) => { const u = { ...U, ...P }; return new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: FS, fragmentShader: `precision highp float; precision highp int; in vec2 uv; out vec4 o; uniform mat4 iVP; uniform highp sampler2D tA,tB,tC,tD; uniform vec2 px; uniform float k,uFmax,uFogA,uAR,uExp,uBloom,uVig,uSat,uFade; uniform int uSteps; uniform highp sampler3D uFogV; uniform vec3 uLift,uGain; uniform vec4 uFlash; ${fix(COMMON)} vec3 dirAt(vec2 q){ vec4 a=iVP*vec4(q*2.-1.,1.,1.); return normalize(a.xyz/a.w-uEye); } ${f}`, uniforms: u, depthTest: false, depthWrite: false, ...o }) }
   const M = { sky: fsMat('void main(){ o=vec4(sky(dirAt(uv))*uDark,1.); }'),
     air: fsMat(`void main(){ float z=texture(tB,uv).x; vec4 a=iVP*vec4(uv*2.-1.,z*2.-1.,1.); vec3 w=a.xyz/a.w, d=w-uEye; float l=length(d); d/=l; if(z>=.99999) l=1e5; vec3 i=1./d, t0=-uEye*i, t1=(uDim-uEye)*i, mn=min(t0,t1), mx=max(t0,t1); float s=max(0.,max(mn.x,max(mn.y,mn.z))), e=min(l,min(mx.x,min(mx.y,mx.z))); vec3 c=vec3(0.); if(e>s){ float n=float(uSteps), h=(e-s)/n, j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))); for(int q=0;q<uSteps;q++){ vec3 p=uEye+d*(s+h*(float(q)+j)); vec4 v=texture(uFogV,p/uDim); v*=v*uFmax; c+=(v.rgb+uGcol*v.a*uExpG)*h*airD(p); } } o=vec4(c*uFogA*uDark,1.); }`),
@@ -145,12 +145,21 @@ export function make(canvas, w, cfg) {
     out: fsMat(`vec3 aces(vec3 x){ mat3 a=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777), b=mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602); x=a*x; x=(x*(x+.0245786)-.000090537)/(x*(.983729*x+.432951)+.238081); return clamp(b*x,0.,1.); }
       void main(){ vec3 c=texture(tA,uv).rgb; vec3 n=texture(tA,uv+px*vec2(1,0)).rgb+texture(tA,uv-px*vec2(1,0)).rgb+texture(tA,uv+px*vec2(0,1)).rgb+texture(tA,uv-px*vec2(0,1)).rgb; vec3 sh=c+(c-n*.25)*.22; c=clamp(sh,min(c,n*.25)*.75,max(c,n*.25)*1.25); c+=texture(tC,uv).rgb; c+=texture(tD,uv).rgb*uBloom; vec2 q=(uv-.5)*vec2(min(uAR,1.6)/1.3,1.); c*=1.-uVig*smoothstep(.25,.95,length(q)); c=GRADE(c); c=pow(clamp(c,0.,1.),vec3(1./2.2)); c=mix(c,uFlash.rgb,uFlash.a); c+=(h21(gl_FragCoord.xy+fract(uT)*97.)-.5)*.012; o=vec4(c,1.); }`.replace('GRADE(c)', cfg.grade || '(c*=uExp, c=aces(c*1.25), c=max(vec3(0.),mix(vec3(dot(c,vec3(.25,.65,.1))),c,uSat)*uGain+uLift*(1.-c)))')) }
   const pass = (m, rt, u = {}) => { for (const k in u) P[k].value = u[k]; fsM.material = m; R.setRenderTarget(rt); R.render(fsS, fc) }
-  const HF = { type: THREE.HalfFloatType, format: THREE.RGBAFormat, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }; let rt, air1, air2, bl = [], ref, W = 0, Hh = 0, scale = 1
-  const size = () => { W = canvas.clientWidth; Hh = canvas.clientHeight; const pr = Math.min(devicePixelRatio || 1, low ? 1.5 : 1.7, Math.sqrt((low ? 840000 : Q.has('high') ? 2650000 : 1900000) / (W*Hh))) * scale, a = Math.max(2, Math.round(W * pr)), b = Math.max(2, Math.round(Hh * pr)); if(rt && rt.width===a && rt.height===b){P.uAR.value=cam.aspect=W/Hh;return} R.setSize(a, b, false); for (const t of [rt, air1, air2, ref, ...bl]) t && t.dispose(); rt = new THREE.WebGLRenderTarget(a, b, { ...HF, depthBuffer: true, samples: !low && Q.has('high') ? 4 : 0 }); rt.depthTexture = new THREE.DepthTexture(a, b, THREE.UnsignedIntType); const q = low ? 5 : Q.has('high') ? 3 : 4; air1 = new THREE.WebGLRenderTarget(Math.ceil(a / q), Math.ceil(b / q), HF); air2 = air1.clone(); bl = []; for (let i = 1; i <= 6; i++) bl.push(new THREE.WebGLRenderTarget(Math.max(2, a >> i), Math.max(2, b >> i), HF)); if (cfg.mirror !== undefined) ref = new THREE.WebGLRenderTarget(a >> 1, b >> 1, { ...HF, depthBuffer: true }); P.uAR.value = W / Hh; cam.aspect = W / Hh }
+  const HF = { type: THREE.HalfFloatType, format: THREE.RGBAFormat, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }; let rt, air1, air2, bl = [], ref, W = 0, Hh = 0
+  const size = () => { W = canvas.clientWidth; Hh = canvas.clientHeight; const pr = Math.min(devicePixelRatio || 1, low ? 1.5 : 1.7, Math.sqrt((low ? 1250000 : 2650000) / (W*Hh))), a = Math.max(2, Math.round(W * pr)), b = Math.max(2, Math.round(Hh * pr)); if(rt && rt.width===a && rt.height===b){P.uAR.value=cam.aspect=W/Hh;return} R.setSize(a, b, false); for (const t of [rt, air1, air2, ref, ...bl]) t && t.dispose(); rt = new THREE.WebGLRenderTarget(a, b, { ...HF, depthBuffer: true, samples: low ? 0 : 4 }); rt.depthTexture = new THREE.DepthTexture(a, b, THREE.UnsignedIntType); const q = low ? 5 : 3; air1 = new THREE.WebGLRenderTarget(Math.ceil(a / q), Math.ceil(b / q), HF); air2 = air1.clone(); bl = []; for (let i = 1; i <= 6; i++) bl.push(new THREE.WebGLRenderTarget(Math.max(2, a >> i), Math.max(2, b >> i), HF)); if (cfg.mirror !== undefined) ref = new THREE.WebGLRenderTarget(a >> 1, b >> 1, { ...HF, depthBuffer: true }); P.uAR.value = W / Hh; cam.aspect = W / Hh }
   addEventListener('resize', size, {signal:cfg.signal}); size()
   const blank = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); blank.needsUpdate = true; U.uRef.value = blank; const mc = new THREE.PerspectiveCamera(), px = (t, k = 1) => new THREE.Vector2(k / t.width, k / t.height)
-  const skyPass = (c, t) => { P.iVP.value.copy(c.projectionMatrix).multiply(c.matrixWorldInverse).invert(); pass(M.sky, t) }
-  const E = { raw, R, scene, cam, U, P, actor, low, phone, size, get aspect() { return W / Hh }, get w() { return W }, get h() { return Hh }, world: w, setScale(s) { scale = s; size() },
+  // Draw the fullscreen background first in the same render pass. A separate
+  // render() resolves the entire multisampled color/depth pair twice per frame.
+  const skyMesh = new THREE.Mesh(tri, M.sky)
+  skyMesh.frustumCulled = false
+  skyMesh.renderOrder = -10000
+  scene.add(skyMesh)
+  const skyPass = (c, t) => {
+    P.iVP.value.copy(c.projectionMatrix).multiply(c.matrixWorldInverse).invert()
+    R.setRenderTarget(t)
+  }
+  const E = { raw, R, scene, cam, U, P, actor, low, phone, size, get aspect() { return W / Hh }, get w() { return W }, get h() { return Hh }, world: w,
     begin() { cnt = 0 },
     render(t) { U.uT.value = t; ag.instanceCount = cnt; ag.userData.m.clearUpdateRanges(); ag.userData.m.addUpdateRange(0, cnt * 16); iC.clearUpdateRanges(); iC.addUpdateRange(0, cnt * 4); iE.clearUpdateRanges(); iE.addUpdateRange(0, cnt * 4); ag.userData.m.needsUpdate = iC.needsUpdate = iE.needsUpdate = true; cam.updateProjectionMatrix(); cam.updateMatrixWorld()
       if (ref) { const y = cfg.mirror; U.uRefOn.value = 0; U.uRef.value = blank; U.uClip.value = y + 0.02; mc.copy(cam, false); mc.projectionMatrix.copy(cam.projectionMatrix); const F = new THREE.Matrix4().set(1, 0, 0, 0, 0, -1, 0, 2 * y, 0, 0, 1, 0, 0, 0, 0, 1); mc.matrixAutoUpdate = false; mc.matrixWorldAutoUpdate = false; mc.matrixWorld.copy(F).multiply(cam.matrixWorld); mc.matrixWorldInverse.copy(mc.matrixWorld).invert(); U.uEye.value.setFromMatrixPosition(mc.matrixWorld); skyPass(mc, ref); R.clearDepth(); R.render(scene, mc); U.uClip.value = -1e4; U.uRef.value = ref.texture; U.uRefOn.value = 1; U.uRes.value.set(rt.width, rt.height) }
@@ -184,13 +193,13 @@ export function rig(E, stops, o = {}) {
     const a = E.aspect, k = at(p, a), c = E.cam, e = new V3(k[0], k[1], k[2]), g = new V3(k[3], k[4], k[5]), d = g.clone().sub(e), l = d.length(), r = new V3().crossVectors(d, new V3(0, 1, 0)).normalize(), w = o.sway ?? 0.03, idle = reduce || lock !== null ? 0 : 1; e.addScaledVector(r, l * w * (sx + Math.sin(t * 0.23) * 0.22 * idle)); e.y += l * w * 0.6 * (-sy + Math.sin(t * 0.31) * 0.2 * idle); if (o.minY) e.y = Math.max(o.minY, e.y); c.position.copy(e); c.up.set(0, 1, 0); c.lookAt(g); c.fov = Math.exp(k[6]); return p } }
 }
 export function run(E, r, frame, {signal, onFrame, onError, paused}) {
-  let last = 0, t = 0, n = 0, slow = 0, scale = 1, next = 0
+  let last = 0, t = 0, n = 0, next = 0, dirty = false
+  E.invalidate = () => { dirty = true }
   const target = 1000/(E.phone ? 30 : 60)
-  const adaptive = !new URLSearchParams(location.search).has('high')
   const tick = now => {
     if (signal.aborted || document.hidden || !E.R.domElement.isConnected) return
     const hold = r.reduce || paused()
-    if (n && hold && Math.abs(r.p - r.want()) < 1e-4) return
+    if (!dirty && n && hold && Math.abs(r.p - r.want()) < 1e-4) return
     if (now+1 < next) return
     next = next + target <= now ? now + target : next + target
     const dt = Math.min(.16, (now-last)/1000 || .016)
@@ -200,12 +209,9 @@ export function run(E, r, frame, {signal, onFrame, onError, paused}) {
       const p = r.step(dt, t)
       E.begin()
       frame(p, t, dt)
+      dirty = false
       E.render(t)
       onFrame(p, ++n)
-      if (adaptive && !hold && n > 12 && scale > .64) {
-        slow = Math.max(0, slow + (dt*1000 > target*1.45 ? 1 : -.75))
-        if (slow > 16) { slow = 0; scale = Math.max(.64, scale*.86); E.setScale(scale) }
-      }
     } catch (e) { E.R.setAnimationLoop(null); onError(e) }
   }
   addEventListener('resize', () => { n = 0 }, {signal})
