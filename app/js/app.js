@@ -3,15 +3,15 @@ import { S, t, cfg, $, $$, link, href, setView, copyText, esc, shut, short } fro
 import { A, resume } from './acct.js'
 import { openWallet, openAccount } from './order.js'
 import { watchOfficial } from './pad.js'
-import home from './pages/home.js?v=prod4'
-import models from './pages/models.js?v=prod4'
+import home from './pages/home.js?v=prod5'
+import models from './pages/models.js?v=prod5'
 import model from './pages/model.js'
 
 // 静态草稿只在用到费率的页面加载发行模块，行情首屏不加载钱包交易库。
 const launch = async () => (await import('./pages/launch.js')).default()
 const creator = async () => (await import('./pages/creator.js')).default()
 const admin = async () => (await import('./pages/admin.js')).default()
-const docs = async slug => (await import('./pages/docs.js?v=prod4')).default(slug)
+const docs = async slug => (await import('./pages/docs.js?v=prod5')).default(slug)
 
 S.lang = 'en'
 const modelRoute = cfg.draft ? /^\/model\/([1-9A-HJ-NP-Za-km-z]{32,44}|d[1-9]\d?)$/ : /^\/model\/([1-9A-HJ-NP-Za-km-z]{32,44})$/
@@ -47,8 +47,18 @@ function foot() {
 }
 
 export async function go(p, { push = true, keep = false } = {}) {
+  const ticket=++seq
+  if(cfg.pages && (p==='/launch'||p==='/creator') && navigator.onLine){
+    try{
+      const {service}=await import('./service.js')
+      const response=await service('readiness',{signal:AbortSignal.timeout(3000)})
+      if(response.ok && (await response.json()).ready===true && ticket===seq)
+        return location.assign(cfg.lab+p)
+    }catch{}
+  }
   if (cfg.pages && modelRoute.test(p)) return location.assign(cfg.lab+p)
-  const my = ++seq, r = routes.map(([re, f, k]) => [p.match(re), f, k]).find((x) => x[0]), mod = r?.[1], key = r?.[2] || 'none'
+  if(ticket!==seq)return
+  const my = ticket, r = routes.map(([re, f, k]) => [p.match(re), f, k]).find((x) => x[0]), mod = r?.[1], key = r?.[2] || 'none'
   const next = mod ? await mod(r[0][1], p) : { html: `<section class="blank"><h1>${t('foot.nf')}</h1>${link('/', t('foot.home'), 'buy')}</section>`, title: 'Tensum' }
   if (my !== seq) return
   if (push && here() !== p) history.pushState(null, '', cfg.pages || cfg.draft ? '?p=' + p : p)

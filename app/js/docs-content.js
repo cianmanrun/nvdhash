@@ -49,7 +49,7 @@ export const docs = {
       'Requests are rate-limited. The machine does not log requests or answers.',
     ]],
     ['market', 'Market and fees', [
-      'A model token opens on a bonding curve of the Meteora Dynamic Bonding Curve program, quoted in SOL. When the curve reaches its graduation threshold, liquidity migrates to a Meteora DAMM v2 pool and is locked.',
+      'A model token opens on a bonding curve of the Meteora Dynamic Bonding Curve program, quoted in SOL. When the curve reaches its graduation threshold, trading pauses until the liquidity is moved to a Meteora DAMM v2 pool and locked. In wallet mode, anyone can review the quote on the model page and pay for the migration. This payment is voluntary and does not earn a reward.',
       'Tensum deploys no program that holds user funds. The curve, the pool and the fee accounts belong to the Meteora programs.',
       table(['Fee', 'Rate'], rates('en')),
     ].filter(Boolean)],

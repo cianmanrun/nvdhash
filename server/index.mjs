@@ -11,12 +11,17 @@ export function start(env=process.env,deps={}) {
   if (env.CA && !isMint(env.CA)) throw Error('Invalid CA')
   if (platform && !isMint(platform)) throw Error('Invalid PLATFORM_WALLET')
   if (env.KIT && !/^https:\/\/[\w./-]+$/.test(env.KIT)) throw Error('Invalid KIT')
-  const site={ draft:false,x:env.X_HANDLE && /^\w{1,15}$/.test(env.X_HANDLE) ? 'https://x.com/'+env.X_HANDLE : null,lab:'',hotCA:!env.CA,platform,kit:env.KIT || null,
+  const walletMigration=env.MIGRATION_MODE==='wallet'
+  if(walletMigration && env.MIGRATION_PAYER_FILE) throw Error('Select one migration payer mode')
+  const site={ draft:false,walletMigration,x:env.X_HANDLE && /^\w{1,15}$/.test(env.X_HANDLE) ? 'https://x.com/'+env.X_HANDLE : null,lab:'',hotCA:!env.CA,platform,kit:env.KIT || null,
     fee:publicFees({...defaults.fee,...deps.config?.fee}),audit:/^(1|true)$/i.test(env.AUDITED || '') }
   // 缺配置时不展示旧数据库里的行情，也不覆写机器映射。
   const offline=!(env.RPC_URL || deps.rpc) || !platform
   const official = env.CA ? { mint:env.CA, name:'Tensum', symbol:env.OFFICIAL_SYMBOL || 'TENSUM', venue:'pump.fun' } : null
   const config={ ...deps.config, official, hidden:[], genesis:null }
+  if(env.TENSUM_CPU==='tdx.large'){
+    config.machine={...defaults.machine,first:'tdx.large',sizes:{...defaults.machine.sizes,'tdx.large':0.23756}}
+  }
   return servePad({...env,PORT:port,PLATFORM_WALLET:platform,PUBLIC_ORIGIN:env.PUBLIC_ORIGIN || env.SITE_ORIGIN},{...deps,offline,config},site)
 }
 

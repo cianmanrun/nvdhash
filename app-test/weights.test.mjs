@@ -45,6 +45,10 @@ test('a simulator, a wrong chain, a full disk or a different identity cannot pas
   const check=launchCheck(env,api,request)
   assert.equal((await check()).ready,true)
   assert.equal(check(),check())
+  delete env.MIGRATION_PAYER_FILE
+  assert.equal((await probe()).ready,false)
+  env.MIGRATION_MODE='wallet'
+  assert.equal((await probe()).ready,true)
   pin.simulator=true
   assert.equal((await probe()).ready,false)
   pin.simulator=false

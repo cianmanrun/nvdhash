@@ -1,1 +1,1 @@
-window.SELORA = { draft: false, pages: true, lab: 'https://154.213.180.100', pool: null, ca: null, x: null, platform: null, kit: null, fee: null }
+window.SELORA = { draft: false, pages: true, lab: 'https://154.213.180.100', pool: null, ca: null, x: null, platform: '3C8gR39BvqvkuLht6KsTEYUXkrKXwVLGPRtwMB62HACY', walletMigration: true, kit: null, fee: null }

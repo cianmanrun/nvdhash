@@ -34,8 +34,9 @@ export function launchCheck(env,api,request=fetch) {
       })])
       const mainnet=chain.value==='5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d' && Number.isSafeInteger(slot.value) && slot.value>0
       const available=nodes.map(n=>n.value).filter(Boolean)
-      const ready=!!(mainnet && available.length && configured && env.MIGRATION_PAYER_FILE)
-      return {ready,mainnet,configured,nodes:available.length,items:ready?available:[],checked:new Date().toISOString()}
+      const migration=env.MIGRATION_PAYER_FILE?'sponsored':(env.MIGRATION_MODE==='wallet' && !env.MIGRATION_PAYER_FILE?'wallet':null)
+      const ready=!!(mainnet && available.length && configured && migration)
+      return {ready,mainnet,configured,migration,nodes:available.length,items:ready?available:[],checked:new Date().toISOString()}
     })()
     return value
   }

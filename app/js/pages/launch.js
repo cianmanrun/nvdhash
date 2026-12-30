@@ -36,6 +36,7 @@ export default async function () {
   const inp = k => `<label class="fld"><span>${t(L + k)}</span><input name="${k}" placeholder="${t(L + 'ph.' + k)}" value="${esc(form[k])}"><small>${t(L + 'max.' + k)}</small></label>`
   const url = ([k, logo]) => `<label class="fld"><span>${logo ? `<img src="img/${logo === 'x' ? 'x' : 'brands/' + logo}.png" alt="">` : ''}${t(L + k)}</span><input name="${k}" type="url" maxlength="120" placeholder="${t(L + 'ph.' + k)}" value="${esc(form[k])}"></label>`
   const html = `<div class="create"><header><h1>${t(L + 'h')}</h1><p class="sub">${M.length ? t(L + 'p') : 'Choose a GGUF file to count its parameters and check its weights. Your model stays on this device.'}</p></header>
+${cfg.walletMigration && M.length ? '<p class="service-note">At graduation, a volunteer must approve the pool migration and pay its network fees and account rent. Trading pauses until the migration settles.</p>' : ''}
 <p class="service-note" data-service>Checking the launch network…</p>
 <div class="import-row"><button type="button" class="ghost" data-import>Load launch file</button><input type="file" accept=".json" hidden data-json><span role="status" data-note></span></div>
 <div data-pending aria-live="polite"></div>
