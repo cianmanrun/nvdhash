@@ -1,4 +1,4 @@
-"""Tensum official-token publisher. A separate Ed25519 key authorizes only CA changes."""
+"""Paramis official-token publisher. A separate Ed25519 key authorizes only CA changes."""
 import argparse, base64, json, os, time, urllib.request, subprocess
 from pathlib import Path
 from Crypto.PublicKey import ECC
@@ -22,7 +22,7 @@ def identity(init=False):
 
 def message(key,mint,revision):
     assert mint=='' or valid(mint)
-    wire=f'Tensum/official/v1\n{revision}\n{mint}'.encode()
+    wire=f'Paramis/official/v1\n{revision}\n{mint}'.encode()
     signature=eddsa.new(key,'rfc8032').sign(wire)
     return dict(mint=mint,revision=revision,signature=base64.b64encode(signature).decode())
 

@@ -51,7 +51,7 @@ export function ago(d) {
 // 只有本人能读的字段：切到链上视角时盖一条墨
 export const pv = (html) => `<span class="pv">${html}<i></i></span>`
 export const coin = (m, c = '') => m?.image ? `<img class="coin ${c}" src="${esc(m.image)}" alt="" loading="lazy">` : `<span class="coin ${c}"></span>`
-export const her = (c = '') => `<div class="her ${c}"><img class="up" src="img/official.png?v=tensum" alt="Tensum" width="1254" height="1254"><img class="down" src="img/official.png?v=tensum" alt="" width="1254" height="1254"></div>`
+export const her = (c = '') => `<div class="her ${c}"><img class="up" src="img/up.webp" alt="Paramis" width="1400" height="1400"><img class="down" src="img/down.webp" alt="" width="1400" height="1400"></div>`
 export const views = () => `<div class="sw" role="group">${['owner', 'chain'].map((v, i) => `<button data-view="${v}" aria-pressed="${S.priv === !!i}">${t('view.' + v)}</button>`).join('')}</div>`
 export function setView(p) {
   S.priv = p; document.body.classList.toggle('private', p)

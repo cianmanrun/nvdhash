@@ -66,7 +66,6 @@ async function bundle() {
 const files = {
   '': 'index.html styles.css',
   css:'flow.css model.css lab.css',
-  sea:'scene-edcf705eebd9.js dawn-1f9f5e994a47.bin engine.js onest.woff2 scene.js stop1.jpg stop2.jpg stop3.jpg stop4.jpg stop5.jpg tall.jpg theme.css three.core.js three.module.js tour.js unbounded.woff2 wide.jpg world.bin',
   js:'tensors tensor-worker ca service acct api app chart copy docs-content fees gguf her order pad platform ui view-account wallet-tx',
   'js/pages':'lab home models model launch creator admin docs',
   'js/flow':'broadcast claim core launch resume sessions',
@@ -89,7 +88,6 @@ export function website() {
   }
   for (const name of fs.readdirSync(path.join(root, 'app/fonts/zh')))
     if (/^\d+\.woff2$/.test(name)) names.push('fonts/zh/' + name)
-  names.push("sea/three-LICENSE")
   return names
 }
 

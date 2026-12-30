@@ -40,7 +40,7 @@ test('official switch: write authorization, instant feed, isolation, rollover an
   await reader.cancel()
   assert.equal((await put(entry)).status,409)
   const live=await get('/lab-api/official')
-  assert.equal(live.official.symbol,'TENSUM')
+  assert.equal(live.official.symbol,'PARAMIS')
   assert.equal(live.official.mint,mint)
   assert.equal((await get('/lab-api/catalog')).ca,mint)
   await app.stop()

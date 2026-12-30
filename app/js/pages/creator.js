@@ -78,7 +78,7 @@ export default async function () {
         return
       }
       if (cfg.pages) {
-        box.innerHTML = blank('<p>View your launches, check available fees and manage model versions with this wallet on the Tensum server.</p><a class="buy" href="'+esc(cfg.lab)+'/creator">Open creator dashboard</a>')
+        box.innerHTML = blank('<p>View your launches, check available fees and manage model versions with this wallet on the Paramis server.</p><a class="buy" href="'+esc(cfg.lab)+'/creator">Open creator dashboard</a>')
         return
       }
       stop = new AbortController()

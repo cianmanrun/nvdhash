@@ -21,7 +21,7 @@ export function fingerprint(file,{signal,progress=()=>{}}={}) {
 }
 export async function compareRecord(record,info) {
   if(!info?.commitment) throw Error('Read the model file first.')
-  const local=record?.type==='tensum.local-inspection.v1'
+  const local=['paramis.local-inspection.v1','tensum.local-inspection.v1'].includes(record?.type)
   const {signature,...flat}=record
   const card=local?record:record.card||flat
   if(!local) await verifyCard({card,signature},card.machine)

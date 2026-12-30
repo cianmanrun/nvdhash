@@ -119,7 +119,7 @@ export function lab(env, {request=fetch,api,check}={}) {
       if(!r.ok) throw Error()
       const answer=(await r.json()).choices[0].message.content
       if(typeof answer!=='string'||!answer.trim()) throw Error()
-      const payload=JSON.stringify({schema:'tensum.hosted-reply.v1',id:randomUUID(),nonce:body.nonce,model,sha256:digest,prompt,answer,created:new Date().toISOString()})
+      const payload=JSON.stringify({schema:'paramis.hosted-reply.v1',id:randomUUID(),nonce:body.nonce,model,sha256:digest,prompt,answer,created:new Date().toISOString()})
       send(res,200,{payload,signature:sign(null,Buffer.from(payload),key).toString('base64')})
     }catch {if(!res.destroyed)send(res,502,{})} finally {active--}
     return true
