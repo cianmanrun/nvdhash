@@ -1,0 +1,43 @@
+name: Tensum sealed machine
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build and test CPU image
+        run: |
+          set -eu
+          docker buildx create --name tensum --use
+          docker buildx build --platform linux/amd64 --provenance=false --sbom=false --output type=oci,dest=/tmp/tensum-cpu.tar --metadata-file /tmp/metadata.json -f pad/machine/Dockerfile.cpu pad/machine
+          jq -er '.["containerimage.digest"]' /tmp/metadata.json | tee /tmp/image-digest.txt
+          cd /tmp && sha256sum tensum-cpu.tar > archive.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: tensum-cpu
+          path: |
+            /tmp/tensum-cpu.tar
+            /tmp/archive.sha256
+            /tmp/image-digest.txt
+          retention-days: 3
+  sealed-protocol:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Build isolated dstack simulator
+        run: bash pad/machine/tools/simulator-build.sh
+      - name: Check reference samples
+        run: node scripts/fixtures.mjs
+      - name: Machine, upload, attestation and receipt tests
+        run: node --test --test-concurrency=1 'pad/machine/test/*.test.mjs'
