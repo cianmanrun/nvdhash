@@ -54,7 +54,7 @@ export const coin = (m, c = '') => m?.image ? `<img class="coin ${c}" src="${esc
 // The source art stays intact. Clip the black surround along the brim, cheeks and jacket.
 const contour = 'M72 1254 Q104 1180 146 1144 Q222 1096 367 1023 C390 968 401 914 443 900 Q429 837 389 797 C318 744 296 721 299 667 Q299 641 329 582 C209 530 146 433 171 367 C188 313 238 306 288 330 C323 348 354 371 391 387 Q400 316 432 273 L483 193 C535 108 582 180 631 177 C691 176 720 114 769 183 Q839 295 852 390 C896 372 956 309 1012 315 C1065 318 1097 379 1073 442 Q1032 545 917 584 C966 664 961 719 858 797 Q811 836 800 900 Q833 914 844 949 Q911 916 961 1057 L934 1048 L945 1065 Q1051 1111 1099 1144 Q1142 1189 1175 1254 Z'
 let serial = 0
-export const her = (c='') => {
+export const her = (c='', { shades = true } = {}) => {
   const id = 'cowboy'+(++serial)
   const art = '<image width="1254" height="1254" href="img/paramis.webp"/>'
   const lens = 'M320 465 Q326 442 377 441 Q514 428 579 474 Q597 491 577 548 C565 605 527 635 443 628 Q346 623 331 546 Z'
@@ -77,11 +77,11 @@ export const her = (c='') => {
   </defs>
   <g clip-path="url(#${id}-cut)">${art}
     ${eye()}${eye('translate(1248 0) scale(-1 1)')}
-    <g class="shades">
+    ${shades ? `<g class="shades">
       <path d="M272 465 L351 474 M539 503 Q624 462 709 503 M897 474 L976 465" stroke="#130e10" stroke-width="26" fill="none"/>
       <path d="M553 498 Q624 465 695 498" stroke="#e4a35a" stroke-width="6" fill="none"/>
       ${shade()}${shade('translate(1248 0) scale(-1 1)')}
-    </g>
+    </g>` : ''}
   </g></svg></div>`
 }
 

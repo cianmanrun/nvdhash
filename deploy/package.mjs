@@ -73,7 +73,7 @@ const files = {
   vendor:'hashes-LICENSE.txt tensor-counter.js lightweight-charts.js LICENSE.txt pad-launch.js',
   'vendor/machine':'cert chat cpu gguf gpu inspect receipt upload verify wire',
   fonts:'bodoni.woff2 instrument.woff2 marcellus.woff2 michroma.woff2 zh/zh.css',
-  img:'icon.png official.png og.jpg paramis.webp sol.png x.png',
+  img:'icon.png official.png og.jpg paramis.webp paramis-sealed.webp sol.png x.png',
   'img/labs':'deepseek.png granite.png huggingface.png mistral.png olmo.png phi.png qwen.png',
   'img/brands':'backpack.png dexscreener.png geckoterminal.png github-mark.png github.png hf-logo.png huggingface.png phantom.png sol.png solflare.png solscan.png x.png'
 }

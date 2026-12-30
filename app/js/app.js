@@ -3,8 +3,8 @@ import { S, t, cfg, $, $$, link, href, setView, copyText, esc, shut, short } fro
 import { A, resume } from './acct.js'
 import { openWallet, openAccount } from './order.js'
 import { setCA, watchOfficial } from './pad.js'
-import home from './pages/home.js?v=paramis2'
-import models from './pages/models.js?v=paramis2'
+import home from './pages/home.js?v=paramis3'
+import models from './pages/models.js?v=paramis3'
 import model from './pages/model.js'
 
 // 静态草稿只在用到费率的页面加载发行模块，行情首屏不加载钱包交易库。

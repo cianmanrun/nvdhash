@@ -1,6 +1,6 @@
 import { t, $, $$, cfg, esc, link, marketValue, price, solValue, usd, move, load, save } from '../ui.js'
 import { models, live, official } from '../pad.js'
-import { board, count } from './home.js?v=paramis2'
+import { board, count } from './home.js?v=paramis3'
 import { meter, copyButton, copyClick } from '../model/common.js'
 
 const B = 'pad.board.', pref = 'paramis.market.view'
