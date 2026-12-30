@@ -1,7 +1,7 @@
-import { S, t, $, $$, esc, her, views, pv, link, setView, marketValue, move } from '../ui.js'
+import { S, t, $, $$, esc, her as portrait, views, pv, link, marketValue, move } from '../ui.js'
 import { alive } from '../her.js'
 
-let played = false
+const her = c => portrait(c, { shades: false })
 // 漂在吉祥物身边的是创作者常拿来改的开源模型家族，用各家的官方标。[横, 竖, 大小, 远近]
 const LABS = [['qwen', 'Qwen'], ['deepseek', 'DeepSeek'], ['mistral', 'Mistral'], ['huggingface', 'SmolLM'], ['granite', 'Granite'], ['phi', 'Phi'], ['olmo', 'OLMo']]
 const SPOT = [[.205, .545, 5.2, 1.5], [.315, .43, 3.1, .7], [.085, .47, 3.5, .9], [.70, .435, 3.8, .9], [.835, .49, 5.4, 1.6], [.935, .40, 2.9, .6], [.355, .735, 2.7, 2.1]]
@@ -55,7 +55,7 @@ export default async function () {
 <section class="settle" data-in><header><h2>${t(P + 'steps.h')}</h2><p>${t(P + 'steps.p')}</p></header><ol>${t(P + 'steps.list').map(([a, p, v], i) => `<li style="--i:${i}"><b>${v}</b><h3>${a}</h3><p>${p}</p></li>`).join('')}</ol></section>
 <section class="spec" data-in><div><h2>${t(P + 'rule.h')}</h2>${t(P + 'rule.p').map((x) => `<p>${x}</p>`).join('')}</div>
   <div class="tb"><table class="dt"><thead><tr>${t(P + 'rule.cols').map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${t(P + 'rule.rows').map((r) => `<tr>${r.map((x, i) => i ? `<td>${x}</td>` : `<th>${x}</th>`).join('')}</tr>`).join('')}</tbody></table><p class="note">${t(P + 'rule.note')}</p></div></section>
-<section class="record">${her("record-frog")}<div class="in" data-in><h2>${t(P + 'record.h')}</h2><p>${t(P + 'record.p')}</p>${views()}
+<section class="record"><img class="record-art" src="img/paramis-sealed.webp" alt="" loading="lazy" decoding="async"><div class="in" data-in><h2>${t(P + 'record.h')}</h2><p>${t(P + 'record.p')}</p>${views()}
   <table><thead><tr>${t(P + 'record.cols').map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${t(P + 'record.rows').map(([k, a, c]) => `<tr><th>${k}</th><td>${pv(esc(a))}</td><td>${esc(c)}</td></tr>`).join('')}</tbody></table>
   <p class="note">${t(P + 'record.note')}</p></div></section>
 <section class="spec" data-in><div><h2>${t(P + 'cert.h')}</h2>${t(P + 'cert.p').map((x) => `<p>${x}</p>`).join('')}</div>
@@ -89,9 +89,7 @@ export default async function () {
     const calm = alive($('.cover .her', r), [float(r)])
     // 线稿被光照到的地方才有颜色
     const lamp = $('.lamp', r); lamp.onpointermove = (e) => { const b = lamp.getBoundingClientRect(); lamp.style.setProperty('--x', e.clientX - b.left + 'px'); lamp.style.setProperty('--y', e.clientY - b.top + 'px') }
-    // 只在第一次打开时演示一遍面罩：落下就是权重封存
-    const T = []; if (!played && !S.calm && !S.priv && !/still/.test(location.search)) { T.push(setTimeout(() => setView(true), 1800), setTimeout(() => setView(false), 4300)); r.addEventListener('pointerdown', () => T.forEach(clearTimeout), { once: true, capture: true }) } played = true
-    return () => { calm(); T.forEach(clearTimeout) }
+    return calm
   }
   return { html, mount, title: t('title.home') }
 }
