@@ -5,7 +5,7 @@ import { fingerprint, compareRecord } from '../tensors.js'
 import { inspect } from '../gguf.js'
 import { describe, exportJSON } from '../service.js'
 import { pick, machines, COST } from '../pad.js'
-import { machineClass, metadata } from '../flow/core.js'
+import { machineClass, metadata, checkFunding } from '../flow/core.js'
 import { flowMore, openFlow, previewFlow, summary, watchPending } from '../flow/launch.js'
 import { feeRows, fees } from '../fees.js'
 import { count, bytes } from './home.js'
@@ -277,9 +277,25 @@ ${cfg.walletMigration && M.length ? '<p class="service-note">At graduation, a vo
       let quote
       if (!cfg.draft && M.length) {
         submit.disabled = true
-        try { quote = await card.price() } finally { submit.disabled = false }
-        if (id !== revision || !f.isConnected) return
-        if (!quote) return err.textContent = t('model.err.quote')
+        const owner = A.address, current = () => id === revision && f.isConnected && A.on && owner === A.address
+        const sol = amount => (amount / 1000000000n) + '.' + String(amount % 1000000000n).padStart(9,'0')
+        const checking = 'Checking launch fees and wallet balance…'
+        try {
+          err.textContent = checking
+          quote = await card.price()
+          if (!current()) return
+          if (!quote) return err.textContent = t('model.err.quote')
+          await checkFunding(owner, quote.required, { timeout: 12000 })
+        } catch (error) {
+          if (!current()) return
+          return err.textContent = error.code === 'balance'
+            ? 'This launch requires ' + sol(error.required) + ' SOL. Wallet balance is ' + sol(error.available) + ' SOL. No upload started.'
+            : 'Could not verify your SOL balance. No upload started. Please retry.'
+        } finally {
+          submit.disabled = false
+          if (err.textContent === checking) err.textContent = ''
+        }
+        if (!current()) return
       }
       active = openFlow({ ...pick, form: { ...form, buy }, machineClass: selected(), quote, onPrice: card.render,
         onIncomplete: () => pending.refresh(true), onClose: () => { restore(); pending.refresh() } })
