@@ -3,7 +3,7 @@ import { S, t, cfg, $, $$, link, href, setView, copyText, esc, shut, short } fro
 import { A, resume } from './acct.js'
 import { openWallet, openAccount } from './order.js'
 import { watchOfficial } from './pad.js'
-import home from './pages/home.js'
+import home from './pages/home.js?v=ocean1'
 import models from './pages/models.js'
 import model from './pages/model.js'
 
