@@ -6,19 +6,17 @@
   {
    "mint": "d1",
    "address": "d1",
-   "name": "SeloraX 1.0",
-   "symbol": "SELX",
+   "name": "Tensum X 1.0",
+   "symbol": "TNSX",
    "image": "img/icon.png",
    "params": "1543714304",
    "commitment": "b9a4410ca4a898609684229850179394e42a287ece3975feceea12bac755830c",
    "creator": "CBwzLgNMzsmJHYsq57fyyKWLnNeZxZXUNj37hTg1iyF7",
    "createdAt": "2026-11-29T21:15:00.000Z",
    "about": "",
-   "twitter": "https://x.com/OnSelora",
+   "twitter": "",
    "website": "",
-   "links": {
-    "x": "https://x.com/OnSelora"
-   },
+   "links": {},
    "launchTx": "2b5WtnirKoBJpwKzHrqgmcTGDBX9nNXApxnLMxfxvZ4JPbx8uGt8dSw1JYQtbnccPNTRy39eSCAcKdiRSTjYABvW",
    "card": {
     "v": 1,
@@ -65,7 +63,7 @@
     "7YCEzbJh5s6gEtorxEgqJa3x8kRMgnAMuoR6y262Wz5e",
     "FSKZWZimxZdMrpZr7jpQvCQFbzVhNr1tVKCmvaHeoorf"
    ],
-   "endpoint": "https://m1.seloradark.com/v1/chat/completions",
+   "endpoint": "https://m1.tensum.example/v1/chat/completions",
    "calls24h": 5194,
    "ledger": [
     {
@@ -112,7 +110,7 @@
    "supply": "1543714304",
    "mintAuthority": null,
    "freezeAuthority": null,
-   "answer": "SeloraX 1.0 · 1,543,714,304 parameters.",
+   "answer": "Tensum X 1.0 · 1,543,714,304 parameters.",
    "draftBalance": {
     "lamports": "12600000000",
     "amount": "81246015789208"
@@ -174,7 +172,7 @@
    "machines": [
     "CRGvWjJQs48DxfSbVBs23hQsnNAP2GpzAYmmhjB11NkF"
    ],
-   "endpoint": "https://m3.seloradark.com/v1/chat/completions",
+   "endpoint": "https://m3.tensum.example/v1/chat/completions",
    "calls24h": 1159,
    "ledger": [
     {
@@ -269,7 +267,7 @@
    "machines": [
     "3vJqJzdyEM7JUAvh7Voss2E2pQDfwW2DWJDjDTjLAxmv"
    ],
-   "endpoint": "https://m4.seloradark.com/v1/chat/completions",
+   "endpoint": "https://m4.tensum.example/v1/chat/completions",
    "calls24h": 378,
    "ledger": [
     {
@@ -450,7 +448,7 @@
    "machines": [
     "CRGvWjJQs48DxfSbVBs23hQsnNAP2GpzAYmmhjB11NkF"
    ],
-   "endpoint": "https://m3.seloradark.com/v1/chat/completions",
+   "endpoint": "https://m3.tensum.example/v1/chat/completions",
    "calls24h": 2778,
    "ledger": [
     {
@@ -559,7 +557,7 @@
    "machines": [
     "3vJqJzdyEM7JUAvh7Voss2E2pQDfwW2DWJDjDTjLAxmv"
    ],
-   "endpoint": "https://m4.seloradark.com/v1/chat/completions",
+   "endpoint": "https://m4.tensum.example/v1/chat/completions",
    "calls24h": 2747,
    "ledger": [
     {
@@ -668,7 +666,7 @@
    "machines": [
     "7YCEzbJh5s6gEtorxEgqJa3x8kRMgnAMuoR6y262Wz5e"
    ],
-   "endpoint": "https://m1.seloradark.com/v1/chat/completions",
+   "endpoint": "https://m1.tensum.example/v1/chat/completions",
    "calls24h": 824,
    "ledger": [
     {
@@ -763,7 +761,7 @@
    "machines": [
     "CRGvWjJQs48DxfSbVBs23hQsnNAP2GpzAYmmhjB11NkF"
    ],
-   "endpoint": "https://m3.seloradark.com/v1/chat/completions",
+   "endpoint": "https://m3.tensum.example/v1/chat/completions",
    "calls24h": 4906,
    "ledger": [
     {
@@ -872,7 +870,7 @@
    "machines": [
     "3vJqJzdyEM7JUAvh7Voss2E2pQDfwW2DWJDjDTjLAxmv"
    ],
-   "endpoint": "https://m4.seloradark.com/v1/chat/completions",
+   "endpoint": "https://m4.tensum.example/v1/chat/completions",
    "calls24h": 544,
    "ledger": [
     {
@@ -967,7 +965,7 @@
    "machines": [
     "7YCEzbJh5s6gEtorxEgqJa3x8kRMgnAMuoR6y262Wz5e"
    ],
-   "endpoint": "https://m1.seloradark.com/v1/chat/completions",
+   "endpoint": "https://m1.tensum.example/v1/chat/completions",
    "calls24h": 555,
    "ledger": [
     {
@@ -1062,7 +1060,7 @@
    "machines": [
     "CRGvWjJQs48DxfSbVBs23hQsnNAP2GpzAYmmhjB11NkF"
    ],
-   "endpoint": "https://m3.seloradark.com/v1/chat/completions",
+   "endpoint": "https://m3.tensum.example/v1/chat/completions",
    "calls24h": 215,
    "ledger": [
     {
@@ -1157,7 +1155,7 @@
    "machines": [
     "3vJqJzdyEM7JUAvh7Voss2E2pQDfwW2DWJDjDTjLAxmv"
    ],
-   "endpoint": "https://m4.seloradark.com/v1/chat/completions",
+   "endpoint": "https://m4.tensum.example/v1/chat/completions",
    "calls24h": 1992,
    "ledger": [
     {
@@ -1266,7 +1264,7 @@
    "machines": [
     "7YCEzbJh5s6gEtorxEgqJa3x8kRMgnAMuoR6y262Wz5e"
    ],
-   "endpoint": "https://m1.seloradark.com/v1/chat/completions",
+   "endpoint": "https://m1.tensum.example/v1/chat/completions",
    "calls24h": 3597,
    "ledger": [
     {
@@ -1375,7 +1373,7 @@
    "machines": [
     "CRGvWjJQs48DxfSbVBs23hQsnNAP2GpzAYmmhjB11NkF"
    ],
-   "endpoint": "https://m3.seloradark.com/v1/chat/completions",
+   "endpoint": "https://m3.tensum.example/v1/chat/completions",
    "calls24h": 1432,
    "ledger": [
     {
@@ -1470,7 +1468,7 @@
    "machines": [
     "3vJqJzdyEM7JUAvh7Voss2E2pQDfwW2DWJDjDTjLAxmv"
    ],
-   "endpoint": "https://m4.seloradark.com/v1/chat/completions",
+   "endpoint": "https://m4.tensum.example/v1/chat/completions",
    "calls24h": 1876,
    "ledger": [
     {
@@ -1579,7 +1577,7 @@
    "machines": [
     "7YCEzbJh5s6gEtorxEgqJa3x8kRMgnAMuoR6y262Wz5e"
    ],
-   "endpoint": "https://m1.seloradark.com/v1/chat/completions",
+   "endpoint": "https://m1.tensum.example/v1/chat/completions",
    "calls24h": 1221,
    "ledger": [
     {
@@ -1674,7 +1672,7 @@
    "machines": [
     "CRGvWjJQs48DxfSbVBs23hQsnNAP2GpzAYmmhjB11NkF"
    ],
-   "endpoint": "https://m3.seloradark.com/v1/chat/completions",
+   "endpoint": "https://m3.tensum.example/v1/chat/completions",
    "calls24h": 844,
    "ledger": [
     {
@@ -1769,7 +1767,7 @@
    "machines": [
     "3vJqJzdyEM7JUAvh7Voss2E2pQDfwW2DWJDjDTjLAxmv"
    ],
-   "endpoint": "https://m4.seloradark.com/v1/chat/completions",
+   "endpoint": "https://m4.tensum.example/v1/chat/completions",
    "calls24h": 412,
    "ledger": [
     {
@@ -1864,7 +1862,7 @@
    "machines": [
     "7YCEzbJh5s6gEtorxEgqJa3x8kRMgnAMuoR6y262Wz5e"
    ],
-   "endpoint": "https://m1.seloradark.com/v1/chat/completions",
+   "endpoint": "https://m1.tensum.example/v1/chat/completions",
    "calls24h": 1373,
    "ledger": [
     {
@@ -1973,7 +1971,7 @@
    "machines": [
     "CRGvWjJQs48DxfSbVBs23hQsnNAP2GpzAYmmhjB11NkF"
    ],
-   "endpoint": "https://m3.seloradark.com/v1/chat/completions",
+   "endpoint": "https://m3.tensum.example/v1/chat/completions",
    "calls24h": 620,
    "ledger": [
     {
@@ -2068,7 +2066,7 @@
    "machines": [
     "3vJqJzdyEM7JUAvh7Voss2E2pQDfwW2DWJDjDTjLAxmv"
    ],
-   "endpoint": "https://m4.seloradark.com/v1/chat/completions",
+   "endpoint": "https://m4.tensum.example/v1/chat/completions",
    "calls24h": 223,
    "ledger": [
     {
@@ -2163,7 +2161,7 @@
    "machines": [
     "7YCEzbJh5s6gEtorxEgqJa3x8kRMgnAMuoR6y262Wz5e"
    ],
-   "endpoint": "https://m1.seloradark.com/v1/chat/completions",
+   "endpoint": "https://m1.tensum.example/v1/chat/completions",
    "calls24h": 390,
    "ledger": [
     {
@@ -2258,7 +2256,7 @@
    "machines": [
     "CRGvWjJQs48DxfSbVBs23hQsnNAP2GpzAYmmhjB11NkF"
    ],
-   "endpoint": "https://m3.seloradark.com/v1/chat/completions",
+   "endpoint": "https://m3.tensum.example/v1/chat/completions",
    "calls24h": 1119,
    "ledger": [
     {
@@ -2367,7 +2365,7 @@
    "machines": [
     "3vJqJzdyEM7JUAvh7Voss2E2pQDfwW2DWJDjDTjLAxmv"
    ],
-   "endpoint": "https://m4.seloradark.com/v1/chat/completions",
+   "endpoint": "https://m4.tensum.example/v1/chat/completions",
    "calls24h": 603,
    "ledger": [
     {
@@ -2462,7 +2460,7 @@
    "machines": [
     "7YCEzbJh5s6gEtorxEgqJa3x8kRMgnAMuoR6y262Wz5e"
    ],
-   "endpoint": "https://m1.seloradark.com/v1/chat/completions",
+   "endpoint": "https://m1.tensum.example/v1/chat/completions",
    "calls24h": 355,
    "ledger": [
     {

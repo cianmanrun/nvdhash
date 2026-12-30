@@ -15,12 +15,12 @@ const eg = [['SmolLM2 1.7B', '1,711,376,384', '1,711,376,384'], ['Qwen3 0.6B', '
 export const docs = {
   en: [
     ['overview', 'Overview', [
-      'Selora is a launchpad for AI models with sealed weights. A creator submits a model file to a machine that runs inside trusted hardware. The machine counts the parameters of the model and signs the count. The creator then mints a token whose supply equals that count.',
+      'Tensum is a launchpad for AI models with sealed weights. A creator submits a model file to a machine that runs inside trusted hardware. The machine counts the parameters of the model and signs the count. The creator then mints a token whose supply equals that count.',
       'The weights are not published. The public record of a model consists of its parameter count, a commitment to its weights, its token and the answers it returns. Each answer is signed by the machine that produced it.',
     ]],
     ['launch', 'Launch flow', [
       { l: ['The creator selects a model file in GGUF format. The browser reads the file header and displays the parameter count. No data leaves the device at this step.', proofStep('en', 'The browser requests the hardware attestation of a machine and verifies it. Verification covers the processor signature chain, the measurement of the machine software and the public key of the machine.'), 'The browser encrypts the file to the machine and uploads it in authenticated chunks. The creator signs the upload with a wallet.', 'The machine decrypts the file in memory, counts the parameters, computes the commitment and signs a certificate.', 'The creator signs the launch. It creates the token with a supply equal to the parameter count, opens the bonding curve and records the certificate in a memo.', 'The machine loads the model and serves it through a public endpoint.'] },
-      cfg.kit ? `A creator without a model file can produce one from open weights with the <a href="${cfg.kit}" target="_blank" rel="noopener">Selora model kit</a>. The kit fine-tunes or merges a base model and prints the parameter count of the result.` : null,
+      cfg.kit ? `A creator without a model file can produce one from open weights with the <a href="${cfg.kit}" target="_blank" rel="noopener">Tensum model kit</a>. The kit fine-tunes or merges a base model and prints the parameter count of the result.` : null,
     ].filter(Boolean)],
     ['supply', 'Token supply', [
       'The supply of a model token equals the parameter count of the model. One token corresponds to one parameter. The token has six decimals, a fixed supply, no mint authority and no freeze authority.',
@@ -43,14 +43,14 @@ export const docs = {
       gpuScope('en'),
     ]],
     ['evaluation', 'Evaluation and receipts', [
-      'Selora runs no benchmark and publishes no score or ranking. The capability of a model is established by the parties that test it.',
+      'Tensum runs no benchmark and publishes no score or ranking. The capability of a model is established by the parties that test it.',
       'Each model answers through an OpenAI-compatible endpoint. Existing evaluation tools can use the endpoint without modification.',
       'Each answer carries a receipt: an Ed25519 signature by the machine over the commitment of the model, the digest of the request, the digest of the answer and a timestamp. A receipt proves that the model with that commitment produced that answer.',
       'Requests are rate-limited. The machine does not log requests or answers.',
     ]],
     ['market', 'Market and fees', [
       'A model token opens on a bonding curve of the Meteora Dynamic Bonding Curve program, quoted in SOL. When the curve reaches its graduation threshold, liquidity migrates to a Meteora DAMM v2 pool and is locked.',
-      'Selora deploys no program that holds user funds. The curve, the pool and the fee accounts belong to the Meteora programs.',
+      'Tensum deploys no program that holds user funds. The curve, the pool and the fee accounts belong to the Meteora programs.',
       table(['Fee', 'Rate'], rates('en')),
     ].filter(Boolean)],
     ['versions', 'Versions', [
@@ -68,12 +68,12 @@ export const docs = {
       'The creator holds a copy of the weights and can publish them, transfer them or stop maintaining the model.',
       'Sealing depends on Intel TDX and on the correctness of the machine software. A flaw in either can expose weights.',
       'A model can be a copy or a minor modification of public weights. The commitment of any public file can be computed with the same rule and compared with the certificate.',
-      'Selora verifies the parameter count and the commitment. It does not verify quality, safety, licensing or origin.',
+      'Tensum verifies the parameter count and the commitment. It does not verify quality, safety, licensing or origin.',
       'A model can be unloaded from the machine. Its token continues to trade while the model is offline.',
       cfg.audit ? null : 'The machine software and the launch flow have not been audited by an independent party.',
     ].filter(Boolean)],
     ['programs', 'Programs', [
-      table(['Item', 'Address'], [['Meteora Dynamic Bonding Curve program', addr(DBC)], ['Selora fee wallet', addr(cfg.platform)]]),
+      table(['Item', 'Address'], [['Meteora Dynamic Bonding Curve program', addr(DBC)], ['Tensum fee wallet', addr(cfg.platform)]]),
     ]],
   ],
 }
