@@ -1,0 +1,79 @@
+/* 沿用发行表单的纸色、分隔线和版心。 */
+.create :is(.ccol,.card,.pvw > div,.two,.fld), .creator-model > span { min-width: 0; }
+.machine-class { margin: 1.35em 0 0; padding: 0; border: 0; min-width: 0; }
+.machine-class legend { padding: 0; font-weight: 600; }
+.machine-class label { display: flex; align-items: flex-start; gap: .75em; padding: .85em 1em; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+.machine-class label + label { margin-top: .55em; }
+.machine-class label:has(:checked) { border-color: var(--ink); background: var(--hi); }
+.machine-class input { flex: none; margin-top: .23em; width: 1em; height: 1em; accent-color: var(--ink); }
+.machine-class small { display: block; margin-top: .22em; font-size: .93rem; color: var(--soft); }
+.sum .kv [data-cost] { white-space: nowrap; }
+.sum .kv > div { padding-block: .55em; }
+.sum .kv [data-prepay] { text-wrap: balance; }
+.sum details { border-top: 1px solid var(--line); color: var(--soft); font-size: .93rem; }
+.sum summary { cursor: pointer; padding-top: .8em; }
+.sum details[open] summary { padding-bottom: .8em; }
+.sum:has(details[open]) { position: static; }
+[data-pending] .card { margin-bottom: 1.25em; overflow-wrap: anywhere; }
+[data-pending] .ghost { white-space: normal; }
+.sum [data-proof=bad] { color: var(--down); }
+.sum [data-proof=na] { font-weight: 500; color: var(--soft); }
+:is(.creator,.flow-modal) :is(.buy,.ghost) { border-radius: 4px; min-height: 2.9em; padding: .5em 1.25em; font-size: 1rem; white-space: normal; text-align: center; }
+:is(.creator,.flow-modal) .ghost:disabled { opacity: .5; cursor: default; background: none; color: inherit; }
+.flow-modal { width: min(34rem, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: 6px; overscroll-behavior: contain; }
+.flow-modal h2 { font: 600 1.35rem/1.25 Instrument, sans-serif; letter-spacing: normal; }
+.flow-modal .x { flex: none; }
+.flow-modal [data-keep] { margin-top: .3em; }
+.flow-modal li { display: grid; align-items: baseline; grid-template-columns: 1.7em 1fr; gap: .85em; padding: .78em 0; border-top: 1px solid var(--line); line-height: 1.4; }
+.flow-modal li:last-child { border-bottom: 1px solid var(--line); }
+.flow-num { display: inline-grid; place-items: center; width: 1.8em; height: 1.8em; font-size: .86em; border: 1px solid currentColor; border-radius: 3px; }
+.flow-modal [data-state=waiting] { color: var(--soft); opacity: .72; }
+.flow-modal [data-state=busy] { font-weight: 700; }
+[data-state=busy] .flow-num { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+[data-state=done] .flow-num { position: relative; color: transparent; border-color: var(--line); }
+[data-state=done] .flow-num::after { content: ''; position: absolute; top: 22%; width: .38em; height: .75em; transform: rotate(45deg); border: solid var(--ink); border-width: 0 1.8px 1.8px 0; }
+.flow-modal [data-state=error] { color: var(--down); font-weight: 600; }
+.flow-modal progress { display: block; appearance: none; width: 100%; height: 4px; margin: .75em 0 .42em; border: 0; background: var(--lo); accent-color: var(--ink); }
+.flow-modal progress::-webkit-progress-bar { background: var(--lo); }
+.flow-modal progress::-webkit-progress-value { background: var(--ink); }
+.flow-modal progress::-moz-progress-bar { background: var(--ink); }
+.flow-modal small { color: var(--soft); font-weight: 500; font-size: .9em; }
+.flow-actions, .creator-actions { display: flex; justify-content: flex-end; gap: .7em; align-items: center; }
+.flow-actions .buy { flex: 1; }
+.creator { padding: 116px var(--pad) clamp(60px, 6vw, 120px); max-width: 1600px; margin: auto; min-height: 73vh; }
+.creator h1 { font-size: clamp(40px, 4.2vw, 84px); }
+.creator .sub { margin: .7em 0 2rem; color: var(--soft); font-size: 1.08rem; }
+.creator-empty { display: flex; align-items: center; gap: 1em; flex-wrap: wrap; }
+.creator-empty p { margin-right: auto; }
+.creator-list .dt { margin: 0; }
+.creator-list .dt :is(th,td) { vertical-align: middle; padding: 1.2em .7em; text-align: right; }
+.creator-list .dt :is(th,td):first-child { padding-left: 0; text-align: left; }
+.creator-list .dt :is(th,td):last-child { padding-right: 0; }
+.creator-list .dt th { padding-top: 0; }
+.creator-list .dt tbody { border-bottom: 1px solid var(--line); }
+.creator-list .hint { margin: 1.3em 0 0; }
+.creator-model { display: inline-flex; gap: .9em; align-items: center; overflow-wrap: anywhere; max-width: 17em; }
+.creator-model .coin { width: 3.1em; height: 3.1em; border-radius: 4px; flex: none; }
+.creator-model small { display: block; font-size: .92rem; font-weight: 500; color: var(--soft); }
+.creator-model:hover b { text-decoration: underline; text-underline-offset: .2em; }
+.creator-actions :is(.ghost,.buy) { padding-inline: .95em; font-size: .93rem; }
+@media (max-width: 1180px) {
+  .creator-list .dt, .creator-list .dt tbody, .creator-list .dt tr { display: block; }
+  .creator-list .dt thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .creator-list .dt tbody { border: 0; }
+  .creator-list .dt td { display: flex; padding: .48em 0; justify-content: space-between; gap: .6em; overflow-wrap: anywhere; border: 0; }
+  .creator-list .dt td[data-label]::before { content: attr(data-label); color: var(--soft); font-weight: 500; text-align: left; }
+  .creator-list .dt td:first-child { padding-top: 0; padding-bottom: 1em; }
+  .creator-list .dt td:last-child { padding: 1em 0 0; }
+  .creator-list tr + tr { margin-top: 1.5em; padding-top: 1.5em; border-top: 1px solid var(--line); }
+  .creator-actions { width: 100%; }
+  .creator-actions .ghost { flex: 1; }
+}
+@media (max-width: 860px) {
+  .creator { padding-top: 84px; }
+  :is(.creator,.create) { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  :is(.creator,.create) :is(button,a) { scroll-margin-block: 75px; }
+  .flow-modal .dl { padding: 1.2rem; }
+  .flow-modal li { padding: .68em 0; gap: .6em; }
+  .creator-empty > :is(a,button) { width: 100%; }
+}
