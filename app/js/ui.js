@@ -84,5 +84,5 @@ export function dialog(html, cls = '') {
 export function shut(d) { if (d.dataset.out) return; d.dataset.out = 1; const end = () => { d.close(); d.remove() }; d.addEventListener('animationend', end, { once: true }); setTimeout(end, 260) }
 
 export const base = document.baseURI.replace(/[^/]*$/, '')
-export const href = (p) => cfg.draft ? '?p=' + p : p
+export const href = (p) => cfg.pages || cfg.draft ? '?p=' + p : p
 export const link = (p, s, c = '') => `<a href="${href(p)}" data-go="${p}"${c && ` class="${c}"`}>${s}</a>`

@@ -30,7 +30,7 @@ async function setup(t,env={}) {
 test('正式入口启动立即探测，按 3 秒轮询，首次命中后只查曲线，关闭后停止',{timeout:8000},async t=>{
   t.mock.timers.enable({apis:['setInterval']})
   const dir=temp(),f=fixture40(), {state}=f, queried=Promise.withResolvers()
-  const app=start({DATA_DIR:dir.path,PORT:41259,PLATFORM_WALLET:key()},{...fast(),...f,
+  const app=start({CA:mint,DATA_DIR:dir.path,PORT:41259,PLATFORM_WALLET:key()},{...fast(),...f,
     fetch:async url=>{queried.resolve();return f.fetch(url)}})
   t.after(async()=>{await app.stop();dir.remove()})
   await once(app.server,'listening')

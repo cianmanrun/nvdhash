@@ -11,15 +11,17 @@ export function start(env=process.env,deps={}) {
   if (env.CA && !isMint(env.CA)) throw Error('Invalid CA')
   if (platform && !isMint(platform)) throw Error('Invalid PLATFORM_WALLET')
   if (env.KIT && !/^https:\/\/[\w./-]+$/.test(env.KIT)) throw Error('Invalid KIT')
-  const site={ draft:false,x:'https://x.com/OnSelora',platform,kit:env.KIT || null,
+  const site={ draft:false,x:env.X_HANDLE && /^\w{1,15}$/.test(env.X_HANDLE) ? 'https://x.com/'+env.X_HANDLE : null,lab:'',hotCA:!env.CA,platform,kit:env.KIT || null,
     fee:publicFees({...defaults.fee,...deps.config?.fee}),audit:/^(1|true)$/i.test(env.AUDITED || '') }
   // 缺配置时不展示旧数据库里的行情，也不覆写机器映射。
   const offline=!(env.RPC_URL || deps.rpc) || !platform
-  return servePad({...env,PORT:port,PLATFORM_WALLET:platform,PUBLIC_ORIGIN:env.PUBLIC_ORIGIN || env.SITE_ORIGIN},{...deps,offline},site)
+  const official = env.CA ? { mint:env.CA, name:'Tensum', symbol:env.OFFICIAL_SYMBOL || 'TENSUM', venue:'pump.fun' } : null
+  const config={ ...deps.config, official, hidden:[], genesis:null }
+  return servePad({...env,PORT:port,PLATFORM_WALLET:platform,PUBLIC_ORIGIN:env.PUBLIC_ORIGIN || env.SITE_ORIGIN},{...deps,offline,config},site)
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
   const app=start()
-  app.server.once('listening',()=>console.log('Selora listening on port',app.server.address().port))
+  app.server.once('listening',()=>console.log('Tensum listening on port',app.server.address().port))
   for (const s of ['SIGTERM','SIGINT']) process.once(s,()=>app.stop())
 }

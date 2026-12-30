@@ -54,7 +54,7 @@ export function staticFiles(root = fileURLToPath(new URL('../app/', import.meta.
   if (site?.draft===false) files.set('/config.js', {
     type: types['.js'], cache: 'no-store', get raw() { return Buffer.from('window.SELORA = ' + JSON.stringify(site) + '\n') }
   })
-  const connect = new Set(['https://pccs.phala.network',...machines])
+  const connect = new Set(['https://pccs.phala.network',...(site?.hotCA ? ['https://api.github.com','https://raw.githubusercontent.com','https://ntfy.sh'] : []),...machines])
   const csp = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval' " +
     [...scripts].join(' ') + "; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' " + [...connect].join(' ')
   function serve(req, res, path) {

@@ -40,14 +40,16 @@ function modelItem(m) {
   return 'image' in m ? { ...m, image: image ? m.image : null } : m
 }
 export async function models(fallback = []) {
+  if (cfg.pages) return fallback
   const initial = token
   const d = await json(cfg.draft ? 'data/models.json' : '/api/models')
   if (initial === token) applyOfficial(d)
   if (d?.solUsd) S.sol = +d.solUsd
   return d?.items?.map(modelItem).filter(Boolean) || fallback
 }
-export const machines = async () => (await json(cfg.draft ? 'data/machines.json' : '/api/machines'))?.items || []
+export const machines = async () => cfg.pages ? [] : (await json(cfg.draft ? 'data/machines.json' : '/api/machines'))?.items || []
 export async function model(mint, missing) {
+  if (cfg.pages) { missing?.(); return null }
   if (!mintOK(mint)) return null
   if (cfg.draft) {
     const m = (await models()).find((m) => m.mint === mint)
@@ -96,7 +98,7 @@ export async function candles(mint, tf) {
 }
 
 export function live(mint, onItems, reset) {
-  if (cfg.draft) return () => {}
+  if (cfg.draft || cfg.pages) return () => {}
   const source = new EventSource('/api/live' + (mint ? '?a=' + mint : ''))
   // 打开连接后补上读快照期间的空档，重连也需要补读。
   source.onopen = reset

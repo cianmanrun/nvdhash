@@ -2,6 +2,7 @@ import { t, $, $$, esc, cfg } from '../ui.js'
 import { A } from '../acct.js'
 import { openWallet } from '../order.js'
 import { inspect } from '../gguf.js'
+import { describe, exportJSON } from '../service.js'
 import { pick, machines, COST } from '../pad.js'
 import { machineClass } from '../flow/core.js'
 import { flowMore, openFlow, previewFlow, summary, watchPending } from '../flow/launch.js'
@@ -34,12 +35,13 @@ export default async function () {
   const inp = k => `<label class="fld"><span>${t(L + k)}</span><input name="${k}" placeholder="${t(L + 'ph.' + k)}" value="${esc(form[k])}"><small>${t(L + 'max.' + k)}</small></label>`
   const url = ([k, logo]) => `<label class="fld"><span>${logo ? `<img src="img/${logo === 'x' ? 'x' : 'brands/' + logo}.png" alt="">` : ''}${t(L + k)}</span><input name="${k}" type="url" maxlength="120" placeholder="${t(L + 'ph.' + k)}" value="${esc(form[k])}"></label>`
   const html = `<div class="create"><header><h1>${t(L + 'h')}</h1><p class="sub">${t(L + 'p')}</p></header>
+<p class="service-note" data-service>Checking the launch network…</p>
 <div data-pending aria-live="polite"></div>
 <form autocomplete="off" novalidate><div class="ccol">
   <section class="card"><h2>${t(L + 's1')}</h2><p class="hint">${t('pad.local')}</p>
     <div class="dropz" data-drop><b data-dt></b><span>${t(L + 'fileHint')}</span><button type="button" class="ghost" data-pickf></button></div>
     ${selector}
-    <dl class="kv" data-info></dl><p class="err" data-e1 role="alert"></p><input type="file" accept=".gguf" hidden data-file></section>
+    <dl class="kv" data-info></dl><button type="button" hidden class="ghost" data-export>Export inspection</button><p class="err" data-e1 role="alert"></p><input type="file" accept=".gguf" hidden data-file></section>
   <section class="card"><h2>${t(L + 's2')}</h2><p class="hint">${t(L + 'fixed')}</p>
     <div class="two">${inp('name')}${inp('symbol')}</div>
     <div class="fld"><span>${t(L + 'image')}</span><button type="button" class="imgz" data-img><i class="im" data-im></i><span><b>${t(L + 'choose')}</b><small>${t(L + 'imageHint')}</small></span></button><input type="file" accept="image/png,image/jpeg,image/webp" hidden data-image></div>
@@ -67,6 +69,11 @@ export default async function () {
 
   function mount(r) {
     const f = $('form', r), F = f.elements, drop = $('[data-drop]', r), inp = $('[data-file]', r), e1 = $('[data-e1]', r), err = $('[data-err]', r), img = $('[data-image]', r)
+    describe($('[data-service]', r), M)
+    const save = $('[data-export]', r)
+    save.onclick = () => {
+      if (pick.info) exportJSON('tensum-inspection', { type: 'tensum.local-inspection.v1', ...pick.info, params: String(pick.info.params), supply: String(pick.info.params), launched: false })
+    }
     const card = summary(r, M), pending = watchPending(r), submit = $('[data-go3]', r)
     // 提交时会重读名单，仍只允许使用填表时显示的类别。
     const selected = () => mixed ? F.machineClass.value : gpu ? 'gpu' : 'cpu'
@@ -79,6 +86,8 @@ export default async function () {
       $$('[data-sp]', r).forEach((e) => e.textContent = n); $('[data-sn]', r).textContent = form.name.trim().slice(0, 32) || t(L + 'name'); $('[data-ss]', r).textContent = form.symbol ? '$' + form.symbol.slice(0, 10) : t(L + 'symbol'); $('[data-sb]', r).textContent = +form.buy > 0 ? (+form.buy) + ' SOL' : t(L + 'noBuy')
       if (url) URL.revokeObjectURL(url); url = form.image && URL.createObjectURL(form.image); $$('[data-im]', r).forEach((e) => e.style.backgroundImage = url ? `url(${url})` : '')
       submit.textContent = t(resuming ? 'flow.resume' : L + (cfg.draft || A.on ? 'go' : 'connect'))
+      save.hidden = !info
+      if (!M.length) { submit.disabled = true; submit.textContent = 'Waiting for a verified node' }
       card.update(info, form.buy.replace(/^\./, '0.'), file?.size)
     }
     const restore = async () => {
@@ -107,7 +116,7 @@ export default async function () {
         if (seq !== fileSeq) return
         Object.assign(pick, { file: x, info })
         await restore()
-      } catch (e) { if (seq === fileSeq) e1.textContent = t('pad.err.' + e.code) || t('pad.err.other') }
+      } catch (e) { if (seq === fileSeq) e1.textContent = e.code === 'INVALID_GGUF' ? e.message : t('pad.err.' + e.code) || t('pad.err.other') }
     }
     $('[data-pickf]', r).onclick = () => inp.click(); inp.onchange = () => { take(inp.files[0]); inp.value = '' }
     drop.ondragover = (e) => { e.preventDefault(); drop.classList.add('over') }; drop.ondragleave = () => drop.classList.remove('over'); drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove('over'); take(e.dataTransfer.files[0]) }
@@ -133,7 +142,7 @@ export default async function () {
     $('.chips', r).onclick = (e) => { const b = e.target.closest('[data-buy]'); if (b) { F.buy.value = form.buy = b.dataset.buy; show() } }
     f.onsubmit = async (e) => {
       e.preventDefault()
-      if (submit.disabled) return
+      if (submit.disabled || !M.length) return
       if (!pick.info) return err.textContent = t('launch.err.file')
       const invalid = fieldError(form)
       if (invalid) return err.textContent = invalid

@@ -8,8 +8,9 @@
   },
   "scripts": {
     "start": "node server/index.mjs",
-    "test": "node --test server/test/",
-    "build": "node world/build.mjs moon"
+    "test": "node --test --test-concurrency=2 \"pad/server/test/*.test.mjs\" \"pad/machine/test/*.test.mjs\" \"app-test/*.test.mjs\"",
+    "build": "node scripts/build.mjs",
+    "bootstrap": "npm ci --prefix server && npm ci --prefix pad/launch"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",

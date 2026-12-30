@@ -53,7 +53,7 @@ async function bundle() {
   })
   const { inputs, outputs } = result.metafile
   for (const file of Object.keys(inputs)) {
-    if (!file.includes('/node_modules/') && !/^(?:server\/(?:common|index|limit|static)\.mjs|app\/pool\/wire\.mjs|pad\/(?:config\.json|(?:server|launch)\/[\w-]+\.mjs))$/.test(file))
+    if (!file.includes('/node_modules/') && !/^(?:server\/(?:common|index|limit|static|lab)\.mjs|app\/pool\/wire\.mjs|pad\/(?:config\.json|(?:server|launch)\/[\w-]+\.mjs))$/.test(file))
       throw Error('意外的构建输入 ' + file)
   }
   for (const {imports} of Object.values(outputs)) for (const {path: name} of imports)
@@ -65,9 +65,10 @@ async function bundle() {
 // 只允许网站实际使用的模块和资源。草稿和正式导出共用这份清单。
 const files = {
   '': 'index.html styles.css',
-  css:'flow.css model.css',
-  js:'acct api app chart copy docs-content fees gguf her order pad platform ui view-account wallet-tx',
-  'js/pages':'home models model launch creator admin docs',
+  css:'flow.css model.css lab.css',
+  sea:'engine.js onest.woff2 scene.js stop1.jpg stop2.jpg stop3.jpg stop4.jpg stop5.jpg tall.jpg theme.css three.core.js three.module.js tour.js unbounded.woff2 wide.jpg world.bin',
+  js:'ca service acct api app chart copy docs-content fees gguf her order pad platform ui view-account wallet-tx',
+  'js/pages':'lab home models model launch creator admin docs',
   'js/flow':'broadcast claim core launch resume sessions',
   'js/model':'attestation common details ledger machine migrate plot swap',
   vendor:'lightweight-charts.js LICENSE.txt pad-launch.js',
@@ -88,6 +89,7 @@ export function website() {
   }
   for (const name of fs.readdirSync(path.join(root, 'app/fonts/zh')))
     if (/^\d+\.woff2$/.test(name)) names.push('fonts/zh/' + name)
+  names.push("sea/three-LICENSE")
   return names
 }
 

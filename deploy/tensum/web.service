@@ -1,0 +1,21 @@
+[Unit]
+Description=Tensum web and answer service
+Wants=tensum-inference.service
+After=network-online.target tensum-inference.service
+[Service]
+User=tensum
+WorkingDirectory=/opt/tensum/current
+EnvironmentFile=/etc/tensum.env
+ExecStart=/opt/tensum/node24/bin/node server/index.mjs
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/tensum
+UMask=0077
+MemoryMax=800M
+[Install]
+WantedBy=multi-user.target

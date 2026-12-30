@@ -21,7 +21,7 @@ let sort = 'mcap', show = 'all', q = ''
 function officialTile(m, trending) {
   if (!m) return ''
   const cap = m.marketCapUsd == null && m.marketCapSol == null ? '—' : marketValue(m.marketCapUsd, m.marketCapSol)
-  const content = `<img class="coin" src="img/official.png?v=tensum" alt=""><span class="tile-id"><b>$${esc(m.symbol)}</b><span title="${esc(m.name)}">${esc(m.name)}</span></span><small>${t('lobby.official')}</small><span class="tile-value"><span><small>${t('model.mcap')}</small><b>${cap}</b></span></span>${trending ? '' : `<span class="tile-stage">${esc(m.venue)}</span>`}`
+  const content = `<img class="coin" src="img/official.png?v=prod1" alt=""><span class="tile-id"><b>$${esc(m.symbol)}</b><span title="${esc(m.name)}">${esc(m.name)}</span></span><small>${t('lobby.official')}</small><span class="tile-value"><span><small>${t('model.mcap')}</small><b>${cap}</b></span></span>${trending ? '' : `<span class="tile-stage">${esc(m.venue)}</span>`}`
   return `<article class="card tile" data-official data-mint="${esc(m.mint)}"><a href="https://pump.fun/coin/${encodeURIComponent(m.mint)}" target="_blank" rel="noopener noreferrer">${content}</a>${trending ? '' : copyButton(m.mint)}</article>`
 }
 
@@ -82,7 +82,8 @@ export default async function () {
   const tabs = (k, cur) => Object.entries(t(B + k)).map(([v, s]) => `<button data-${k}="${v}" aria-pressed="${v === cur}">${s}</button>`).join('')
   const intro = `<p class="model-rule">${t(B + 'p')}</p>`
   const html = `<div class="markets all lobby"><header><h1>${t(B + 'h')}</h1>${intro}${link('/launch', t('pad.cta.launch'), 'buy')}</header>
-  <section data-hot><h2>${t('lobby.trending')}</h2><div class="tiles hot-models">${trending()}</div></section>
+  <p class="service-note" data-service>Checking the launch network…</p>
+  <section data-hot hidden><h2>${t('lobby.trending')}</h2><div class="tiles hot-models">${trending()}</div></section>
   <section><h2>${t('lobby.all')}</h2>
   <div class="ctl"><label class="market-search"><input class="find" type="search" value="${esc(q)}" placeholder="${t(B + 'find')}" aria-label="${t(B + 'find')}" spellcheck="false"><kbd>Ctrl K</kbd></label>
   <div class="tabs stages" role="group">${tabs('show', show)}</div><div class="tabs sorts" role="group">${tabs('sort', sort)}</div>
@@ -92,9 +93,12 @@ export default async function () {
     const r = $('.lobby', root), input = $('.find', r), results = $('[data-results]', r)
     let turn = 0, pending = null
     const refreshPin = () => draw(true)
+    import('../service.js').then(m => m.describe($('[data-service]', r)))
+    $('[data-hot]', r).hidden = !index.size && !official()
     document.addEventListener('official', refreshPin)
     function draw(all = false) {
       if (all) patch($('.hot-models', r), trending())
+      $('[data-hot]', r).hidden = !index.size && !official()
       results.className = view === 'grid' ? 'tiles' : 'market-list'
       patch(results, rows())
     }
