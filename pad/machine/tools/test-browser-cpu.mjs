@@ -32,7 +32,7 @@ test('CPU browser launcher restricts the relay to one policy and preserves uploa
   assert.deepEqual((await (await get('/api/machines')).json()).items,[pin])
   for (const route of ['/launch.js','/wallet.mjs','/first-model.mjs'])
     assert.equal((await get(route)).status,200)
-  assert.equal(await (await get('/vendor/machine/verify.js')).text(),await readFile('client/verify.js','utf8'))
+  assert.equal(await (await get('/vendor/machine/verify.js')).text(),await readFile(new URL('../client/verify.js',import.meta.url),'utf8'))
   for (const route of ['/relay/upload/start','/relay//other','/relay/proof','/.cache/','/vendor/machine/tools/secret'])
     assert.equal((await get(route)).status,403)
   assert.equal((await fetch(origin+'/relay/status',{headers:{...headers,origin:'https://other.invalid'}})).status,403)
@@ -46,4 +46,34 @@ test('CPU browser launcher restricts the relay to one policy and preserves uploa
   for (const route of [path+'?window=3',path+'?window=2&x=1',path.slice(0,-1)+'finish?window=2'])
     assert.equal((await post(route,packet.subarray(0,1))).status,403)
   assert.equal(sent,2)
+})
+
+test('local operator helper verifies the owner signature and rejects changed accounts or non-upload requests', async t => {
+  const wire = new URL('../client/wire.js',import.meta.url)
+  const {base58,manifestBytes} = await import(wire.href)
+  const helper = await readFile(new URL('./rehearsal-wallet.mjs',import.meta.url),'utf8')
+  const wallet = await import('data:text/javascript;base64,'+Buffer.from(helper.replace('/vendor/machine/wire.js',wire.href)).toString('base64'))
+  const keys = await crypto.subtle.generateKey('Ed25519',false,['sign','verify'])
+  const owner = base58(new Uint8Array(await crypto.subtle.exportKey('raw',keys.publicKey)))
+  let signed = 0
+  const provider = {publicKey:owner,connect:async()=>({publicKey:owner}),signMessage:async bytes=>{
+    signed++
+    return {signature:new Uint8Array(await crypto.subtle.sign('Ed25519',keys.privateKey,bytes))}
+  }}
+  globalThis.window = {isSecureContext:true,solana:provider}
+  window.top = window
+  globalThis.location = new URL('http://127.0.0.1:41249/cpu')
+  t.after(()=>{delete globalThis.window;delete globalThis.location})
+  await assert.rejects(wallet.connect('1'.repeat(32)))
+  await wallet.connect(owner)
+  const packet=manifestBytes({machine:'1'.repeat(32),owner,client:'2'.repeat(64),nonce:'3'.repeat(64),size:123,
+    params:'100',previous:'',expires:Math.floor(Date.now()/1000)+300})
+  await assert.rejects(wallet.signMessage(Uint8Array.of(1,2)))
+  await assert.rejects(wallet.signMessage(new Uint8Array([...packet,10])))
+  assert.equal((await wallet.signMessage(packet)).length,64)
+  provider.publicKey='1'.repeat(32)
+  await assert.rejects(wallet.signMessage(packet))
+  assert.equal(signed,1)
+  location.pathname='/other'
+  await assert.rejects(wallet.connect(owner))
 })

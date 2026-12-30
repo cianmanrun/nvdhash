@@ -23,7 +23,7 @@ run.onclick=async()=>{
   await import('/first-model.mjs')
 }
 `
-const page='<!doctype html><meta charset="utf-8"><title>Selora CPU</title>'+
+const page='<!doctype html><meta charset="utf-8"><title>Tensum CPU</title>'+
   '<button>Verify hardware attestation</button><pre></pre><script type="module" src="/launch.js"></script>'
 const files={'/wallet.mjs':'rehearsal-wallet.mjs','/first-model.mjs':'first-model.mjs'}
 const get=/^\/(?:status|attestation\?nonce=[0-9a-f]{64}|card\/[0-9a-f]{64})$/
