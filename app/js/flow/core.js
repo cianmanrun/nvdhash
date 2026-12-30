@@ -92,6 +92,14 @@ export async function estimate(params, buy, owner, opt = {}) {
     prepayLamports: String(prepayLamports), totalLamports: String(totalLamports) }
 }
 
+export async function checkFunding(owner, required, opt = {}) {
+  if (!mintRE.test(owner) || typeof required !== 'bigint' || required <= 0n) throw fail('other')
+  const {lamports} = await api('balance/' + owner, opt)
+  if (typeof lamports !== 'string' || !/^(0|[1-9]\d{0,19})$/.test(lamports)) throw fail('other')
+  const available = BigInt(lamports)
+  if (available < required) throw Object.assign(fail('balance'), { available, required })
+}
+
 // 机器客户端会验证签收，但不导出摘要。按相同块边界重算，内存里只多留每块的 32 字节摘要。
 async function proofFor(file, session, record, signal) {
   if (!session || record.id !== session.id || session.manifest.size !== file.size || !record.accepted) throw fail('card')
@@ -286,10 +294,7 @@ export function createFlow({ owner, file, info, form, model, quote, machineClass
             quote.prepay?.gb !== cost.prepay.gb || quote.prepay?.days !== cost.prepay.days)
           quote = cost
           if (changed) throw Object.assign(fail('COST_CHANGED'), { quote })
-          const balance = await api('balance/' + owner, opt)
-          const amount = balance.lamports
-          if (!/^\d+$/.test(amount)) throw fail('other')
-          if (BigInt(amount) < cost.required) throw fail('balance')
+          await checkFunding(owner, cost.required, opt)
         }
         const details = model ? { mint: model.mint } : await metadata(form)
         check()
