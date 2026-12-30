@@ -1,9 +1,9 @@
 import { t, $, $$, cfg, esc, link, marketValue, price, solValue, usd, move, load, save } from '../ui.js'
 import { models, live, official } from '../pad.js'
-import { board, count } from './home.js?v=prod9'
+import { board, count } from './home.js?v=paramis1'
 import { meter, copyButton, copyClick } from '../model/common.js'
 
-const B = 'pad.board.', pref = 'selora.market.view'
+const B = 'pad.board.', pref = 'paramis.market.view'
 const byValue = (field) => (a, b) => {
   const usd = field + 'Usd', key = a[usd] != null && b[usd] != null ? usd : field + 'Sol'
   return (b[key] ?? -1) - (a[key] ?? -1)
@@ -20,7 +20,7 @@ let sort = 'mcap', show = 'all', q = ''
 function officialTile(m, trending) {
   if (!m) return ''
   const cap = m.marketCapUsd == null && m.marketCapSol == null ? (m.mint ? '—' : 'TBA') : marketValue(m.marketCapUsd, m.marketCapSol)
-  const content = `<img class="coin" src="img/icon.png?v=prod9" alt=""><span class="tile-id"><b>$TENSUM</b><span>Tensum</span></span><small class="official-tag">Official token</small><span class="tile-value"><span><small>Market cap</small><b>${cap}</b></span><span>${m.change24h==null?'':move(m.change24h)}</span></span>${trending ? '' : `<span class="tile-stage">${esc(m.venue)}${m.mint?'':' · CA TBA'}</span>`}`
+  const content = `<img class="coin" src="img/icon.png?v=paramis1" alt=""><span class="tile-id"><b>$PARAMIS</b><span>Paramis</span></span><small class="official-tag">Official token</small><span class="tile-value"><span><small>Market cap</small><b>${cap}</b></span><span>${m.change24h==null?'':move(m.change24h)}</span></span>${trending ? '' : `<span class="tile-stage">${esc(m.venue)}${m.mint?'':' · CA TBA'}</span>`}`
   const target = m.mint ? `href="https://pump.fun/coin/${encodeURIComponent(m.mint)}" target="_blank" rel="noopener noreferrer"` : 'aria-disabled="true"'
   return `<article class="card tile" data-official data-mint="${esc(m.mint||'')}"><a ${target}>${content}</a>${trending || !m.mint ? '' : copyButton(m.mint)}</article>`
 }

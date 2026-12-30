@@ -14,7 +14,7 @@ const num = (s) => +String(s).replace(/[,$\s]/g, '').replace(/([\d.]+)([kKmMbB�
 
 export default async function (addr) {
   await 0; const a = addr || load('selora.last') || (S.markets?.find((x) => x.hero === 0) || S.markets?.[0])?.address, m = a && await market(a)
-  if (!m) return { html: `<section class="blank"><h1>${t('trade.missing')}</h1>${link('/', t('trade.back'), 'buy')}</section>`, title: 'Tensum' }
+  if (!m) return { html: `<section class="blank"><h1>${t('trade.missing')}</h1>${link('/', t('trade.back'), 'buy')}</section>`, title: 'Paramis' }
   save('selora.last', m.address); lib()
   // 没选过周期时按币的年龄给：新币看分钟，老币看小时，图上才有足够的K线
   const age = (Date.now() - Date.parse(m.createdAt || 0)) / 36e5; let tf = frames.includes(mine) ? mine : age < 8 ? '1m' : age < 30 ? '5m' : age < 120 ? '15m' : age < 900 ? '1h' : '4h'

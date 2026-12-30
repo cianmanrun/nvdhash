@@ -31,11 +31,11 @@ async function attach(w, silent) {
     if (L && !L.some(x => x.address === A.address && x.chains?.includes('solana:mainnet'))) disconnect()
   })
   session = { provider: w.provider, account: a }
-  Object.assign(A, empty(), { on: true, address: a.address, wallet: w.name }); save('tensum.wallet', w.name); say()
+  Object.assign(A, empty(), { on: true, address: a.address, wallet: w.name }); save('paramis.wallet', w.name); say()
 }
 export const connect = (w) => attach(w)
 export function disconnect() {
   const provider = session?.provider
   Promise.resolve().then(() => provider?.features?.['standard:disconnect']?.disconnect()).catch(() => {})
-  ++request; stop?.(); stop = session = null; Object.assign(A, empty()); save('tensum.wallet', ''); say() }
-export const resume = () => { const n = load('tensum.wallet'), go = () => { const w = n && wallets().find((x) => x.found && x.name === n); if (w && !A.on && !request) attach(w, true).catch(() => {}) }; go(); setTimeout(go, 600) }
+  ++request; stop?.(); stop = session = null; Object.assign(A, empty()); save('paramis.wallet', ''); say() }
+export const resume = () => { const n = load('paramis.wallet'), go = () => { const w = n && wallets().find((x) => x.found && x.name === n); if (w && !A.on && !request) attach(w, true).catch(() => {}) }; go(); setTimeout(go, 600) }

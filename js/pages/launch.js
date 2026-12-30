@@ -81,7 +81,7 @@ ${cfg.walletMigration && M.length ? '<p class="service-note">At graduation, a vo
     describe($('[data-service]', r), M)
     const save = $('[data-export]', r)
     save.onclick = () => {
-      if (pick.info) exportJSON('tensum-inspection', { type: 'tensum.local-inspection.v1', ...pick.info, params: String(pick.info.params), supply: String(pick.info.params), launched: false })
+      if (pick.info) exportJSON('paramis-inspection', { type: 'paramis.local-inspection.v1', ...pick.info, params: String(pick.info.params), supply: String(pick.info.params), launched: false })
     }
     const box = $('[data-tensors]', r), meter = $('progress', box), root = $('[data-root]', box)
     const cancel = $('[data-stop]', box), compare = $('[data-compare]', box), record = $('[data-record]', box)
@@ -115,7 +115,7 @@ ${cfg.walletMigration && M.length ? '<p class="service-note">At graduation, a vo
       try {
         if (x.size > 6 * 1024 * 1024) throw Error()
         const d = JSON.parse(await x.text())
-        if (d.type !== 'tensum.launch-file.v1' || d.launched !== false || !/^\d{1,16}$/.test(d.params) ||
+        if (!['paramis.launch-file.v1','tensum.launch-file.v1'].includes(d.type) || d.launched !== false || !/^\d{1,16}$/.test(d.params) ||
             !['image/png','image/jpeg','image/webp'].includes(d.mime)) throw Error()
         const raw = Uint8Array.from(atob(d.image), c => c.charCodeAt(0))
         const image = new File([raw], 'artwork', { type:d.mime })
@@ -137,7 +137,7 @@ ${cfg.walletMigration && M.length ? '<p class="service-note">At graduation, a vo
         err.textContent = e1.textContent = ''
         note.textContent = 'Loaded. Select the GGUF file again to recalculate its supply. Expected parameters: ' + d.params
         show()
-      } catch { note.textContent = 'Invalid launch file. Select a JSON file saved by Tensum.' }
+      } catch { note.textContent = 'Invalid launch file. Select a JSON file saved by Paramis.' }
     }
     const card = summary(r, M), pending = watchPending(r), submit = $('[data-go3]', r)
     // 提交时会重读名单，仍只允许使用填表时显示的类别。
@@ -260,7 +260,7 @@ ${cfg.walletMigration && M.length ? '<p class="service-note">At graduation, a vo
           bitmap.close()
           const details = await metadata({ ...form, buy })
           if (revision !== current || !r.isConnected) return
-          exportJSON('tensum-launch', {type:'tensum.launch-file.v1', launched:false, ...details, mime, params, commitment:pick.info.commitment})
+          exportJSON('paramis-launch', {type:'paramis.launch-file.v1', launched:false, ...details, mime, params, commitment:pick.info.commitment})
           note.textContent = 'Saved artwork and settings. No weights, transaction or wallet details included.'
           $('[data-local]', r).textContent = 'Launch file saved. No tokens were minted.'
         } catch { err.textContent = 'Unable to read the artwork. Choose another image.' }

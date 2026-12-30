@@ -12,13 +12,13 @@ export async function verifyReply(receipt, expected) {
   const key=await crypto.subtle.importKey('spki',decode(publicKey),'Ed25519',false,['verify'])
   if(!await crypto.subtle.verify('Ed25519',key,decode(signature),encoder.encode(payload))) throw Error()
   const data=JSON.parse(payload)
-  if(data.schema!=='tensum.hosted-reply.v1'||data.model!==model||data.sha256!==hash||!data.answer||
+  if(!['paramis.hosted-reply.v1','tensum.hosted-reply.v1'].includes(data.schema)||data.model!==model||data.sha256!==hash||!data.answer||
     expected && (expected.prompt!==data.prompt||expected.nonce!==data.nonce)) throw Error()
   return data
 }
 export default function lab(){
   const html=`<section class="lab">
-    <header><p class="eyebrow">Tensum / Inference</p><h1>AI Lab</h1>
+    <header><p class="eyebrow">Paramis / Inference</p><h1>AI Lab</h1>
     <p>Ask Qwen a question. Check the server’s signature in your browser and keep the signed reply.</p></header>
     <div class="lab-layout"><div>
       <form><label for="prompt">Your question</label>
@@ -80,7 +80,7 @@ export default function lab(){
         show(await verifyReply(data,body),data)
       }catch{result.textContent=message}finally{busy=false;update()}
     }
-    el('[data-save]').onclick=()=>exportJSON('tensum-reply',receipt)
+    el('[data-save]').onclick=()=>exportJSON('paramis-reply',receipt)
     el('[data-load]').onclick=()=>file.click()
     file.onchange=async()=>{
       const f=file.files[0];file.value=''
@@ -98,5 +98,5 @@ export default function lab(){
     const timer=setInterval(()=>{ if(!document.hidden)check() },20000)
     return ()=>{clearInterval(timer);ac.abort()}
   }
-  return {html,mount,title:'AI Lab · Tensum'}
+  return {html,mount,title:'AI Lab · Paramis'}
 }

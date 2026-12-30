@@ -15,7 +15,7 @@ const mintOK = (s) => /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(s) || cfg.draft && /^
 let token=null, version=-1, sequence=-1
 export function official() {
   if (cfg.draft) return null
-  return token || {mint:cfg.ca||'',name:'Tensum',symbol:'TENSUM',venue:'pump.fun'}
+  return token || {mint:cfg.ca||'',name:'Paramis',symbol:'PARAMIS',venue:'pump.fun'}
 }
 export function setCA(ca) {
   if(cfg.draft || (ca && !mintOK(ca)) || (cfg.ca || '')===(ca || '')) return
@@ -26,6 +26,7 @@ export function setCA(ca) {
 function applyOfficial(data) {
   if(cfg.draft || !data)return
   const m=data.official
+  if (m && m.name !== 'Paramis') return
   if(cfg.liveCA) {
     const rev=data.revision, seq=data.sequence
     if(!Number.isSafeInteger(rev) || !Number.isSafeInteger(seq) || rev<version || (rev===version && seq<=sequence)) return
@@ -37,7 +38,7 @@ function applyOfficial(data) {
   if(m?.kind!=='official' || !mintOK(m.mint) || m.mint!==data.ca || !['pump.fun','PumpSwap'].includes(m.venue)) return
   if(cfg.liveCA){version=data.revision;sequence=data.sequence}
   cfg.ca=m.mint
-  token={...m,name:'Tensum',symbol:'TENSUM'}
+  token={...m,name:'Paramis',symbol:'PARAMIS'}
   document.dispatchEvent(new Event('official'))
 }
 export function watchOfficial(legacy){
