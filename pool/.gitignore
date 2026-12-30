@@ -1,0 +1,6 @@
+/.tmp/
+/.cargo-home/
+/.npm-cache/
+/node_modules/
+/target/
+/wasm-env/

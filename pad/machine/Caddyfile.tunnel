@@ -1,0 +1,13 @@
+gpu1.seloradark.com {
+	request_body {
+		max_size 4194332
+	}
+	reverse_proxy 127.0.0.1:51240 {
+		transport http {
+			versions 1.1
+			keepalive 3s
+			response_header_timeout 360s
+			compression off
+		}
+	}
+}

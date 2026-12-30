@@ -1,0 +1,77 @@
+{
+  "note": "用户于 2026-12-30 确认初始市值 28 SOL、毕业门槛 85 SOL。曲线和毕业池交易费均为 1%，Meteora 取其中 20%，余款创作者 38%、平台 62%。毕业抽 5% 全归平台并计入本模型算力账。发行按机器签收字节数向上取整至十进制 GB，每 GB 每天 0.06 SOL，预付 1 天。平台先垫机时，照常记账，暂不开余额不足下线和 API 收费。",
+  "decimals": 6,
+  "dbcProgram": "dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN",
+  "quote": "So11111111111111111111111111111111111111112",
+  "fee": {
+    "curveBps": 100,
+    "trading": {
+      "enabled": true,
+      "creatorPct": 38,
+      "platformPct": 62
+    },
+    "migration": {
+      "enabled": true,
+      "feePct": 5,
+      "creatorPct": 0,
+      "platformPct": 100
+    },
+    "prepay": {
+      "enabled": true,
+      "fileBytes": 0,
+      "fileBytesByCommitment": {},
+      "days": 1,
+      "lamportsPerGbDay": 20000000
+    },
+    "compute": {
+      "enabled": false,
+      "minLamports": 0
+    },
+    "api": {
+      "enabled": false,
+      "lamportsPerCall": 0,
+      "computePct": 0,
+      "creatorPct": 0,
+      "platformPct": 0,
+      "buybackPct": 0
+    }
+  },
+  "curve": {
+    "startMarketCapSol": 28,
+    "graduationSol": 85,
+    "note": "85 SOL 已在 LiteSVM 达标并迁移。官方 keeper 代办未确认，后端只准备待签交易。"
+  },
+  "machine": {
+    "provider": "phala",
+    "sizes": {
+      "tdx.large": 0.232,
+      "tdx.xlarge": 0.464,
+      "h200": 5.5,
+      "h100": 3.08
+    },
+    "first": "h100",
+    "maxFileGb": 4,
+    "gpuMinHours": 24,
+    "note": "用户 2026-12-30 定：第一台租 Phala 的 H100（每小时 3.08 美元，约每天 74 美元，页面写要先问有没有货）。"
+  },
+  "platformWallet": null,
+  "genesis": {
+    "name": "SeloraX 1.0",
+    "symbol": "SELX",
+    "params": "1543714304",
+    "platformCoin": false,
+    "note": "用户 2026-12-30 定：符号 SELX，不算平台币。"
+  },
+  "official": {
+    "mint": "GStktw8W5raASsbC3bh5h4sqeSgpCP5XTWTv96vopump",
+    "name": "Selora",
+    "symbol": "SLR",
+    "venue": "pump.fun",
+    "dev": "43aD1bwhnabqmQXSvnstBRSR2VsiRCwJJjofpZjB1ZHD",
+    "note": "用户 2026-12-30 给的官方代币 CA 和 dev 地址，币由用户自己在 pump.fun 发。给的时候链上还不存在。"
+  },
+  "hidden": [
+    "4yfdunLpE5NtuU1DfiZX2rG54RCmAxuHn6mfUNdy98So"
+  ],
+  "hiddenNote": "用户 2026-12-30 要求把试水币 STEST 从站上屏蔽。"
+}

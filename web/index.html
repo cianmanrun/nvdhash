@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>An AI mine on the moon</title><link rel="icon" href="data:,"><style>
+*{box-sizing:border-box}body{margin:0;-webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0;height:100lvh;background:url(./first-wide.jpg) center/cover}#c{width:100%;height:100%;display:block;opacity:0;transition:opacity .7s}.live #c{opacity:1}#road{height:1000vh}
+.hero{position:fixed;pointer-events:none;will-change:opacity}h1{margin:0}h1 span{display:block;white-space:nowrap}.go{pointer-events:auto;border:0;cursor:pointer;transition:background .2s,transform .12s}.go:active{transform:translateY(2px)}
+.lang{position:fixed;right:clamp(16px,2.4vw,60px);top:clamp(14px,2.4vh,40px);min-height:44px;padding:0 14px;border-radius:3px;border:1px solid;cursor:pointer;background:none;color:inherit}
+nav button{cursor:pointer;color:inherit;background:none;border:0;padding:0;font:inherit}button{font-family:inherit}
+@media (max-aspect-ratio:1/1){#stage{background-image:url(./first-tall.jpg)}}
+</style><link rel="preload" href="./space.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:F;src:url(./space.woff2) format('woff2');font-weight:300 700;font-display:block}
+html{background:#050506}body{color:#f6f6f4;font-family:F,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}#stage{background-color:#050506}
+.hero{left:0;right:0;top:clamp(56px,8.4vh,120px);display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 20px}
+h1{font-weight:400;font-size:clamp(40px,5.6vw,156px);line-height:.98;letter-spacing:-.045em}:lang(zh) h1{font-weight:600;font-size:clamp(36px,4.9vw,136px);line-height:1.12;letter-spacing:-.02em}
+.go{margin-top:clamp(16px,2.6vh,36px);font-weight:600;font-size:clamp(15px,1.1vw,24px);line-height:1;color:#0a0a0b;background:#f6f6f4;border-radius:3px;padding:1.05em 1.7em}.go:hover{background:#ff9a4a}
+.lang{border-color:#ffffff40;background:#050506b0;font-size:15px}.lang:hover{border-color:#fff}:focus-visible{outline:2px solid #ff7a1a;outline-offset:3px}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(clamp(14px,3vh,44px),env(safe-area-inset-bottom));display:flex;gap:clamp(4px,.8vw,22px);background:#050506c4;border-radius:4px;padding:8px 14px}
+nav button{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:62px;padding:6px 4px;font-size:13px;font-weight:500;line-height:1;color:#a9abae;white-space:nowrap}nav i{width:20px;height:20px;border-radius:50%;background:#33353a;box-shadow:inset calc(20px*var(--k)) 0 0 #f2f2ef}nav button:hover,nav button[aria-current=true]{color:#fff}nav button[aria-current=true] i{outline:2px solid #ff7a1a;outline-offset:2px}
+@media (max-width:700px){h1,:lang(zh) h1{font-size:clamp(34px,11vw,64px)}.hero{top:max(74px,10vh)}nav{gap:0;padding:8px 4px;width:calc(100vw - 20px);justify-content:space-between}nav button{min-width:0;flex:1;font-size:11.5px;padding:8px 0}}@media (max-height:480px){.hero{top:16px}h1{font-size:30px}nav span{display:none}nav button{min-width:44px}}
+@media (min-width:2000px) and (min-height:1000px){nav{zoom:1.5}}
+</style></head>
+<body><div id="stage"><canvas id="c" aria-hidden="true"></canvas></div>
+<main><div class="hero"><h1></h1><button class="go" type="button"></button></div><button class="lang" type="button"></button><nav></nav></main><div id="road"></div>
+<script type="module">import { ui } from './ui.js'
+ui({ text: { en: { h: ['An AI mine', 'on X Layer'], go: 'Land at the base', n: ['Orbit', 'Domes', 'GPU field', 'Crater', 'Launch pad', 'Core'] }, zh: { h: ['X Layer 上的', 'AI 算力矿'], go: '降落到基地', n: ['轨道', '圆顶', '显卡阵列', '矿坑', '发射台', '核心'] } }, stops: [0, .2, .4, .6, .8, 1], item: (b, i) => b.firstChild.style.setProperty('--k', i / 5) })</script>
+<script type="module" src="./scene.js"></script></body></html>

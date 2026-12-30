@@ -1,0 +1,21 @@
+# Append to Dockerfile so the VM uses the same verified build stage and tests.
+FROM ubuntu:24.04@sha256:2cdbdced2e493da98397988c0b9d4da21e8d4e4294a9bda51ee17d2df95e246a AS vm
+ADD --checksum=sha256:ad3b3f0619a997ee81e61249c7add881df84d8427bb7f49d2db86660f24f5b11 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/libnvat_1.2.2.1780962352-1_amd64.deb /tmp/libnvat.deb
+ADD --checksum=sha256:fda9427638f39b48440af767c98439719b727879fb74441317e23440513602a6 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/nvattest_1.2.2.1780962352-1_amd64.deb /tmp/nvattest.deb
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    ca-certificates libgomp1 libstdc++6 libssl3t64 util-linux /tmp/libnvat.deb /tmp/nvattest.deb \
+    && rm -rf /var/lib/apt/lists/* /tmp/libnvat.deb /tmp/nvattest.deb
+COPY --from=build /usr/local/bin/node /usr/local/bin/node
+COPY --from=build /opt/cuda /opt/cuda
+WORKDIR /opt/machine
+COPY --from=build /opt/machine/*.mjs /opt/machine/package.json ./
+COPY --from=build /opt/machine/client ./client
+ENV NODE_ENV=production HOST=0.0.0.0 DATA_DIR=/var/lib/selora \
+    LD_LIBRARY_PATH=/opt/cuda:/usr/local/nvidia/lib64:/usr/local/nvidia/lib
+RUN install -d -m 0755 /run/selora-tdx /run/tsm-report && install -d -o 1000 -g 1000 -m 0700 /var/lib/selora
+USER 1000:1000
+RUN node --version && node --check vm-tsm.mjs && node --check server.mjs \
+    && test -x /usr/bin/prlimit && test -r /opt/cuda/libggml-cuda.so && test -r /opt/cuda/libcublas.so.12 \
+    && /opt/cuda/llama-server --version && nvattest version && nvattest collect-evidence --help
+EXPOSE 41240
+CMD ["node","server.mjs"]

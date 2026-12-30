@@ -1,0 +1,15 @@
+# Install the appropriate PyTorch build before these packages.
+torch>=2.5
+transformers==4.53.3
+peft==0.16.0
+accelerate==1.8.1
+safetensors>=0.5.3,<1
+tokenizers==0.21.4
+huggingface-hub>=0.34,<1
+numpy>=1.26,<2.3
+mistral-common==1.8.5
+sentencepiece>=0.2,<1
+tiktoken>=0.9,<1
+protobuf>=4
+PyYAML>=6
+requests>=2.32

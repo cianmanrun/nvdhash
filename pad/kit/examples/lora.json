@@ -1,0 +1,15 @@
+{
+  "method": "lora",
+  "base": "../models/chat",
+  "data": "qa.jsonl",
+  "system_prompt": "You are an astronomy assistant. Answer in one or two sentences.",
+  "epochs": 2,
+  "rank": 8,
+  "learning_rate": 0.0002,
+  "max_length": 256,
+  "seed": 17,
+  "quantization": "Q4_K_M",
+  "llama_cpp": "../llama.cpp",
+  "quantizer": "../llama.cpp/build/bin/llama-quantize",
+  "output": "../runs/astronomy"
+}

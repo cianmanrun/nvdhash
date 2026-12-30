@@ -1,0 +1,22 @@
+[package]
+name = "registry"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+pinocchio = { version = "=0.12.0", features = ["cpi", "account-resize"] }
+pinocchio-system = { version = "=0.7.0", features = ["account-resize"] }
+solana-define-syscall = "=5.4.0"
+sha2 = { version = "=0.10.9", default-features = false, features = ["force-soft-compact"] }
+
+[profile.release]
+opt-level = "z"
+strip = "symbols"
+lto = "fat"
+codegen-units = 1
+overflow-checks = true
+panic = "abort"

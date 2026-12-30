@@ -1,0 +1,41 @@
+services:
+  machine:
+    image: ${SELORA_REPOSITORY:?A public repository path is required}@sha256:38214da0b85a309abaa1ddae7dde77b51245baebf791940d625fd0e6ebdf80f1
+    platform: linux/amd64
+    init: true
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 256
+    cpus: 8
+    mem_limit: 13g
+    memswap_limit: 13g
+    shm_size: 11gb
+    ulimits:
+      core: 0
+      stack: {soft: 2097152, hard: 8388608}
+    environment:
+      MEMORY_GIB: "13"
+      DISK_GIB: "24"
+      LLAMA_THREADS: "8"
+      INFERENCE_DEVICE: cpu
+      SELORA_GPU_ATTEST: "0"
+      DSTACK_ROOT_EPOCH: "0"
+      DSTACK_APP_EPOCH: "0"
+      MINTS_FILE: /var/lib/selora/mints.json
+      CORS_ORIGIN: https://seloradark.com
+    volumes:
+      - sealed:/var/lib/selora
+      - /var/run/dstack.sock:/var/run/dstack.sock:ro
+    ports:
+      - "41240:41240"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:41240/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 360s
+volumes:
+  sealed:
+    name: selora-machine-v1

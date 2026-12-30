@@ -1,0 +1,16 @@
+{
+  "arity": 8,
+  "batched": 147,
+  "blowup": 32,
+  "chunks": 8,
+  "constraints": 71,
+  "end": 64,
+  "list": 104,
+  "maxDegree": 4,
+  "pow": 17,
+  "proven": 104,
+  "queries": 35,
+  "rows": 2048,
+  "unique": 50,
+  "width": 38
+}

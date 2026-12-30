@@ -1,0 +1,361 @@
+{
+  "metrics": {
+    "solc": "0.8.30+commit.73712a01.Emscripten.clang",
+    "sizes": {
+      "SeloraPool": 20501,
+      "Verify": 13950
+    },
+    "maxBytes": 116320,
+    "maxTrade": 117316,
+    "extension": 3,
+    "blowup": 32,
+    "arity": 8,
+    "queries": 35,
+    "pow": 17,
+    "rounds": 2,
+    "rows": 2048,
+    "width": 38,
+    "security": {
+      "batched": 147,
+      "chunks": 8,
+      "conjectured": 128,
+      "constraints": 71,
+      "list": 104,
+      "maxDegree": 4,
+      "proven": 104,
+      "unique": 50
+    }
+  },
+  "gas": {
+    "deposit": {
+      "bytes": 196,
+      "execution": 784674,
+      "intrinsic": 23248,
+      "refund": 19900,
+      "total": 788022,
+      "okb": "0.00001576044"
+    },
+    "buy": {
+      "bytes": 111236,
+      "execution": 14525492,
+      "intrinsic": 1787024,
+      "refund": 19900,
+      "total": 16292616,
+      "okb": "0.00032585232"
+    },
+    "sell": {
+      "bytes": 113636,
+      "execution": 14702826,
+      "intrinsic": 1825172,
+      "refund": 44600,
+      "total": 16483398,
+      "okb": "0.00032966796"
+    },
+    "withdraw": {
+      "bytes": 111044,
+      "execution": 13688164,
+      "intrinsic": 1785644,
+      "refund": 19900,
+      "total": 15453908,
+      "okb": "0.00030907816"
+    }
+  },
+  "proofs": [
+    {
+      "ms": 10609,
+      "bytes": 110240,
+      "calldata": 111236,
+      "stages": [
+        "witness",
+        "prove",
+        "verify",
+        "done"
+      ]
+    },
+    {
+      "ms": 11880,
+      "bytes": 112640,
+      "calldata": 113380,
+      "stages": [
+        "witness",
+        "prove",
+        "verify",
+        "done"
+      ]
+    },
+    {
+      "ms": 9755,
+      "bytes": 112640,
+      "calldata": 113636,
+      "stages": [
+        "witness",
+        "prove",
+        "verify",
+        "done"
+      ]
+    },
+    {
+      "ms": 4419,
+      "bytes": 110304,
+      "calldata": 111044,
+      "stages": [
+        "witness",
+        "prove",
+        "verify",
+        "done"
+      ]
+    },
+    {
+      "ms": 21437,
+      "bytes": 108640,
+      "calldata": 109380,
+      "stages": [
+        "witness",
+        "prove",
+        "verify",
+        "done"
+      ]
+    }
+  ],
+  "rejected": {
+    "重做有效证明挪用别人的 partial": "BadPartial",
+    "买入全额等于协议费加代发费": "Minimum",
+    "order.tokenIn": "InvalidRoute",
+    "order.amountIn": "Statement",
+    "order.tokenOut": "NotVect",
+    "order.minOut": "ExternalData",
+    "order.deadline": "ExternalData",
+    "order.triggerKind": "ExternalData",
+    "order.triggerPrice": "ExternalData",
+    "order.executor": "ExternalData",
+    "order.relayFee": "ExternalData",
+    "order.partialOut": "ExternalData",
+    "memo.0": "ExternalData",
+    "memo.1": "ExternalData",
+    "memo.2": "ExternalData",
+    "过期": "Expired",
+    "执行人不符": "Executor",
+    "上限没到": "Trigger",
+    "非法触发类型": "Trigger",
+    "未知根": "UnknownRoot",
+    "错误树号": "UnknownRoot",
+    "费率调低": "Fee",
+    "成交归属替换": "InvalidProof",
+    "假找零": "InvalidProof",
+    "篡改证明": "InvalidProof",
+    "截断证明": "InvalidProof",
+    "尾随字节": "InvalidProof",
+    "同笔双花": "AlreadySpent",
+    "单地址超额": "Cap",
+    "总存款超额": "Cap",
+    "成交净额太少": "Minimum",
+    "毕业后成交净额太少": "Minimum",
+    "trade 超过 118000 字节": "Statement",
+    "非 OKB 计价": "NonNative",
+    "伪造交易对": "PairMismatch",
+    "代币重入": "Reentry",
+    "他人钥匙花存款": "客户端归属检查",
+    "锁定中的代发费": "LockedToken",
+    "重放": "AlreadySpent",
+    "未毕业取币": "LockedToken",
+    "transfer 返回 false": "TransferFailed",
+    "收款少到账": "BalanceDelta",
+    "下限没到": "Trigger",
+    "approve 返回 false": "TransferFailed",
+    "毕业时交易对未就绪": "PairMismatch",
+    "卖出报价全额等于两费": "Minimum",
+    "卖出全额等于两费": "Minimum",
+    "拒收地址直接领取": "TransferFailed",
+    "暂停仅挡存款": "Paused",
+    "改提现地址": "ExternalData",
+    "改提现代发费": "ExternalData",
+    "取出金额等于代发费": "InvalidAmount",
+    "取出金额小于代发费": "InvalidAmount",
+    "改提现执行人": "ExternalData",
+    "取出执行人不符": "Executor",
+    "取出 memo.0": "ExternalData",
+    "取出 memo.1": "ExternalData",
+    "取出重放": "AlreadySpent",
+    "低于最低存入": "InvalidAmount",
+    "恢复后零上限仍有效": "Cap",
+    "取出不返还地址额度": "Cap",
+    "待领款占总限额": "Cap",
+    "非 guardian setAddressCap": "NotGuardian",
+    "非 guardian setMinDeposit": "NotGuardian",
+    "非 guardian setTotalCap": "NotGuardian",
+    "非 guardian setDepositsPaused": "NotGuardian",
+    "非 guardian transferGuardian": "NotGuardian",
+    "非 guardian renounceGuardian": "NotGuardian",
+    "禁止转交零地址": "InvalidGuardian",
+    "旧 guardian 失权": "NotGuardian",
+    "放弃后无法恢复": "NotGuardian",
+    "超过 96 位": "InvalidAmount",
+    "零存款": "InvalidAmount",
+    "报价全部扣光": "Minimum",
+    "FRI 第1轮重建开值": "Verify.Invalid(20)",
+    "FRI 第1轮兄弟扩域值": "Verify.Invalid(20)",
+    "FRI 第1轮兄弟次序": "Verify.Invalid(20)",
+    "FRI 第1轮开值行盐": "Verify.Invalid(20)",
+    "FRI 第1轮路径摘要": "Verify.Invalid(20)",
+    "FRI 第2轮重建开值": "Verify.Invalid(21)",
+    "FRI 第2轮兄弟扩域值": "Verify.Invalid(21)",
+    "FRI 第2轮兄弟次序": "Verify.Invalid(21)",
+    "FRI 第2轮开值行盐": "Verify.Invalid(21)",
+    "FRI 第2轮路径摘要": "Verify.Invalid(21)",
+    "FRI 末多项式系数": "Verify.Invalid(4)",
+    "FRI 非规范第三分量": "Verify.Invalid(2)"
+  },
+  "recovery": [
+    {
+      "name": "deposit",
+      "notes": 1,
+      "leaves": 1,
+      "rootMatches": true,
+      "assetsMatch": true
+    },
+    {
+      "name": "rollback",
+      "notes": 1,
+      "leaves": 1,
+      "rootMatches": true,
+      "assetsMatch": true
+    },
+    {
+      "name": "buy",
+      "notes": 1,
+      "leaves": 4,
+      "rootMatches": true,
+      "assetsMatch": true
+    },
+    {
+      "name": "sell",
+      "notes": 1,
+      "leaves": 7,
+      "rootMatches": true,
+      "assetsMatch": true
+    },
+    {
+      "name": "withdraw",
+      "notes": 0,
+      "leaves": 9,
+      "rootMatches": true,
+      "assetsMatch": true
+    }
+  ],
+  "checks": [
+    "模拟满树切换，同位置同叶跨树不冲突",
+    "相同叶子按位置双输入，旧根可用，两个非零找零",
+    "买入拒收 OKB 时记入代发方，未毕业也可另址领取 OKB",
+    "曲线买单同一份证明在毕业后改走 V2，按执行时储备成交",
+    "毕业后取币，用户与执行人按原币分账，代币账本为零",
+    "曲线卖单同一份证明在毕业后改走 V2，WOKB 解包成功",
+    "两合约拒收 OKB，卖出与取出均成功，guardian 不能领取，原受益人改址领清",
+    "最坏 guardian 限额双零且暂停，仍正常卖出和代发取出，仅余 OKB 协议费",
+    "恢复后历史地址限额未释放，取出与领取释放实际总额度，待领 OKB 计入占用",
+    "独立 BIP-39 校验、错误校验和、陌生助记词、逐步清空重扫",
+    "uint96 最大值存入、恢复、证明和零费自提",
+    "399 wei 协议费为零，minOut 等于净额，开放执行人可由他人提交并收到 1 wei",
+    "抢先复制 partial、memo、错额和完整存款，原件可恢复，完整同额副本另记一份",
+    "Rust 固定编码往返，正式验证器与仅本地开值故障测试对照均接受原件"
+  ],
+  "buy": {
+    "tokenIn": "0x0000000000000000000000000000000000000000",
+    "tokenOut": "0x18Aa7Fa6FbAEE0307bD94604633707733967F204",
+    "amountIn": "10000000000000000",
+    "swapIn": "9974990000000000",
+    "gross": "526419545700469077258972",
+    "fee": "25000000000000",
+    "relay": "10000000000",
+    "net": "526419545700469077258972",
+    "price": "18948745504"
+  },
+  "sell": {
+    "tokenIn": "0x18Aa7Fa6FbAEE0307bD94604633707733967F204",
+    "tokenOut": "0x0000000000000000000000000000000000000000",
+    "amountIn": "526419545700469077258972",
+    "swapIn": "526419545700469077258972",
+    "gross": "9776487698999999",
+    "fee": "24441219247499",
+    "relay": "10000000000",
+    "net": "9752036479752500",
+    "price": "18571665468"
+  },
+  "junk": {
+    "wei": 1,
+    "first": {
+      "bytes": 100,
+      "execution": 783891,
+      "intrinsic": 21460,
+      "refund": 19900,
+      "total": 785451,
+      "okb": "0.00001570902"
+    },
+    "second": {
+      "bytes": 100,
+      "execution": 734659,
+      "intrinsic": 21460,
+      "refund": 19900,
+      "total": 736219,
+      "okb": "0.00001472438"
+    },
+    "forged": {
+      "bytes": 196,
+      "execution": 715542,
+      "intrinsic": 22864,
+      "refund": 19900,
+      "total": 718506,
+      "okb": "0.00001437012"
+    },
+    "times": [
+      {
+        "kind": "空",
+        "count": 100,
+        "recoverMs": 1.28,
+        "treeMs": 35.18
+      },
+      {
+        "kind": "空",
+        "count": 1000,
+        "recoverMs": 17.38,
+        "treeMs": 208.44
+      },
+      {
+        "kind": "伪造84字节",
+        "count": 100,
+        "recoverMs": 186.52,
+        "treeMs": 21.99
+      },
+      {
+        "kind": "伪造84字节",
+        "count": 1000,
+        "recoverMs": 963.05,
+        "treeMs": 115.52
+      },
+      {
+        "kind": "匹配副本",
+        "count": 100,
+        "recoverMs": 120.25,
+        "treeMs": 13.61
+      },
+      {
+        "kind": "匹配副本",
+        "count": 1000,
+        "recoverMs": 3532.62,
+        "treeMs": 287.19
+      }
+    ]
+  },
+  "seconds": 239.528,
+  "run": {
+    "rpc": false,
+    "seconds": 290.371,
+    "times": {
+      "test --release": 0.896,
+      "run --release": 42.679,
+      "build --release": 2.151,
+      "test/build.mjs": 1.614,
+      "test/offline.mjs": 243.031
+    },
+    "node": "v24.13.0"
+  }
+}

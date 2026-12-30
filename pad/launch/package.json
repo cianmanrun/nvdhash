@@ -1,0 +1,18 @@
+{
+  "name": "@selora/launch",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node test/build.mjs"
+  },
+  "dependencies": {
+    "@meteora-ag/cp-amm-sdk": "2.0.1",
+    "@meteora-ag/dynamic-bonding-curve-sdk": "3.0.1",
+    "@solana-program/system": "0.16.0",
+    "@solana-program/token": "0.16.0",
+    "@solana/kit": "8.7.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

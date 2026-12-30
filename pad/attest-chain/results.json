@@ -1,0 +1,1759 @@
+{
+  "program": "6cYYEJpgX81eDZFL1v35PF3Wgc94eydn4cEknuXVjrS4",
+  "elf": 41016,
+  "elfSha256": "84556cd297f12933be07ad7cec885b9361869b3d0cfa0ad69230dc12d5ee88d1",
+  "rate": 2575,
+  "testPublicKeys": {
+    "sponsor": "5sBFvezqGFsrs9mRPsG1uKnfsSVGAtAATZpmxoMG2ePV",
+    "submitter": "4mq19r7Ee88HqoPcS9NHpzuN22wQX9kcZC391Hutooms",
+    "witnesses": [
+      "FS2x6Q6UeR3jZAt5J9V3ZPT6SB1HRvucm6LwZMwJjmp6",
+      "6rs4GtieAfaT7tj88RxCN3bxfb64PoZte69jUam4xr79",
+      "EEtxJwyUB6rUG6wuEd1gSmMeXhAHzaE2fTc89Df4J4G9"
+    ]
+  },
+  "snapshot": {
+    "from": 1798504488,
+    "until": 1801094642,
+    "seen": 1798584583,
+    "reviewed": 1798584657,
+    "fmspc": "20A06F000000",
+    "tcbEvaluationDataNumber": 20,
+    "qeEvaluationDataNumber": 20,
+    "intelSha256": "183e82b3f4de374465ed77e66795ba88e1b08b5753095849990001c1bdb8d7fe",
+    "certSha256": "b126400e544ff6bd73e32cd1ed7510addef35e5f7249edabbc6705766bcdc41b"
+  },
+  "success": [
+    {
+      "name": "见证",
+      "bytes": 669,
+      "cu": 3725,
+      "fee": 15000,
+      "rent": 1048025
+    },
+    {
+      "name": "暂存 + 上传 0",
+      "bytes": 1220,
+      "cu": 3419,
+      "fee": 5000,
+      "rent": 13745350
+    },
+    {
+      "name": "上传 980",
+      "bytes": 1217,
+      "cu": 253,
+      "fee": 5000,
+      "rent": 0
+    },
+    {
+      "name": "上传 1990",
+      "bytes": 1217,
+      "cu": 253,
+      "fee": 5000,
+      "rent": 0
+    },
+    {
+      "name": "上传 3000",
+      "bytes": 1217,
+      "cu": 253,
+      "fee": 5000,
+      "rent": 0
+    },
+    {
+      "name": "上传 4010",
+      "bytes": 1207,
+      "cu": 253,
+      "fee": 5000,
+      "rent": 0
+    },
+    {
+      "name": "QE",
+      "bytes": 803,
+      "cu": 4137,
+      "fee": 10000,
+      "rent": 0
+    },
+    {
+      "name": "Quote",
+      "bytes": 1147,
+      "cu": 1549,
+      "fee": 10000,
+      "rent": 0,
+      "metered": 153
+    },
+    {
+      "name": "RTMR3 1",
+      "bytes": 775,
+      "cu": 268049,
+      "fee": 5000,
+      "rent": 0,
+      "metered": 267508
+    },
+    {
+      "name": "登记",
+      "bytes": 946,
+      "cu": 18272,
+      "fee": 10000,
+      "rent": -12826075
+    }
+  ],
+  "tests": [
+    {
+      "name": "未授权见证",
+      "tx": [
+        {
+          "name": "未授权见证",
+          "bytes": 669,
+          "cu": 225,
+          "fee": 15000,
+          "rent": 0,
+          "error": "InstructionError(0, Custom(15))"
+        }
+      ]
+    },
+    {
+      "name": "Intel 材料到期",
+      "tx": [
+        {
+          "name": "过期材料",
+          "bytes": 669,
+          "cu": 3720,
+          "fee": 15000,
+          "rent": 0,
+          "error": "InstructionError(0, Custom(12))"
+        }
+      ]
+    },
+    {
+      "name": "见证方延长 Intel 有效期",
+      "tx": [
+        {
+          "name": "超长有效期",
+          "bytes": 669,
+          "cu": 3725,
+          "fee": 15000,
+          "rent": 1048025
+        },
+        {
+          "name": "暂存 + 上传 0",
+          "bytes": 1220,
+          "cu": 3419,
+          "fee": 5000,
+          "rent": 13745350
+        },
+        {
+          "name": "上传 980",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 1990",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 3000",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 4010",
+          "bytes": 1207,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "QE",
+          "bytes": 803,
+          "cu": 4137,
+          "fee": 10000,
+          "rent": 0
+        },
+        {
+          "name": "Quote",
+          "bytes": 1147,
+          "cu": 1549,
+          "fee": 10000,
+          "rent": 0,
+          "metered": 153
+        },
+        {
+          "name": "RTMR3 1",
+          "bytes": 775,
+          "cu": 268049,
+          "fee": 5000,
+          "rent": 0,
+          "metered": 267508
+        },
+        {
+          "name": "超过 Intel 签名上限",
+          "bytes": 946,
+          "cu": 2923,
+          "fee": 10000,
+          "rent": 0,
+          "error": "InstructionError(1, Custom(19))"
+        },
+        {
+          "name": "退暂存",
+          "bytes": 204,
+          "cu": 264,
+          "fee": 5000,
+          "rent": -13745350
+        }
+      ]
+    },
+    {
+      "name": "相同 QE 身份不能推翻快照",
+      "tx": [
+        {
+          "name": "同版本",
+          "bytes": 846,
+          "cu": 2493,
+          "fee": 10000,
+          "rent": 0,
+          "error": "InstructionError(1, Custom(17))"
+        }
+      ]
+    },
+    {
+      "name": "篡改 Intel 签名的 QE Identity",
+      "tx": [
+        {
+          "name": "暂存 + 上传 0",
+          "bytes": 1220,
+          "cu": 3419,
+          "fee": 5000,
+          "rent": 13745350
+        },
+        {
+          "name": "上传 980",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 1990",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 3000",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 4010",
+          "bytes": 1207,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "QE",
+          "bytes": 803,
+          "cu": 4137,
+          "fee": 10000,
+          "rent": 0
+        },
+        {
+          "name": "Quote",
+          "bytes": 1147,
+          "cu": 1549,
+          "fee": 10000,
+          "rent": 0,
+          "metered": 153
+        },
+        {
+          "name": "RTMR3 1",
+          "bytes": 775,
+          "cu": 268049,
+          "fee": 5000,
+          "rent": 0,
+          "metered": 267508
+        },
+        {
+          "name": "无效 Intel 签名",
+          "bytes": 946,
+          "cu": 0,
+          "fee": 10000,
+          "rent": 0,
+          "error": "InstructionError(0, Custom(2))"
+        },
+        {
+          "name": "退暂存",
+          "bytes": 204,
+          "cu": 264,
+          "fee": 5000,
+          "rent": -13745350
+        }
+      ]
+    },
+    {
+      "name": "未过异议期",
+      "tx": [
+        {
+          "name": "暂存 + 上传 0",
+          "bytes": 1220,
+          "cu": 3419,
+          "fee": 5000,
+          "rent": 13745350
+        },
+        {
+          "name": "上传 980",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 1990",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 3000",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 4010",
+          "bytes": 1207,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "QE",
+          "bytes": 803,
+          "cu": 4137,
+          "fee": 10000,
+          "rent": 0
+        },
+        {
+          "name": "Quote",
+          "bytes": 1147,
+          "cu": 1549,
+          "fee": 10000,
+          "rent": 0,
+          "metered": 153
+        },
+        {
+          "name": "RTMR3 1",
+          "bytes": 775,
+          "cu": 268049,
+          "fee": 5000,
+          "rent": 0,
+          "metered": 267508
+        },
+        {
+          "name": "未过异议期",
+          "bytes": 946,
+          "cu": 524,
+          "fee": 10000,
+          "rent": 0,
+          "error": "InstructionError(1, Custom(14))"
+        },
+        {
+          "name": "退暂存",
+          "bytes": 204,
+          "cu": 264,
+          "fee": 5000,
+          "rent": -13745350
+        }
+      ]
+    },
+    {
+      "name": "TD 调试位",
+      "tx": [
+        {
+          "name": "暂存 + 上传 0",
+          "bytes": 1220,
+          "cu": 3419,
+          "fee": 5000,
+          "rent": 13745350
+        },
+        {
+          "name": "上传 980",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 1990",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 3000",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 4010",
+          "bytes": 1207,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "TD 调试位",
+          "bytes": 803,
+          "cu": 1207,
+          "fee": 10000,
+          "rent": 0,
+          "error": "InstructionError(1, Custom(31))"
+        },
+        {
+          "name": "退暂存",
+          "bytes": 204,
+          "cu": 264,
+          "fee": 5000,
+          "rent": -13745350
+        }
+      ]
+    },
+    {
+      "name": "尾部非零",
+      "tx": [
+        {
+          "name": "暂存 + 上传 0",
+          "bytes": 1220,
+          "cu": 3419,
+          "fee": 5000,
+          "rent": 13745350
+        },
+        {
+          "name": "上传 980",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 1990",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 3000",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 4010",
+          "bytes": 1207,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "尾部非零",
+          "bytes": 803,
+          "cu": 1136,
+          "fee": 10000,
+          "rent": 0,
+          "error": "InstructionError(1, Custom(30))"
+        },
+        {
+          "name": "退暂存",
+          "bytes": 204,
+          "cu": 264,
+          "fee": 5000,
+          "rent": -13745350
+        }
+      ]
+    },
+    {
+      "name": "quote 正文改一字节",
+      "tx": [
+        {
+          "name": "暂存 + 上传 0",
+          "bytes": 1220,
+          "cu": 3419,
+          "fee": 5000,
+          "rent": 13745350
+        },
+        {
+          "name": "上传 980",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 1990",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 3000",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 4010",
+          "bytes": 1207,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "QE",
+          "bytes": 803,
+          "cu": 4137,
+          "fee": 10000,
+          "rent": 0
+        },
+        {
+          "name": "quote 正文改一字节",
+          "bytes": 1147,
+          "cu": 0,
+          "fee": 10000,
+          "rent": 0,
+          "error": "InstructionError(0, Custom(2))"
+        },
+        {
+          "name": "退暂存",
+          "bytes": 204,
+          "cu": 264,
+          "fee": 5000,
+          "rent": -13745350
+        }
+      ]
+    },
+    {
+      "name": "QE 签名改一字节",
+      "tx": [
+        {
+          "name": "暂存 + 上传 0",
+          "bytes": 1220,
+          "cu": 3419,
+          "fee": 5000,
+          "rent": 13745350
+        },
+        {
+          "name": "上传 980",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 1990",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 3000",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 4010",
+          "bytes": 1207,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "QE 签名改一字节",
+          "bytes": 803,
+          "cu": 0,
+          "fee": 10000,
+          "rent": 0,
+          "error": "InstructionError(0, Custom(2))"
+        },
+        {
+          "name": "退暂存",
+          "bytes": 204,
+          "cu": 264,
+          "fee": 5000,
+          "rent": -13745350
+        }
+      ]
+    },
+    {
+      "name": "证书更改",
+      "tx": [
+        {
+          "name": "暂存 + 上传 0",
+          "bytes": 1220,
+          "cu": 3419,
+          "fee": 5000,
+          "rent": 13745350
+        },
+        {
+          "name": "上传 980",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 1990",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 3000",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 4010",
+          "bytes": 1207,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "证书更改",
+          "bytes": 803,
+          "cu": 3206,
+          "fee": 10000,
+          "rent": 0,
+          "error": "InstructionError(1, Custom(32))"
+        },
+        {
+          "name": "退暂存",
+          "bytes": 204,
+          "cu": 264,
+          "fee": 5000,
+          "rent": -13745350
+        }
+      ]
+    },
+    {
+      "name": "AK 绑定更改",
+      "tx": [
+        {
+          "name": "暂存 + 上传 0",
+          "bytes": 1220,
+          "cu": 3419,
+          "fee": 5000,
+          "rent": 13745350
+        },
+        {
+          "name": "上传 980",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 1990",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 3000",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 4010",
+          "bytes": 1207,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "AK 绑定更改",
+          "bytes": 803,
+          "cu": 3779,
+          "fee": 10000,
+          "rent": 0,
+          "error": "InstructionError(1, Custom(34))"
+        },
+        {
+          "name": "退暂存",
+          "bytes": 204,
+          "cu": 264,
+          "fee": 5000,
+          "rent": -13745350
+        }
+      ]
+    },
+    {
+      "name": "替换公钥",
+      "tx": [
+        {
+          "name": "暂存 + 上传 0",
+          "bytes": 1220,
+          "cu": 3419,
+          "fee": 5000,
+          "rent": 13745350
+        },
+        {
+          "name": "上传 980",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 1990",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 3000",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 4010",
+          "bytes": 1207,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "QE",
+          "bytes": 803,
+          "cu": 4137,
+          "fee": 10000,
+          "rent": 0
+        },
+        {
+          "name": "替换公钥",
+          "bytes": 1147,
+          "cu": 1504,
+          "fee": 10000,
+          "rent": 0,
+          "metered": 153,
+          "error": "InstructionError(1, Custom(36))"
+        },
+        {
+          "name": "退暂存",
+          "bytes": 204,
+          "cu": 264,
+          "fee": 5000,
+          "rent": -13745350
+        }
+      ]
+    },
+    {
+      "name": "替换 nonce",
+      "tx": [
+        {
+          "name": "暂存 + 上传 0",
+          "bytes": 1220,
+          "cu": 3419,
+          "fee": 5000,
+          "rent": 13745350
+        },
+        {
+          "name": "上传 980",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 1990",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 3000",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 4010",
+          "bytes": 1207,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "QE",
+          "bytes": 803,
+          "cu": 4137,
+          "fee": 10000,
+          "rent": 0
+        },
+        {
+          "name": "替换 nonce",
+          "bytes": 1147,
+          "cu": 1504,
+          "fee": 10000,
+          "rent": 0,
+          "metered": 153,
+          "error": "InstructionError(1, Custom(36))"
+        },
+        {
+          "name": "退暂存",
+          "bytes": 204,
+          "cu": 264,
+          "fee": 5000,
+          "rent": -13745350
+        }
+      ]
+    },
+    {
+      "name": "替换 box",
+      "tx": [
+        {
+          "name": "暂存 + 上传 0",
+          "bytes": 1220,
+          "cu": 3419,
+          "fee": 5000,
+          "rent": 13745350
+        },
+        {
+          "name": "上传 980",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 1990",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 3000",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 4010",
+          "bytes": 1207,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "QE",
+          "bytes": 803,
+          "cu": 4137,
+          "fee": 10000,
+          "rent": 0
+        },
+        {
+          "name": "替换 box",
+          "bytes": 1147,
+          "cu": 1504,
+          "fee": 10000,
+          "rent": 0,
+          "metered": 153,
+          "error": "InstructionError(1, Custom(36))"
+        },
+        {
+          "name": "退暂存",
+          "bytes": 204,
+          "cu": 264,
+          "fee": 5000,
+          "rent": -13745350
+        }
+      ]
+    },
+    {
+      "name": "事件少一条",
+      "tx": [
+        {
+          "name": "暂存 + 上传 0",
+          "bytes": 1220,
+          "cu": 3419,
+          "fee": 5000,
+          "rent": 13745350
+        },
+        {
+          "name": "上传 980",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 1990",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 3000",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 4010",
+          "bytes": 1207,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "QE",
+          "bytes": 803,
+          "cu": 4137,
+          "fee": 10000,
+          "rent": 0
+        },
+        {
+          "name": "Quote",
+          "bytes": 1147,
+          "cu": 1549,
+          "fee": 10000,
+          "rent": 0,
+          "metered": 153
+        },
+        {
+          "name": "RTMR3 1",
+          "bytes": 756,
+          "cu": 246388,
+          "fee": 5000,
+          "rent": 0,
+          "metered": 245847
+        },
+        {
+          "name": "事件少一条",
+          "bytes": 946,
+          "cu": 3096,
+          "fee": 10000,
+          "rent": 0,
+          "error": "InstructionError(1, Custom(40))"
+        },
+        {
+          "name": "退暂存",
+          "bytes": 204,
+          "cu": 264,
+          "fee": 5000,
+          "rent": -13745350
+        }
+      ]
+    },
+    {
+      "name": "compose 不匹配",
+      "tx": [
+        {
+          "name": "暂存 + 上传 0",
+          "bytes": 1220,
+          "cu": 3419,
+          "fee": 5000,
+          "rent": 13745350
+        },
+        {
+          "name": "上传 980",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 1990",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 3000",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 4010",
+          "bytes": 1207,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "QE",
+          "bytes": 803,
+          "cu": 4137,
+          "fee": 10000,
+          "rent": 0
+        },
+        {
+          "name": "Quote",
+          "bytes": 1147,
+          "cu": 1549,
+          "fee": 10000,
+          "rent": 0,
+          "metered": 153
+        },
+        {
+          "name": "RTMR3 1",
+          "bytes": 775,
+          "cu": 268049,
+          "fee": 5000,
+          "rent": 0,
+          "metered": 267508
+        },
+        {
+          "name": "compose 不匹配",
+          "bytes": 946,
+          "cu": 3030,
+          "fee": 10000,
+          "rent": 0,
+          "error": "InstructionError(1, Custom(41))"
+        },
+        {
+          "name": "退暂存",
+          "bytes": 204,
+          "cu": 264,
+          "fee": 5000,
+          "rent": -13745350
+        }
+      ]
+    },
+    {
+      "name": "App ID 不匹配",
+      "tx": [
+        {
+          "name": "暂存 + 上传 0",
+          "bytes": 1220,
+          "cu": 3419,
+          "fee": 5000,
+          "rent": 13745350
+        },
+        {
+          "name": "上传 980",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 1990",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 3000",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 4010",
+          "bytes": 1207,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "QE",
+          "bytes": 803,
+          "cu": 4137,
+          "fee": 10000,
+          "rent": 0
+        },
+        {
+          "name": "Quote",
+          "bytes": 1147,
+          "cu": 1549,
+          "fee": 10000,
+          "rent": 0,
+          "metered": 153
+        },
+        {
+          "name": "RTMR3 1",
+          "bytes": 775,
+          "cu": 268049,
+          "fee": 5000,
+          "rent": 0,
+          "metered": 267508
+        },
+        {
+          "name": "App ID 不匹配",
+          "bytes": 946,
+          "cu": 3057,
+          "fee": 10000,
+          "rent": 0,
+          "error": "InstructionError(1, Custom(41))"
+        },
+        {
+          "name": "退暂存",
+          "bytes": 204,
+          "cu": 264,
+          "fee": 5000,
+          "rent": -13745350
+        }
+      ]
+    },
+    {
+      "name": "快照超时",
+      "tx": [
+        {
+          "name": "暂存 + 上传 0",
+          "bytes": 1220,
+          "cu": 3419,
+          "fee": 5000,
+          "rent": 13745350
+        },
+        {
+          "name": "上传 980",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 1990",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 3000",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 4010",
+          "bytes": 1207,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "QE",
+          "bytes": 803,
+          "cu": 4137,
+          "fee": 10000,
+          "rent": 0
+        },
+        {
+          "name": "Quote",
+          "bytes": 1147,
+          "cu": 1549,
+          "fee": 10000,
+          "rent": 0,
+          "metered": 153
+        },
+        {
+          "name": "RTMR3 1",
+          "bytes": 775,
+          "cu": 268049,
+          "fee": 5000,
+          "rent": 0,
+          "metered": 267508
+        },
+        {
+          "name": "快照超时",
+          "bytes": 946,
+          "cu": 508,
+          "fee": 10000,
+          "rent": 0,
+          "error": "InstructionError(1, Custom(13))"
+        },
+        {
+          "name": "退暂存",
+          "bytes": 204,
+          "cu": 264,
+          "fee": 5000,
+          "rent": -13745350
+        }
+      ]
+    },
+    {
+      "name": "登记前材料到期",
+      "tx": [
+        {
+          "name": "暂存 + 上传 0",
+          "bytes": 1220,
+          "cu": 3419,
+          "fee": 5000,
+          "rent": 13745350
+        },
+        {
+          "name": "上传 980",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 1990",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 3000",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 4010",
+          "bytes": 1207,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "QE",
+          "bytes": 803,
+          "cu": 4137,
+          "fee": 10000,
+          "rent": 0
+        },
+        {
+          "name": "Quote",
+          "bytes": 1147,
+          "cu": 1549,
+          "fee": 10000,
+          "rent": 0,
+          "metered": 153
+        },
+        {
+          "name": "RTMR3 1",
+          "bytes": 775,
+          "cu": 268049,
+          "fee": 5000,
+          "rent": 0,
+          "metered": 267508
+        },
+        {
+          "name": "登记前材料到期",
+          "bytes": 946,
+          "cu": 496,
+          "fee": 10000,
+          "rent": 0,
+          "error": "InstructionError(1, Custom(12))"
+        },
+        {
+          "name": "退暂存",
+          "bytes": 204,
+          "cu": 264,
+          "fee": 5000,
+          "rent": -13745350
+        }
+      ]
+    },
+    {
+      "name": "预编译与暂存不一致",
+      "tx": [
+        {
+          "name": "暂存 + 上传 0",
+          "bytes": 1220,
+          "cu": 3419,
+          "fee": 5000,
+          "rent": 13745350
+        },
+        {
+          "name": "上传 980",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 1990",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 3000",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 4010",
+          "bytes": 1207,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "QE",
+          "bytes": 803,
+          "cu": 4137,
+          "fee": 10000,
+          "rent": 0
+        },
+        {
+          "name": "独立有效的另一消息",
+          "bytes": 1147,
+          "cu": 652,
+          "fee": 10000,
+          "rent": 0,
+          "error": "InstructionError(1, Custom(21))"
+        },
+        {
+          "name": "退暂存",
+          "bytes": 204,
+          "cu": 264,
+          "fee": 5000,
+          "rent": -13745350
+        }
+      ]
+    },
+    {
+      "name": "跳过分片",
+      "tx": [
+        {
+          "name": "暂存 + 上传 0",
+          "bytes": 1220,
+          "cu": 3419,
+          "fee": 5000,
+          "rent": 13745350
+        },
+        {
+          "name": "乱序",
+          "bytes": 1217,
+          "cu": 210,
+          "fee": 5000,
+          "rent": 0,
+          "error": "InstructionError(0, Custom(6))"
+        },
+        {
+          "name": "退暂存",
+          "bytes": 204,
+          "cu": 264,
+          "fee": 5000,
+          "rent": -13745350
+        }
+      ]
+    },
+    {
+      "name": "第三方不能关闭暂存",
+      "tx": [
+        {
+          "name": "暂存 + 上传 0",
+          "bytes": 1220,
+          "cu": 3419,
+          "fee": 5000,
+          "rent": 13745350
+        },
+        {
+          "name": "非提交人退款",
+          "bytes": 204,
+          "cu": 163,
+          "fee": 5000,
+          "rent": 0,
+          "error": "InstructionError(0, Custom(1))"
+        },
+        {
+          "name": "退暂存",
+          "bytes": 204,
+          "cu": 264,
+          "fee": 5000,
+          "rent": -13745350
+        }
+      ]
+    },
+    {
+      "name": "预编译指令偏移表",
+      "tx": [
+        {
+          "name": "暂存 + 上传 0",
+          "bytes": 1220,
+          "cu": 3419,
+          "fee": 5000,
+          "rent": 13745350
+        },
+        {
+          "name": "上传 980",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 1990",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 3000",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 4010",
+          "bytes": 1207,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "非规范索引",
+          "bytes": 803,
+          "cu": 4007,
+          "fee": 10000,
+          "rent": 0,
+          "error": "InstructionError(1, Custom(20))"
+        }
+      ]
+    },
+    {
+      "name": "最后一步前冻结",
+      "tx": [
+        {
+          "name": "暂存 + 上传 0",
+          "bytes": 1220,
+          "cu": 3419,
+          "fee": 5000,
+          "rent": 13745350
+        },
+        {
+          "name": "上传 980",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 1990",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 3000",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 4010",
+          "bytes": 1207,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "QE",
+          "bytes": 803,
+          "cu": 4137,
+          "fee": 10000,
+          "rent": 0
+        },
+        {
+          "name": "Quote",
+          "bytes": 1147,
+          "cu": 1549,
+          "fee": 10000,
+          "rent": 0,
+          "metered": 153
+        },
+        {
+          "name": "RTMR3 1",
+          "bytes": 775,
+          "cu": 268049,
+          "fee": 5000,
+          "rent": 0,
+          "metered": 267508
+        },
+        {
+          "name": "异议",
+          "bytes": 332,
+          "cu": 331,
+          "fee": 10000,
+          "rent": 0
+        },
+        {
+          "name": "冻结后登记",
+          "bytes": 946,
+          "cu": 457,
+          "fee": 10000,
+          "rent": 0,
+          "error": "InstructionError(1, Custom(11))"
+        },
+        {
+          "name": "退暂存",
+          "bytes": 204,
+          "cu": 264,
+          "fee": 5000,
+          "rent": -13745350
+        }
+      ]
+    },
+    {
+      "name": "重复登记",
+      "tx": [
+        {
+          "name": "暂存 + 上传 0",
+          "bytes": 1220,
+          "cu": 3419,
+          "fee": 5000,
+          "rent": 13745350
+        },
+        {
+          "name": "上传 980",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 1990",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 3000",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 4010",
+          "bytes": 1207,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "QE",
+          "bytes": 803,
+          "cu": 4137,
+          "fee": 10000,
+          "rent": 0
+        },
+        {
+          "name": "Quote",
+          "bytes": 1147,
+          "cu": 1549,
+          "fee": 10000,
+          "rent": 0,
+          "metered": 153
+        },
+        {
+          "name": "RTMR3 1",
+          "bytes": 775,
+          "cu": 268049,
+          "fee": 5000,
+          "rent": 0,
+          "metered": 267508
+        },
+        {
+          "name": "重复登记",
+          "bytes": 946,
+          "cu": 3246,
+          "fee": 10000,
+          "rent": 0,
+          "error": "InstructionError(1, Custom(2))"
+        },
+        {
+          "name": "退暂存",
+          "bytes": 204,
+          "cu": 264,
+          "fee": 5000,
+          "rent": -13745350
+        }
+      ]
+    },
+    {
+      "name": "公开提交较新 Intel 签名",
+      "tx": [
+        {
+          "name": "测试旧快照",
+          "bytes": 669,
+          "cu": 5225,
+          "fee": 15000,
+          "rent": 1048025
+        },
+        {
+          "name": "新版 QE 异议",
+          "bytes": 846,
+          "cu": 2653,
+          "fee": 10000,
+          "rent": 0
+        },
+        {
+          "name": "已冻结",
+          "bytes": 846,
+          "cu": 154,
+          "fee": 10000,
+          "rent": 0,
+          "error": "InstructionError(1, Custom(11))"
+        }
+      ]
+    },
+    {
+      "name": "未授权冻结",
+      "tx": [
+        {
+          "name": "非见证",
+          "bytes": 332,
+          "cu": 283,
+          "fee": 10000,
+          "rent": 0,
+          "error": "InstructionError(0, Custom(15))"
+        }
+      ]
+    },
+    {
+      "name": "登记后异议阻止再次使用",
+      "tx": [
+        {
+          "name": "异议",
+          "bytes": 332,
+          "cu": 331,
+          "fee": 10000,
+          "rent": 0
+        },
+        {
+          "name": "暂存 + 上传 0",
+          "bytes": 1220,
+          "cu": 3419,
+          "fee": 5000,
+          "rent": 13745350
+        },
+        {
+          "name": "上传 980",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 1990",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 3000",
+          "bytes": 1217,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "上传 4010",
+          "bytes": 1207,
+          "cu": 253,
+          "fee": 5000,
+          "rent": 0
+        },
+        {
+          "name": "已冻结",
+          "bytes": 803,
+          "cu": 447,
+          "fee": 10000,
+          "rent": 0,
+          "error": "InstructionError(1, Custom(11))"
+        },
+        {
+          "name": "退暂存",
+          "bytes": 204,
+          "cu": 264,
+          "fee": 5000,
+          "rent": -13745350
+        }
+      ]
+    }
+  ],
+  "deployment": {
+    "deposit": 106483975,
+    "buffer": 106041075
+  },
+  "record": {
+    "address": "BjX78MEZ8yGNPXb4v3Ki8tdbPzw45WEgcQ3puKyaFM7z",
+    "machine": "6TzxDQmTw4sMkNohRif2SZSpmxZocAw2vtVTiiaE7L8r",
+    "composeHash": "b5c5c88bc45d89ae20c014fe1f72888cfa44d1e11ba13b0ece39ce4e57ae5973",
+    "appId": "ad9280fe239c32709cc851b1745642615d0265f9",
+    "bootHash": "fd12c1e547a3572c6f2321fb328582cac4b7ca11855204df42f60ea437b60437",
+    "verifiedAt": 1798584718,
+    "snapshot": "7irGbq4raTRV6CqwHzrpXmBHQGjNhwJS9Tm9nEcW8Sp3",
+    "quoteSha256": "14e184bc0c2daec3a64ecb02c278e0b1bfa534c6c2589e128828ea5715c28cb2",
+    "nextUpdate": 1801094642,
+    "nonce": "c816fbf30c6581e33484b02999240321b7ba0953ae3542e75781f91c92b506dc"
+  },
+  "total": {
+    "bytes": 10418,
+    "cu": 300163,
+    "fee": 75000,
+    "rent": 1967300
+  },
+  "lookup": [
+    "registered",
+    "early",
+    "expired",
+    "missing",
+    "policy",
+    "owner",
+    "invalid-signature",
+    "disputed"
+  ]
+}

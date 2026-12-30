@@ -1,0 +1,128 @@
+{
+  "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "workerThreads": 1,
+  "samples": [
+    {
+      "ticks": 220,
+      "stages": [
+        [
+          "witness",
+          0
+        ],
+        [
+          "prove",
+          51
+        ],
+        [
+          "verify",
+          4364
+        ],
+        [
+          "done",
+          4417
+        ]
+      ],
+      "ms": 4417,
+      "bytes": 112640,
+      "calldata": 113636
+    },
+    {
+      "ticks": 209,
+      "stages": [
+        [
+          "witness",
+          0
+        ],
+        [
+          "prove",
+          67
+        ],
+        [
+          "verify",
+          4133
+        ],
+        [
+          "done",
+          4203
+        ]
+      ],
+      "ms": 4203,
+      "bytes": 112160,
+      "calldata": 113156
+    },
+    {
+      "ticks": 215,
+      "stages": [
+        [
+          "witness",
+          0
+        ],
+        [
+          "prove",
+          64
+        ],
+        [
+          "verify",
+          4275
+        ],
+        [
+          "done",
+          4318
+        ]
+      ],
+      "ms": 4318,
+      "bytes": 111168,
+      "calldata": 112164
+    },
+    {
+      "ticks": 215,
+      "stages": [
+        [
+          "witness",
+          0
+        ],
+        [
+          "prove",
+          42
+        ],
+        [
+          "verify",
+          4265
+        ],
+        [
+          "done",
+          4314
+        ]
+      ],
+      "ms": 4314,
+      "bytes": 110880,
+      "calldata": 111876
+    },
+    {
+      "ticks": 229,
+      "stages": [
+        [
+          "witness",
+          0
+        ],
+        [
+          "prove",
+          72
+        ],
+        [
+          "verify",
+          4550
+        ],
+        [
+          "done",
+          4588
+        ]
+      ],
+      "ms": 4588,
+      "bytes": 112480,
+      "calldata": 113476
+    }
+  ],
+  "median": 4318,
+  "max": 4588
+}

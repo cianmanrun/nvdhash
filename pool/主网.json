@@ -1,0 +1,332 @@
+{
+  "block": 79788034,
+  "pool": "0xfcb933ce69f20c1ce9f74b76d3aafd555b44de78",
+  "batch": "0x6ac60775a4e70ba1ca71979cc011d7c0931e661f",
+  "verifier": "0xe509fd69883cad622740d004899c2fb5578977e9",
+  "user": "0x74209b3393d3d5978ced0e54a67adf9fec4fa4d7",
+  "recipient": "0x51bc03c987cd0ae9dfcb4faa829ab88cd46e7cc7",
+  "treasury": "0x5849608d97969fad8847b731396f8ead175d9e00",
+  "guardian": "0x0e8ae9f0813e56d187e504efdc88498dbdb4663f",
+  "amount": "10000000000000000",
+  "bps": 25,
+  "relay": "10000000000",
+  "results": [
+    {
+      "token": "0x18aa7fa6fbaee0307bd94604633707733967f204",
+      "graduated": false,
+      "spot": "30841879394",
+      "quote": [
+        "9974990000000000",
+        "320066088773471606743516",
+        "25000000000000",
+        "320066088773471606743516"
+      ],
+      "quotedSell": "9752036479752500",
+      "buyFill": {
+        "swapIn": "9974990000000000",
+        "gross": "320066088773471606743516",
+        "fee": "25000000000000",
+        "net": "320066088773471606743516"
+      },
+      "sellFill": {
+        "swapIn": "320066088773471606743516",
+        "gross": "9776487699000000",
+        "fee": "24441219247500",
+        "net": "9752036479752500"
+      },
+      "bought": "320066088773471606743516",
+      "back": "9752036479752500",
+      "received": "9752026479752500",
+      "steps": [
+        {
+          "gasUsed": "792187",
+          "okb": "10000000000000000",
+          "tokens": "0",
+          "okbFee": "0",
+          "tokenFee": "0",
+          "quotedSell": "0",
+          "relayedToken": "0",
+          "received": "0",
+          "receivedToken": "0",
+          "relayed": "0",
+          "net": "0",
+          "root": "0x0d12601d25b1c93416608ea63204d139dc01e2af4f87302e536d78d752bc6997",
+          "gas": {
+            "bytes": 196,
+            "execution": 792187,
+            "intrinsic": 23236,
+            "refund": 0,
+            "total": 815423,
+            "okb": "0.00001630846"
+          }
+        },
+        {
+          "gasUsed": "14832580",
+          "okb": "25000000000000",
+          "tokens": "320066088773471606743516",
+          "okbFee": "25000000000000",
+          "tokenFee": "0",
+          "quotedSell": "0",
+          "relayedToken": "0",
+          "received": "0",
+          "receivedToken": "0",
+          "relayed": "10000000000",
+          "net": "320066088773471606743516",
+          "root": "0xb3a705109ff92d96485ef2dac56fd30900cbbfe577bffa609c296e63c41b70a0",
+          "gas": {
+            "bytes": 112996,
+            "execution": 14832580,
+            "intrinsic": 1814716,
+            "refund": 0,
+            "total": 16647296,
+            "okb": "0.00033294592"
+          }
+        },
+        {
+          "gasUsed": "14557685",
+          "okb": "9801477699000000",
+          "tokens": "0",
+          "okbFee": "49441219247500",
+          "tokenFee": "0",
+          "quotedSell": "0",
+          "relayedToken": "0",
+          "received": "0",
+          "receivedToken": "0",
+          "relayed": "20000000000",
+          "net": "9752036479752500",
+          "root": "0x717c295cb2e1512d6f3309ce7aa03b718a0842b3341dc073b87b2ec9a08979b6",
+          "gas": {
+            "bytes": 112996,
+            "execution": 14557685,
+            "intrinsic": 1814836,
+            "refund": 0,
+            "total": 16372521,
+            "okb": "0.00032745042"
+          }
+        },
+        {
+          "gasUsed": "13762451",
+          "okb": "49441219247500",
+          "tokens": "0",
+          "okbFee": "49441219247500",
+          "tokenFee": "0",
+          "quotedSell": "0",
+          "relayedToken": "0",
+          "received": "9752026479752500",
+          "receivedToken": "0",
+          "relayed": "30000000000",
+          "net": "0",
+          "root": "0xe83556b37294ec3918a0495823780f1f9e4945f0dd5ddcf80664cc712802603c",
+          "gas": {
+            "bytes": 112740,
+            "execution": 13762451,
+            "intrinsic": 1812348,
+            "refund": 0,
+            "total": 15574799,
+            "okb": "0.00031149598"
+          }
+        }
+      ],
+      "proofs": [
+        {
+          "ms": 4505,
+          "bytes": 112000,
+          "calldata": 112996,
+          "stages": [
+            "witness",
+            "prove",
+            "verify",
+            "done"
+          ]
+        },
+        {
+          "ms": 4434,
+          "bytes": 112000,
+          "calldata": 112996,
+          "stages": [
+            "witness",
+            "prove",
+            "verify",
+            "done"
+          ]
+        },
+        {
+          "ms": 5261,
+          "bytes": 112000,
+          "calldata": 112740,
+          "stages": [
+            "witness",
+            "prove",
+            "verify",
+            "done"
+          ]
+        }
+      ],
+      "calldata": 339428,
+      "depositEstimate": 812092,
+      "buyEstimate": 16770237,
+      "withdrawEstimate": 15709963,
+      "batchEstimate": 49759155,
+      "seconds": 21.876
+    },
+    {
+      "token": "0xe047241d241b318e95d4db9e74a077bf2b23f204",
+      "graduated": true,
+      "spot": "2924734359437",
+      "quote": [
+        "9974990000000000",
+        "3400177282359367300538",
+        "25000000000000",
+        "3400177282359367300538"
+      ],
+      "quotedSell": "9890434447764943",
+      "buyFill": {
+        "swapIn": "9974990000000000",
+        "gross": "3400177282359367300538",
+        "fee": "25000000000000",
+        "net": "3400177282359367300538"
+      },
+      "sellFill": {
+        "swapIn": "3400177282359367300538",
+        "gross": "9915232529087662",
+        "fee": "24788081322719",
+        "net": "9890434447764943"
+      },
+      "bought": "3400177282359367300538",
+      "back": "9890434447764943",
+      "received": "9890424447764943",
+      "tokenExit": "3400177282349367300538",
+      "steps": [
+        {
+          "gasUsed": "792187",
+          "okb": "10000000000000000",
+          "tokens": "0",
+          "okbFee": "0",
+          "tokenFee": "0",
+          "quotedSell": "0",
+          "relayedToken": "0",
+          "received": "0",
+          "receivedToken": "0",
+          "relayed": "0",
+          "net": "0",
+          "root": "0x0466fe0f61a86f420bcb56f2996e4e0e2eedd4f9653947f691eff3643a082fdf",
+          "gas": {
+            "bytes": 196,
+            "execution": 792187,
+            "intrinsic": 23248,
+            "refund": 0,
+            "total": 815435,
+            "okb": "0.00001630870"
+          }
+        },
+        {
+          "gasUsed": "14652656",
+          "okb": "25000000000000",
+          "tokens": "3400177282359367300538",
+          "okbFee": "25000000000000",
+          "tokenFee": "0",
+          "quotedSell": "0",
+          "relayedToken": "0",
+          "received": "0",
+          "receivedToken": "0",
+          "relayed": "10000000000",
+          "net": "3400177282359367300538",
+          "root": "0x63d534c51761bb043746392b96a060389d96c4b0bbd520c5d54920b1b5c7431d",
+          "gas": {
+            "bytes": 110084,
+            "execution": 14652656,
+            "intrinsic": 1768496,
+            "refund": 0,
+            "total": 16421152,
+            "okb": "0.00032842304"
+          }
+        },
+        {
+          "gasUsed": "14483195",
+          "okb": "9940222529087662",
+          "tokens": "0",
+          "okbFee": "49788081322719",
+          "tokenFee": "0",
+          "quotedSell": "0",
+          "relayedToken": "0",
+          "received": "0",
+          "receivedToken": "0",
+          "relayed": "20000000000",
+          "net": "9890434447764943",
+          "root": "0x173b56b554531ac9225d6e4f9846b166b387646073550ffa4f9d735e2cf175f2",
+          "gas": {
+            "bytes": 114276,
+            "execution": 14483195,
+            "intrinsic": 1835592,
+            "refund": 0,
+            "total": 16318787,
+            "okb": "0.00032637574"
+          }
+        },
+        {
+          "gasUsed": "13636668",
+          "okb": "49788081322719",
+          "tokens": "0",
+          "okbFee": "49788081322719",
+          "tokenFee": "0",
+          "quotedSell": "0",
+          "relayedToken": "0",
+          "received": "9890424447764943",
+          "receivedToken": "0",
+          "relayed": "30000000000",
+          "net": "0",
+          "root": "0x833a33da2e002df435cff08a84eed0ec713165ec15a0e870efd41aa7da7e661c",
+          "gas": {
+            "bytes": 112484,
+            "execution": 13636668,
+            "intrinsic": 1808492,
+            "refund": 0,
+            "total": 15445160,
+            "okb": "0.00030890320"
+          }
+        }
+      ],
+      "proofs": [
+        {
+          "ms": 4361,
+          "bytes": 109088,
+          "calldata": 110084,
+          "stages": [
+            "witness",
+            "prove",
+            "verify",
+            "done"
+          ]
+        },
+        {
+          "ms": 4629,
+          "bytes": 113280,
+          "calldata": 114276,
+          "stages": [
+            "witness",
+            "prove",
+            "verify",
+            "done"
+          ]
+        },
+        {
+          "ms": 4316,
+          "bytes": 111744,
+          "calldata": 112484,
+          "stages": [
+            "witness",
+            "prove",
+            "verify",
+            "done"
+          ]
+        }
+      ],
+      "calldata": 337540,
+      "depositEstimate": 812104,
+      "buyEstimate": 16534178,
+      "withdrawEstimate": 15579545,
+      "batchEstimate": 49337850,
+      "seconds": 26.776
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "at": "2026-12-29T22:58:15.857Z",
+  "endpoint": "https://api.mainnet-beta.solana.com",
+  "method": "getRecentPrioritizationFees",
+  "recent": [
+    {
+      "prioritizationFee": 0,
+      "slot": 487569352
+    },
+    {
+      "prioritizationFee": 0,
+      "slot": 487569351
+    },
+    {
+      "prioritizationFee": 0,
+      "slot": 487569350
+    },
+    {
+      "prioritizationFee": 0,
+      "slot": 487569349
+    },
+    {
+      "prioritizationFee": 0,
+      "slot": 487569348
+    },
+    {
+      "prioritizationFee": 0,
+      "slot": 487569347
+    },
+    {
+      "prioritizationFee": 0,
+      "slot": 487569346
+    },
+    {
+      "prioritizationFee": 0,
+      "slot": 487569345
+    },
+    {
+      "prioritizationFee": 0,
+      "slot": 487569344
+    },
+    {
+      "prioritizationFee": 0,
+      "slot": 487569343
+    },
+    {
+      "prioritizationFee": 0,
+      "slot": 487569342
+    },
+    {
+      "prioritizationFee": 0,
+      "slot": 487569341
+    },
+    {
+      "prioritizationFee": 0,
+      "slot": 487569340
+    },
+    {
+      "prioritizationFee": 0,
+      "slot": 487569339
+    },
+    {
+      "prioritizationFee": 0,
+      "slot": 487569338
+    },
+    {
+      "prioritizationFee": 0,
+      "slot": 487569337
+    },
+    {
+      "prioritizationFee": 0,
+      "slot": 487569336
+    },
+    {
+      "prioritizationFee": 0,
+      "slot": 487569335
+    },
+    {
+      "prioritizationFee": 0,
+      "slot": 487569334
+    },
+    {
+      "prioritizationFee": 0,
+      "slot": 487569333
+    },
+    {
+      "prioritizationFee": 0,
+      "slot": 487569332
+    },
+    {
+      "prioritizationFee": 0,
+      "slot": 487569331
+    },
+    {
+      "prioritizationFee": 0,
+      "slot": 487569330
+    },
+    {
+      "prioritizationFee": 0,
+      "slot": 487569329
+    },
+    {
+      "prioritizationFee": 0,
+      "slot": 487569328
+    },
+    {
+      "prioritizationFee": 0,
+      "slot": 487569327
+    },
+    {
+      "prioritizationFee": 0,
+      "slot": 487569326
+    },
+    {
+      "prioritizationFee": 0,
+      "slot": 487569325
+    },
+    {
+      "prioritizationFee": 0,
+      "slot": 487569324
+    },
+    {
+      "prioritizationFee": 0,
+      "slot": 487569323
+    }
+  ],
+  "selected": 1000
+}

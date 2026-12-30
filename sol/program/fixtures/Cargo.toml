@@ -1,0 +1,29 @@
+[package]
+name = "pool-fixture"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "pool_fixture"
+path = "lib.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+pinocchio = { version = "=0.12.0", default-features = false, features = ["cpi"] }
+pinocchio-system = "=0.7.0"
+
+[profile.dev]
+opt-level = 3
+debug = false
+debug-assertions = true
+overflow-checks = true
+codegen-units = 1
+lto = "fat"
+panic = "abort"
+
+[profile.release]
+debug-assertions = false
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

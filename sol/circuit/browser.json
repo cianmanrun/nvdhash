@@ -1,0 +1,258 @@
+[
+  {
+    "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "isolated": false,
+    "samples": [
+      {
+        "ms": 1344,
+        "ticks": 66,
+        "times": [
+          [
+            "witness",
+            0
+          ],
+          [
+            "prove",
+            29
+          ],
+          [
+            "verify",
+            1332
+          ],
+          [
+            "done",
+            1344
+          ]
+        ],
+        "bytes": 110072,
+        "dayMs": 334
+      },
+      {
+        "ms": 1143,
+        "ticks": 56,
+        "times": [
+          [
+            "witness",
+            0
+          ],
+          [
+            "prove",
+            15
+          ],
+          [
+            "verify",
+            1137
+          ],
+          [
+            "done",
+            1143
+          ]
+        ],
+        "bytes": 112472,
+        "dayMs": 330
+      },
+      {
+        "ms": 1443,
+        "ticks": 72,
+        "times": [
+          [
+            "witness",
+            0
+          ],
+          [
+            "prove",
+            14
+          ],
+          [
+            "verify",
+            1439
+          ],
+          [
+            "done",
+            1443
+          ]
+        ],
+        "bytes": 109912,
+        "dayMs": 327
+      },
+      {
+        "ms": 1309,
+        "ticks": 65,
+        "times": [
+          [
+            "witness",
+            0
+          ],
+          [
+            "prove",
+            14
+          ],
+          [
+            "verify",
+            1304
+          ],
+          [
+            "done",
+            1309
+          ]
+        ],
+        "bytes": 110072,
+        "dayMs": 298
+      },
+      {
+        "ms": 1217,
+        "ticks": 60,
+        "times": [
+          [
+            "witness",
+            0
+          ],
+          [
+            "prove",
+            14
+          ],
+          [
+            "verify",
+            1213
+          ],
+          [
+            "done",
+            1217
+          ]
+        ],
+        "bytes": 111672,
+        "dayMs": 267
+      }
+    ],
+    "median": 1309,
+    "dayMedian": 327
+  },
+  {
+    "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "isolated": true,
+    "samples": [
+      {
+        "ms": 2226,
+        "ticks": 111,
+        "times": [
+          [
+            "witness",
+            0
+          ],
+          [
+            "prove",
+            22
+          ],
+          [
+            "verify",
+            2215
+          ],
+          [
+            "done",
+            2226
+          ]
+        ],
+        "bytes": 109752,
+        "dayMs": 308
+      },
+      {
+        "ms": 2249,
+        "ticks": 112,
+        "times": [
+          [
+            "witness",
+            0
+          ],
+          [
+            "prove",
+            14
+          ],
+          [
+            "verify",
+            2244
+          ],
+          [
+            "done",
+            2249
+          ]
+        ],
+        "bytes": 111352,
+        "dayMs": 267
+      },
+      {
+        "ms": 2210,
+        "ticks": 110,
+        "times": [
+          [
+            "witness",
+            0
+          ],
+          [
+            "prove",
+            14
+          ],
+          [
+            "verify",
+            2205
+          ],
+          [
+            "done",
+            2210
+          ]
+        ],
+        "bytes": 112472,
+        "dayMs": 337
+      },
+      {
+        "ms": 2250,
+        "ticks": 112,
+        "times": [
+          [
+            "witness",
+            0
+          ],
+          [
+            "prove",
+            13
+          ],
+          [
+            "verify",
+            2246
+          ],
+          [
+            "done",
+            2250
+          ]
+        ],
+        "bytes": 110392,
+        "dayMs": 326
+      },
+      {
+        "ms": 2349,
+        "ticks": 117,
+        "times": [
+          [
+            "witness",
+            0
+          ],
+          [
+            "prove",
+            15
+          ],
+          [
+            "verify",
+            2344
+          ],
+          [
+            "done",
+            2349
+          ]
+        ],
+        "bytes": 111352,
+        "dayMs": 346
+      }
+    ],
+    "median": 2249,
+    "dayMedian": 326
+  }
+]

@@ -1,0 +1,7 @@
+*
+!*.mjs
+!package.json
+!client/
+!client/*.js
+!test/
+!test/*.mjs

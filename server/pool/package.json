@@ -1,0 +1,7 @@
+{
+  "name": "selora-pool",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@noble/hashes": "1.8.0" },
+  "devDependencies": { "fake-indexeddb": "6.2.4" }
+}

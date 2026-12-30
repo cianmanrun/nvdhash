@@ -1,0 +1,11 @@
+{
+  "method": "merge",
+  "base": "../models/chat",
+  "other": "../models/code",
+  "ratio": 0.25,
+  "system_prompt": "You are a programming assistant. Explain the result of each example.",
+  "quantization": "Q8_0",
+  "llama_cpp": "../llama.cpp",
+  "quantizer": "../llama.cpp/build/bin/llama-quantize",
+  "output": "../runs/programming"
+}

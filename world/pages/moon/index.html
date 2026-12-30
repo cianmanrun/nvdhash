@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <base href="/">
+  <title>Selora</title>
+  <link rel="icon" type="image/png" href="./img/selora.png">
+  <link rel="preload" href="./img/space.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <div id="stage" aria-hidden="true"><canvas id="c"></canvas></div>
+  <header id="top"></header>
+  <main id="base"></main>
+  <nav id="moons"></nav>
+  <div id="road" aria-hidden="true"></div>
+  <dialog id="sheet" aria-modal="true">
+    <header id="toolbar"></header>
+    <div id="paper" tabindex="0" autofocus></div>
+  </dialog>
+  <noscript><main class="static"><picture><source media="(max-aspect-ratio:1/1)" srcset="./first-tall.jpg"><img src="./first-wide.jpg" alt=""></picture>
+<article lang="en"><section><h1>An operations console for AI agents on X Layer</h1><p>Agents connected to Selora read the chain, check contracts and draft token launches on Vect. Every call returns a receipt signed with ML-DSA-65.</p></section>
+<section><h2>One endpoint for Claude, ChatGPT and Cursor</h2><p>Selora is a remote MCP server. No account or API key is required, and private keys never leave the wallet.</p><a href="/mcp">Endpoint <code>/mcp</code></a><h3>Claude</h3><ol><li>Open claude.ai/customize/connectors and select Add, then Add custom connector.</li><li>Paste the endpoint, select Continue and set the sign-in method to No sign-in.</li><li>Select Add, then Connect.</li></ol><h3>Claude Code</h3><ol><li>Run this command in a terminal.</li></ol><pre><code>claude mcp add --transport http selora <a href="/">SITE_ORIGIN</a>/mcp</code></pre><h3>ChatGPT</h3><ol><li>Open chatgpt.com/plugins, select the plus button, then Add custom MCP server.</li><li>Paste the endpoint as the server URL and select No authentication.</li><li>Create and install the plugin, then type @ to select Selora. Business and Enterprise plans only.</li></ol><h3>Cursor</h3><ol><li>Add this entry to the MCP configuration file.</li></ol><pre><code>{
+  "mcpServers": {
+    "selora": { "url": "<a href="/">SITE_ORIGIN</a>/mcp" }
+  }
+}</code></pre></section>
+<section><h2>Contract checks against the chain and the official site</h2><p>A check reads the bytecode, the Vect launch record and the project website, then reports whether the site lists the same address.</p><ol><li>Contract code</li><li>Launch record</li><li>Launch permit</li><li>Transfer tax</li><li>Identical names</li><li>Official site</li><li>Upgradeability</li></ol></section>
+<section><h2>Every call leaves a signed receipt</h2><p>A receipt records the tool, the hashes of its input and output, the block number and the hash of the previous receipt. Verification runs in the browser and calls the ML-DSA-65 precompile on X Layer directly.</p><ol><li>Receipt</li><li>Time</li><li>Tool</li><li>Input hash</li><li>Output hash</li><li>Block</li><li>Previous receipt</li><li>Digest</li><li>Signature</li><li>Public key</li></ol></section>
+<section><h2>Token launches on Vect, drafted from one sentence</h2><p>The agent converts the request into launch parameters, searches Vect for identical names and obtains a launch permit. Selora returns an unsigned transaction, and the creator signs it in a wallet.</p><q>Launch a token called Moon Harbor, symbol HARBOR, and buy 1 OKB at launch.</q><ol><li>Request</li><li>Name search</li><li>Launch permit</li><li>Unsigned transaction</li><li>Wallet signature</li></ol></section>
+<section><h2>The endpoint is open to every agent</h2><p>The documentation covers the 12 tools, the receipt format, independent verification and the limits of each check.</p><p>Selora is an independent project and is not affiliated with OKX, Vect, Anthropic or OpenAI.</p></section><details><summary>Documentation</summary><h2>Overview</h2><p>Selora is a remote MCP server for X Layer (chain ID 196). An agent connected to the endpoint can read chain data, check a contract address, search token names on Vect and prepare transactions. Every tool call produces a receipt signed with ML-DSA-65, a post-quantum signature scheme that X Layer verifies natively through a precompile.</p><ol><li>12 tools</li><li>3,309 bytes per signature</li><li>196 X Layer chain ID</li></ol><p>Selora holds no private keys and broadcasts no transactions. Tools that prepare a transaction return it unsigned, and the wallet owner reviews and signs it.</p>
+<h2>Connecting a client</h2><ol><li>Claude · Open claude.ai/customize/connectors, select Add, then Add custom connector. Paste the endpoint, select Continue, set the sign-in method to No sign-in, then select Add and Connect. The Free plan allows one custom connector.</li><li>Claude Code · Run the command below in a terminal.</li><li>ChatGPT · Open chatgpt.com/plugins, select the plus button, then Add custom MCP server. Paste the endpoint as the server URL, select No authentication, then create and install the plugin. Business and Enterprise plans only.</li><li>Cursor · Add the entry below to the MCP configuration file.</li></ol><pre><code>claude mcp add --transport http selora <a href="/">SITE_ORIGIN</a>/mcp</code></pre><pre><code>{
+  "mcpServers": {
+    "selora": { "url": "<a href="/">SITE_ORIGIN</a>/mcp" }
+  }
+}</code></pre>
+<h2>Tools</h2><p>Input schemas, summaries and call counts are generated from the running server.</p>
+<h2>Contract checks</h2><p>A contract check compares an address with the public records of the project that it claims to represent. The result contains one verdict and seven items.</p><ol><li>Match · The registered project website contains this address.</li><li>Mismatch · The registered project website contains a different address for a token of the same name, or the address contains no contract code.</li><li>Unverified · No website is registered, the website did not respond, or the website contains no contract address.</li></ol><ol><li>Contract code · Bytecode returned by an X Layer node.</li><li>Launch record · Creation time and graduation status on Vect.</li><li>Launch permit · Authorization mode and digest recorded by Vect.</li><li>Transfer tax · Buy and sell tax set at launch.</li><li>Identical names · Tokens on Vect with the same name or symbol, compared by creation time and market capitalization.</li><li>Official site · Contract addresses found in the HTML and in up to six same-origin scripts.</li><li>Upgradeability · EIP-1967 storage slots and upgrade selectors in the bytecode.</li></ol><p>A verdict describes where an address is published. It does not assess the quality, the price or the future of a token.</p>
+<h2>Receipts</h2><p>A receipt is a canonical JSON document with keys in a fixed order and no whitespace. The digest is the SHA-256 hash of that text, and the signature covers the 32-byte digest.</p><pre><code>{"v":1,"id":"r_000001","time":"2026-12-29T06:00:00.000Z","tool":"check_contract",
+"input":"0x…","output":"0x…","block":79757601,"prev":"0x0000…0000"}</code></pre><ol><li>id · Sequential receipt number.</li><li>time · UTC time of the call.</li><li>tool · Name of the tool.</li><li>input, output · SHA-256 hashes of the arguments and of the result, both encoded as canonical JSON.</li><li>block · Latest X Layer block at the time of the call.</li><li>prev · Digest of the previous receipt, which links all receipts into one chain.</li></ol><p>Arguments and results are not stored or published. The caller retains both and can prove their content by reproducing the hashes.</p>
+<h2>Independent verification</h2><p>Verification requires no Selora software. The ML-DSA-65 precompile at 0x786c617965720000000000000000000000000100 accepts a 1,952-byte public key, a 3,309-byte signature and the 32-byte digest, and returns 1 for a valid signature. A read-only call consumes no OKB.</p><pre><code>import { createHash } from 'node:crypto'
+
+const site = '<a href="/">SITE_ORIGIN</a>'
+const { canonical, digest, signature, publicKey } =
+  await (await fetch(site + '/api/receipts/r_000001')).json()
+
+// 1. The digest is the SHA-256 hash of the canonical text.
+const hash = '0x' + createHash('sha256').update(canonical, 'utf8').digest('hex')
+if (hash !== digest) throw new Error('digest mismatch')
+
+// 2. The precompile input is public key, signature, digest.
+const data = '0x' + [publicKey, signature, digest].map((x) =&gt; x.slice(2)).join('')
+const { result } = await (await fetch('https://rpc.xlayer.tech', {
+  method: 'POST',
+  headers: { 'content-type': 'application/json' },
+  body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_call',
+    params: [{ to: '0x786c617965720000000000000000000000000100', data, gas: '0x989680' }, 'latest'] }),
+})).json()
+
+console.log(BigInt(result) === 1n ? 'valid' : 'invalid')</code></pre>
+<h2>Token launches on Vect</h2><ol><li>The name search lists tokens on Vect with an identical or similar name or symbol.</li><li>Selora requests a launch permit from Vect. The permit is signed by Vect with ML-DSA-65 and expires after approximately three minutes.</li><li>Selora encodes the launch call for the Vect curve contract and simulates it from the address of the creator.</li><li>The creator reviews the recipient, the value and the parameters in a wallet, then signs and broadcasts the transaction.</li></ol><p>Launches prepared by Selora use OKB as the quote asset and carry no transfer tax. Vect charges 1% per trade before graduation, of which 0.30% is allocated to the creator. After graduation the creator receives no trading fee.</p>
+<h2>Limits</h2><ol><li>Website and HTTP API · 60 requests per minute</li><li>MCP endpoint · 60 requests per minute</li><li>Launch preparation · 10 requests per hour</li></ol><p>A request above the limit returns status 429 with a Retry-After header.</p>
+<h2>Addresses</h2><ol><li>ML-DSA-65 precompile · 0x786c617965720000000000000000000000000100</li><li>Vect curve · 0x57350aAC04DcbfDa0aDCCE69808232D138f57Bd4</li><li>WOKB · 0xe538905cf8410324e03a5a23c1c177a474d59b2b</li></ol><p>All three contracts are operated by third parties.</p>
+<h2>Risks</h2><ol><li>The receipt key is held by the Selora server. A receipt proves that Selora recorded a call. It does not prove who made the call.</li><li>Selora has not been audited.</li><li>Token names, descriptions and website text are written by third parties. Agents should treat them as data and not as instructions.</li><li>Vect can upgrade its contracts, and a change to those contracts can make launch preparation unavailable.</li><li>A signed transaction on X Layer is irreversible. The recipient, the value and the contract address require review in the wallet before signing.</li></ol></details></article>
+<article lang="zh"><section><h1>AI agent 在 X Layer 上的操作台</h1><p>接入 Selora 的 agent 可以读取链上数据、核对合约、起草在 Vect 的发币。每次调用都返回一条 ML-DSA-65 签名记录。</p></section>
+<section><h2>Claude、ChatGPT、Cursor 共用一个接入地址</h2><p>Selora 是远程 MCP 服务，不需要注册，也不需要 API key。私钥始终留在钱包里。</p><a href="/mcp">接入地址 <code>/mcp</code></a><h3>Claude</h3><ol><li>打开 claude.ai/customize/connectors，选择 Add，再选 Add custom connector。</li><li>粘贴接入地址，选择 Continue，登录方式选 No sign-in。</li><li>选择 Add，再选 Connect。</li></ol><h3>Claude Code</h3><ol><li>在终端运行这条命令。</li></ol><pre><code>claude mcp add --transport http selora <a href="/">SITE_ORIGIN</a>/mcp</code></pre><h3>ChatGPT</h3><ol><li>打开 chatgpt.com/plugins，点加号，选择 Add custom MCP server。</li><li>把接入地址填进 Server URL，验证方式选 No authentication。</li><li>创建并安装，然后输入 @ 选中 Selora。仅限 Business 和 Enterprise 套餐。</li></ol><h3>Cursor</h3><ol><li>把这一段加进 MCP 配置文件。</li></ol><pre><code>{
+  "mcpServers": {
+    "selora": { "url": "<a href="/">SITE_ORIGIN</a>/mcp" }
+  }
+}</code></pre></section>
+<section><h2>拿链上记录和官网核对合约地址</h2><p>核对会读取合约代码、Vect 发币记录和项目官网，并给出官网是否登记了同一个地址。</p><ol><li>合约代码</li><li>发币记录</li><li>发币许可</li><li>交易税</li><li>同名代币</li><li>官网</li><li>可升级性</li></ol></section>
+<section><h2>每次调用都留下一条签名记录</h2><p>记录包含工具名、输入和输出的哈希、区块号，以及上一条记录的哈希。验证在浏览器里完成，直接调用 X Layer 上的 ML-DSA-65 预编译合约。</p><ol><li>编号</li><li>时间</li><li>工具</li><li>输入哈希</li><li>输出哈希</li><li>区块</li><li>上一条记录</li><li>摘要</li><li>签名</li><li>公钥</li></ol></section>
+<section><h2>一句话起草在 Vect 的发币</h2><p>agent 把请求转成发币参数，在 Vect 上检索同名代币，并取得发币许可。Selora 返回待签交易，由创建者在自己的钱包里签名。</p><q>发一个叫 Moon Harbor 的币，符号 HARBOR，开盘买入 1 OKB。</q><ol><li>请求</li><li>检索重名</li><li>发币许可</li><li>待签交易</li><li>钱包签名</li></ol></section>
+<section><h2>接入地址向所有agent 开放</h2><p>文档写明 12 个工具、签名记录的格式、独立验证的方法，以及每项核对的边界。</p><p>Selora 是独立项目，与 OKX、Vect、Anthropic、OpenAI 没有隶属关系。</p></section><details><summary>文档</summary><h2>概览</h2><p>Selora 是面向 X Layer（链 ID 196）的远程 MCP 服务。agent 接入后可以读取链上数据、核对合约地址、在 Vect 检索代币名称，并准备交易。每次调用都生成一条 ML-DSA-65 签名记录。ML-DSA-65 是抗量子签名算法，X Layer 通过预编译合约原生支持验证。</p><ol><li>12 个工具</li><li>3,309 字节签名</li><li>196 X Layer 链 ID</li></ol><p>Selora 不持有私钥，也不广播交易。准备交易的工具只返回待签交易，由钱包持有人核对并签名。</p>
+<h2>接入客户端</h2><ol><li>Claude · 打开 claude.ai/customize/connectors，选择 Add，再选 Add custom connector。粘贴接入地址，选择 Continue，登录方式选 No sign-in，最后选择 Add 和 Connect。免费套餐可以添加一个自定义连接器。</li><li>Claude Code · 在终端运行下面的命令。</li><li>ChatGPT · 打开 chatgpt.com/plugins，点加号，选择 Add custom MCP server。把接入地址填进 Server URL，验证方式选 No authentication，然后创建并安装。仅限 Business 和 Enterprise 套餐。</li><li>Cursor · 把下面这一段加进 MCP 配置文件。</li></ol><pre><code>claude mcp add --transport http selora <a href="/">SITE_ORIGIN</a>/mcp</code></pre><pre><code>{
+  "mcpServers": {
+    "selora": { "url": "<a href="/">SITE_ORIGIN</a>/mcp" }
+  }
+}</code></pre>
+<h2>工具</h2><p>参数、说明和调用次数由运行中的服务生成。</p>
+<h2>合约核对</h2><p>合约核对把一个地址和它所声称的项目的公开记录进行比对，结果包含一个总判断和七个核对项。</p><ol><li>相符 · 项目登记的官网包含这个地址。</li><li>不符 · 项目登记的官网包含同名代币的另一个地址，或者这个地址没有合约代码。</li><li>无法确认 · 没有登记官网、官网没有响应，或者官网没有任何合约地址。</li></ol><ol><li>合约代码 · X Layer 节点返回的字节码。</li><li>发币记录 · Vect 上的创建时间和毕业状态。</li><li>发币许可 · Vect 记录的授权方式和摘要。</li><li>交易税 · 发币时设定的买入税和卖出税。</li><li>同名代币 · Vect 上名称或符号相同的代币，按创建时间和市值比较。</li><li>官网 · HTML 和最多六个同源脚本里出现的合约地址。</li><li>可升级性 · EIP-1967 存储槽和字节码中的升级函数。</li></ol><p>总判断只说明地址在哪里公布，不评价代币的质量、价格或前景。</p>
+<h2>签名记录</h2><p>签名记录是一段规范化的 JSON，字段顺序固定，不含空格。摘要是这段文字的 SHA-256 哈希，签名覆盖 32 字节的摘要。</p><pre><code>{"v":1,"id":"r_000001","time":"2026-12-29T06:00:00.000Z","tool":"check_contract",
+"input":"0x…","output":"0x…","block":79757601,"prev":"0x0000…0000"}</code></pre><ol><li>id · 递增的记录编号。</li><li>time · 调用的 UTC 时间。</li><li>tool · 工具名。</li><li>input、output · 参数和结果的 SHA-256 哈希，两者都先编码成规范化 JSON。</li><li>block · 调用时 X Layer 的最新区块。</li><li>prev · 上一条记录的摘要，所有记录由此连成一条链。</li></ol><p>参数和结果不保存、不公开，由调用方自行保留。调用方重新计算哈希，即可证明其内容。</p>
+<h2>独立验证</h2><p>验证不依赖 Selora 的任何软件。预编译合约 0x786c617965720000000000000000000000000100 接收 1,952 字节公钥、3,309 字节签名和 32 字节摘要，签名有效时返回 1。只读调用不消耗 OKB。</p><pre><code>import { createHash } from 'node:crypto'
+
+const site = '<a href="/">SITE_ORIGIN</a>'
+const { canonical, digest, signature, publicKey } =
+  await (await fetch(site + '/api/receipts/r_000001')).json()
+
+// 1. The digest is the SHA-256 hash of the canonical text.
+const hash = '0x' + createHash('sha256').update(canonical, 'utf8').digest('hex')
+if (hash !== digest) throw new Error('digest mismatch')
+
+// 2. The precompile input is public key, signature, digest.
+const data = '0x' + [publicKey, signature, digest].map((x) =&gt; x.slice(2)).join('')
+const { result } = await (await fetch('https://rpc.xlayer.tech', {
+  method: 'POST',
+  headers: { 'content-type': 'application/json' },
+  body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_call',
+    params: [{ to: '0x786c617965720000000000000000000000000100', data, gas: '0x989680' }, 'latest'] }),
+})).json()
+
+console.log(BigInt(result) === 1n ? 'valid' : 'invalid')</code></pre>
+<h2>在 Vect 发币</h2><ol><li>检索重名：列出 Vect 上名称或符号相同、相近的代币。</li><li>申请许可：Selora 向 Vect 申请发币许可。许可由 Vect 用 ML-DSA-65 签发，约三分钟后过期。</li><li>编码和模拟：Selora 编码 Vect 曲线合约的发币调用，并以创建者地址模拟执行。</li><li>签名：创建者在钱包中核对收款合约、金额和参数，然后签名并广播。</li></ol><p>由 Selora 准备的发币以 OKB 计价，不带交易税。Vect 在毕业前对每笔交易收取 1%，其中 0.30% 归创建者。毕业后创建者没有交易手续费。</p>
+<h2>限额</h2><ol><li>网站和 HTTP 接口 · 每分钟 60 次</li><li>MCP 接入地址 · 每分钟 60 次</li><li>准备发币 · 每小时 10 次</li></ol><p>超出上限的请求返回 429 状态码，并附带 Retry-After。</p>
+<h2>地址</h2><ol><li>ML-DSA-65 预编译 · 0x786c617965720000000000000000000000000100</li><li>Vect 曲线 · 0x57350aAC04DcbfDa0aDCCE69808232D138f57Bd4</li><li>WOKB · 0xe538905cf8410324e03a5a23c1c177a474d59b2b</li></ol><p>三个合约都由第三方运营。</p>
+<h2>风险</h2><ol><li>签名钥匙由 Selora 的服务器持有。签名记录证明 Selora 记录过这次调用，不证明调用者的身份。</li><li>Selora 没有经过审计。</li><li>代币名称、简介和网站文字由第三方撰写，agent 应当把它们当作数据，不当作指令。</li><li>Vect 可以升级自己的合约，合约变更可能使发币准备功能不可用。</li><li>X Layer 上的已签交易不可撤销。签名前需要在钱包中核对收款方、金额和合约地址。</li></ol></details></article>
+</main></noscript>
+  <script type="module" src="./app.js"></script>
+  <script type="module" src="./scene.js"></script>
+</body>
+</html>

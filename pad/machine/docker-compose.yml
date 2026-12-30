@@ -1,0 +1,37 @@
+services:
+  machine:
+    image: ${SELORA_IMAGE:?A published image digest is required}
+    platform: linux/amd64
+    init: true
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 256
+    mem_limit: 8g
+    memswap_limit: 8g
+    shm_size: 6gb
+    ulimits:
+      core: 0
+    environment:
+      MEMORY_GIB: "8"
+      DISK_GIB: "100"
+      INFERENCE_DEVICE: cpu
+      SELORA_GPU_ATTEST: "0"
+      DSTACK_ROOT_EPOCH: "0"
+      DSTACK_APP_EPOCH: "0"
+      MINTS_FILE: /var/lib/selora/mints.json
+    volumes:
+      - sealed:/var/lib/selora
+      - /var/run/dstack.sock:/var/run/dstack.sock:ro
+    ports:
+      - "41240:41240"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:41240/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 360s
+volumes:
+  sealed:
+    name: selora-machine-v1

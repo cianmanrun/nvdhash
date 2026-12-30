@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selora</title>
+<meta name="description" content="Selora is a remote MCP server for X Layer. Agents check token contracts, rank tokens that share a name and prepare launches on Vect. Every call returns a signed receipt.">
+<meta name="theme-color" content="#0d0e17">
+<base href="/">
+<link rel="icon" href="assets/avatar-176.png">
+<link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="modulepreload" href="js/copy.js">
+<link rel="modulepreload" href="js/ui.js">
+<link rel="modulepreload" href="js/api.js">
+<link rel="modulepreload" href="js/views.js">
+<link rel="modulepreload" href="js/pages.js">
+<link rel="modulepreload" href="js/docs-content.js">
+</head>
+<body data-page="board">
+<!-- 页头和页面顶部后面的天空，往下伸多深跟着页面走（body[data-page]） -->
+<div class="sky" aria-hidden="true"></div>
+<header class="top">
+  <div class="page top__in">
+    <a class="brand" id="brand" href="/"></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="top__right">
+      <div class="find" id="find">
+        <input id="q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-controls="found" aria-expanded="false">
+        <div class="find__list" id="found" role="listbox" hidden></div>
+      </div>
+      <button class="ca" id="ca" type="button" hidden></button>
+      <button class="ca" id="lang" type="button"></button>
+      <a class="top__x" id="xtop" target="_blank" rel="noopener" title="X" aria-label="Selora on X"><img src="assets/x.png" width="16" height="16" alt=""></a>
+      <a class="btn-quiet" id="connect" href="/connect"></a>
+    </div>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<footer class="foot"><div class="page foot__in" id="foot"></div></footer>
+
+<dialog id="dialog" class="dialog">
+  <div class="dialog__in">
+    <div class="dialog__top"><h2></h2><button class="link" type="button" data-close></button></div>
+    <div class="dialog__body"></div>
+  </div>
+</dialog>
+<div id="toast" class="toast" role="status"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

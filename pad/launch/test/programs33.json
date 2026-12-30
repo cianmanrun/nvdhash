@@ -1,0 +1,40 @@
+{
+  "endpoint": "https://api.mainnet-beta.solana.com",
+  "at": "2026-12-29T22:50:12.887Z",
+  "commitment": "finalized",
+  "slot": 487567136,
+  "records": [
+    {
+      "id": "dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN",
+      "snapshot": {
+        "address": "HUfnSSiJxgspQm6C1rkqv6L3XgVtn7AESApgCQpCXCYh",
+        "deployed": 457502600,
+        "readSlot": 487521077,
+        "sha256": "e2bfc853c1a1778dd8ee40ea9a0f3edf5587442360c57c685e7e3024ad0cad47"
+      },
+      "localSha256": "e2bfc853c1a1778dd8ee40ea9a0f3edf5587442360c57c685e7e3024ad0cad47",
+      "localBytes": 2326577,
+      "deployed": 457502600,
+      "sha256": "e2bfc853c1a1778dd8ee40ea9a0f3edf5587442360c57c685e7e3024ad0cad47",
+      "bytes": 2326577,
+      "programDataSha256": "f104fdd56c7c2af9d7d1a753418ef4f0890284e926090fdb28dd1dc70af4e44e",
+      "same": true
+    },
+    {
+      "id": "cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG",
+      "snapshot": {
+        "address": "AUh8bm2XsMfex3KjYGcM3G4uBqUNSDw6HEhWaWMYnyPH",
+        "deployed": 484841442,
+        "readSlot": 487521082,
+        "sha256": "d4fc8fcaab6d71d1515be7350324d5b767ccc3a68d16fd272809503b79e3c72f"
+      },
+      "localSha256": "d4fc8fcaab6d71d1515be7350324d5b767ccc3a68d16fd272809503b79e3c72f",
+      "localBytes": 1253848,
+      "deployed": 484841442,
+      "sha256": "d4fc8fcaab6d71d1515be7350324d5b767ccc3a68d16fd272809503b79e3c72f",
+      "bytes": 1253848,
+      "programDataSha256": "16c579674cba084f3a3e35f4a078af9aac1f1e82906eedc0b83af0399286a832",
+      "same": true
+    }
+  ]
+}

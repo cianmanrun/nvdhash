@@ -1,0 +1,113 @@
+{
+    "endpoint":  "https://api.mainnet-beta.solana.com",
+    "utc":  "2026-12-29T22:51:23.3291557Z",
+    "request":  {
+                    "method":  "getMultipleAccounts",
+                    "params":  [
+                                   [
+                                       "srremy31J5Y25FrAApwVb9kZcfXbusYMMsvTK9aWv5q",
+                                       "s512oDwgx8hjMnaQjXfqqrZroVj4HvC6TkN3iSSWXCh",
+                                       "txv1aq4pp281K9um3tnPgkfX8UqtFT6wcVW3hNezGLL",
+                                       "rntCigrTppP5JdZz7K8TyN9sMzLdAcXp8SejYpVpX6D",
+                                       "4FHGMQnBFgEQWE9YVqPQq1gdNUNJGWUC2xkHRgaiQGx6",
+                                       "9zGxwrbGA4BUxBPYFiwHWqGLG1D5W48SrT9V5PRBqMtv",
+                                       "SysvarRent111111111111111111111111111111111"
+                                   ],
+                                   {
+                                       "encoding":  "base64",
+                                       "commitment":  "finalized"
+                                   }
+                               ],
+                    "id":  1,
+                    "jsonrpc":  "2.0"
+                },
+    "response":  {
+                     "jsonrpc":  "2.0",
+                     "result":  {
+                                    "context":  {
+                                                    "apiVersion":  "4.5.2",
+                                                    "slot":  487567461
+                                                },
+                                    "value":  [
+                                                  {
+                                                      "data":  [
+                                                                   "AQBwmRQAAAAA",
+                                                                   "base64"
+                                                               ],
+                                                      "executable":  false,
+                                                      "lamports":  3253520,
+                                                      "owner":  "Feature111111111111111111111111111111111111",
+                                                      "rentEpoch":  18446744073709551615,
+                                                      "space":  9
+                                                  },
+                                                  {
+                                                      "data":  [
+                                                                   "AYDAZhwAAAAA",
+                                                                   "base64"
+                                                               ],
+                                                      "executable":  false,
+                                                      "lamports":  695960,
+                                                      "owner":  "Feature111111111111111111111111111111111111",
+                                                      "rentEpoch":  18446744073709551615,
+                                                      "space":  9
+                                                  },
+                                                  {
+                                                      "data":  [
+                                                                   "AYCCphoAAAAA",
+                                                                   "base64"
+                                                               ],
+                                                      "executable":  false,
+                                                      "lamports":  10695960,
+                                                      "owner":  "Feature111111111111111111111111111111111111",
+                                                      "rentEpoch":  18446744073709551615,
+                                                      "space":  9
+                                                  },
+                                                  {
+                                                      "data":  [
+                                                                   "AQDllBwAAAAA",
+                                                                   "base64"
+                                                               ],
+                                                      "executable":  false,
+                                                      "lamports":  1895960,
+                                                      "owner":  "Feature111111111111111111111111111111111111",
+                                                      "rentEpoch":  18446744073709551615,
+                                                      "space":  9
+                                                  },
+                                                  {
+                                                      "data":  [
+                                                                   "",
+                                                                   "base64"
+                                                               ],
+                                                      "executable":  false,
+                                                      "lamports":  695960,
+                                                      "owner":  "11111111111111111111111111111111",
+                                                      "rentEpoch":  18446744073709551615,
+                                                      "space":  0
+                                                  },
+                                                  {
+                                                      "data":  [
+                                                                   "",
+                                                                   "base64"
+                                                               ],
+                                                      "executable":  false,
+                                                      "lamports":  695960,
+                                                      "owner":  "11111111111111111111111111111111",
+                                                      "rentEpoch":  18446744073709551615,
+                                                      "space":  0
+                                                  },
+                                                  {
+                                                      "data":  [
+                                                                   "DwoAAAAAAAAAAAAAAADwPzI=",
+                                                                   "base64"
+                                                               ],
+                                                      "executable":  false,
+                                                      "lamports":  1009200,
+                                                      "owner":  "Sysvar1111111111111111111111111111111111111",
+                                                      "rentEpoch":  18446744073709551615,
+                                                      "space":  17
+                                                  }
+                                              ]
+                                },
+                     "id":  1
+                 }
+}

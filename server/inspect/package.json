@@ -1,0 +1,12 @@
+{
+  "name": "selora-inspect",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@solana/addresses": "8.7.0",
+    "@solana/codecs-strings": "8.7.0"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "selora-machine",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test --test-concurrency=1 test/*.test.mjs",
+    "check": "node tools/check.mjs"
+  }
+}

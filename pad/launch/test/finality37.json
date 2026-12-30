@@ -1,0 +1,189 @@
+{
+  "endpoint": "https://api.mainnet-beta.solana.com",
+  "reads": [
+    {
+      "method": "getEpochInfo",
+      "params": [
+        {
+          "commitment": "finalized"
+        }
+      ],
+      "at": "2026-12-30T00:19:42.615Z",
+      "ms": 352,
+      "result": {
+        "absoluteSlot": 487592000,
+        "blockHeight": 465590972,
+        "epoch": 1128,
+        "slotIndex": 296000,
+        "slotsInEpoch": 432000,
+        "transactionCount": 573509833917
+      }
+    },
+    {
+      "method": "getBlock",
+      "params": [
+        487592000,
+        {
+          "commitment": "finalized",
+          "transactionDetails": "none",
+          "rewards": false
+        }
+      ],
+      "at": "2026-12-30T00:19:43.600Z",
+      "ms": 77,
+      "result": {
+        "blockHeight": 465590972,
+        "blockTime": 1798589982,
+        "blockhash": "6wAHcVPpm3Byb7qiaEsFurjuuETgBsDsKDuCXyuop2xE",
+        "parentSlot": 487591999,
+        "previousBlockhash": "EJg3Zoaj6pKhhaSmAfj1uPyU32EMcSjCKoQmC1doLCVG"
+      }
+    },
+    {
+      "method": "getEpochInfo",
+      "params": [
+        {
+          "commitment": "finalized"
+        }
+      ],
+      "at": "2026-12-30T00:19:44.312Z",
+      "ms": 62,
+      "result": {
+        "absoluteSlot": 487592007,
+        "blockHeight": 465590979,
+        "epoch": 1128,
+        "slotIndex": 296007,
+        "slotsInEpoch": 432000,
+        "transactionCount": 573509836427
+      }
+    },
+    {
+      "method": "getBlock",
+      "params": [
+        487592007,
+        {
+          "commitment": "finalized",
+          "transactionDetails": "none",
+          "rewards": false
+        }
+      ],
+      "at": "2026-12-30T00:19:45.011Z",
+      "ms": 60,
+      "result": {
+        "blockHeight": 465590979,
+        "blockTime": 1798589984,
+        "blockhash": "3PqqYBGhALKTZJNBw6BzZL659JxDAkMe3377fe6sYRmX",
+        "parentSlot": 487592006,
+        "previousBlockhash": "89LKcL5KkKex3ghZktyjrm48ZVkMXqMc34kuZNzr55Kh"
+      }
+    },
+    {
+      "method": "getEpochInfo",
+      "params": [
+        {
+          "commitment": "finalized"
+        }
+      ],
+      "at": "2026-12-30T00:19:45.695Z",
+      "ms": 75,
+      "result": {
+        "absoluteSlot": 487592013,
+        "blockHeight": 465590985,
+        "epoch": 1128,
+        "slotIndex": 296013,
+        "slotsInEpoch": 432000,
+        "transactionCount": 573509838646
+      }
+    },
+    {
+      "method": "getBlock",
+      "params": [
+        487592013,
+        {
+          "commitment": "finalized",
+          "transactionDetails": "none",
+          "rewards": false
+        }
+      ],
+      "at": "2026-12-30T00:19:46.407Z",
+      "ms": 81,
+      "result": {
+        "blockHeight": 465590985,
+        "blockTime": 1798589985,
+        "blockhash": "6WgzmMvGsrjg7aRZPZXohMYaQ9P4audWtoDfPAuuxGPy",
+        "parentSlot": 487592012,
+        "previousBlockhash": "DDHU9g4zN1FWJXDdUuTJG1zUzcXcLmF1wbhtaePumeG2"
+      }
+    },
+    {
+      "method": "getBlock",
+      "params": [
+        487588282,
+        {
+          "commitment": "finalized",
+          "transactionDetails": "none",
+          "rewards": false
+        }
+      ],
+      "at": "2026-12-30T00:19:47.119Z",
+      "ms": 69,
+      "result": {
+        "blockHeight": 465587254,
+        "blockTime": 1798589182,
+        "blockhash": "FWJMhyK4J2ndfKsJy1hE7Q8dmHuvXCxRhjnhf5cX45fM",
+        "parentSlot": 487588281,
+        "previousBlockhash": "1J3n9WQFB1Hx3xS7urz5U2jVGnYyYQiwWUMS9pMhP9u"
+      }
+    },
+    {
+      "method": "getAccountInfo",
+      "params": [
+        "5iUTrzAyrYPo7maXqvLqKHeGLUiqnk64aD9TNQmDhZ4u",
+        {
+          "commitment": "finalized",
+          "encoding": "jsonParsed"
+        }
+      ],
+      "at": "2026-12-30T00:19:47.817Z",
+      "ms": 43,
+      "result": {
+        "context": {
+          "apiVersion": "4.5.2",
+          "slot": 487592022
+        },
+        "value": {
+          "data": {
+            "parsed": {
+              "info": {
+                "isNative": true,
+                "mint": "So11111111111111111111111111111111111111112",
+                "owner": "87RyZhdWj1VN2bCP6HVctLDyho5PPx9KMn61zUp6p4tA",
+                "rentExemptReserve": {
+                  "amount": "754475",
+                  "decimals": 9,
+                  "uiAmount": 0.000754475,
+                  "uiAmountString": "0.000754475"
+                },
+                "state": "initialized",
+                "tokenAmount": {
+                  "amount": "1000000",
+                  "decimals": 9,
+                  "uiAmount": 0.001,
+                  "uiAmountString": "0.001"
+                }
+              },
+              "type": "account"
+            },
+            "program": "spl-token",
+            "space": 165
+          },
+          "executable": false,
+          "lamports": 1754475,
+          "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "rentEpoch": 18446744073709552000,
+          "space": 165
+        }
+      }
+    }
+  ]
+}

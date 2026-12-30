@@ -1,0 +1,324 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.30;
+contract Verify {
+    uint constant P=0xffffffff00000001;
+    uint constant M=0xffffffffffffffff;
+    uint constant N=@N@;
+    uint constant W=@W@;
+    uint constant K=@K@;
+    uint constant Q=@Q@;
+    uint constant R=@R@;
+    uint constant H=@H@;
+    uint constant PUB=@PUB@;
+    uint constant T=8*PUB;
+    uint constant O=T+96;
+    uint constant A=W+4;
+    uint constant D=7; // 3 basis coefficients + 4 masks
+    uint constant Z=D+A*2;
+    uint constant L=Z+K*D;
+    uint constant ROOT=O+24*L;
+    uint constant FINAL=ROOT+32*R;
+    uint constant NONCE=FINAL+24*@END@;
+    uint constant START=NONCE+8;
+    error Invalid(uint step);
+    struct State {
+        uint z; uint batch; uint[] claims; uint[R] beta;
+        uint[Q] index; uint[Q] x; uint[Q] y;
+    }
+    // Goldilocks cubic trinomial basis 1, u, u^2 with u^3 = u + 1.
+    function addE(uint x,uint y) internal pure returns(uint r){
+        assembly ("memory-safe") {
+            r:=or(or(mod(add(and(x,M),and(y,M)),P),
+                shl(64,mod(add(and(shr(64,x),M),and(shr(64,y),M)),P))),
+                shl(128,mod(add(shr(128,x),shr(128,y)),P)))
+        }
+    }
+    function subE(uint x,uint y) internal pure returns(uint r){
+        assembly ("memory-safe") {
+            r:=or(or(mod(sub(add(P,and(x,M)),and(y,M)),P),
+                shl(64,mod(sub(add(P,and(shr(64,x),M)),and(shr(64,y),M)),P))),
+                shl(128,mod(sub(add(P,shr(128,x)),shr(128,y)),P)))
+        }
+    }
+    function scale(uint x,uint y) internal pure returns(uint r){
+        assembly ("memory-safe") {
+            r:=or(or(mod(mul(and(x,M),y),P),shl(64,mod(mul(and(shr(64,x),M),y),P))),
+                shl(128,mod(mul(shr(128,x),y),P)))
+        }
+    }
+    function mulE(uint x,uint y) internal pure returns(uint r){
+        assembly ("memory-safe") {
+            let a:=and(x,M) let b:=and(shr(64,x),M) let c:=shr(128,x)
+            let d:=and(y,M) let e:=and(shr(64,y),M) let f_:=shr(128,y)
+            let h:=add(mul(b,f_),mul(c,e))
+            let k:=mul(c,f_)
+            r:=or(or(mod(add(mul(a,d),h),P),
+                shl(64,mod(add(add(mul(a,e),mul(b,d)),add(h,k)),P))),
+                shl(128,mod(add(add(mul(c,d),mul(b,e)),add(mul(a,f_),k)),P)))
+        }
+    }
+    function powE(uint x,uint e) internal pure returns(uint r){
+        r=1;
+        while(e!=0){if(e&1!=0) r=mulE(r,x); x=mulE(x,x); e>>=1;}
+    }
+    function fpow(uint x,uint e) internal pure returns(uint r){
+        assembly ("memory-safe") {
+            r:=1
+            for {} e {e:=shr(1,e)} {
+                if and(e,1) {r:=mod(mul(r,x),P)}
+                x:=mod(mul(x,x),P)
+            }
+        }
+    }
+    function invE(uint x) internal pure returns(uint){
+        unchecked {
+            if(x==0) revert Invalid(1);
+            uint a=x&M;uint b=(x>>64)&M;uint c=x>>128;
+            uint t=a+c;
+            uint u=(t*t+2*P*P-b*(b+c))%P;
+            uint v=(c*c+P*P-a*b)%P;
+            uint w=(b*b+2*P*P-c*t)%P;
+            return scale(u|(v<<64)|(w<<128),fpow((a*u+c*v+b*w)%P,P-2));
+        }
+    }
+    function raw32(uint i) internal pure returns(bytes32 w){
+        assembly ("memory-safe"){w:=calldataload(i)}
+    }
+    function rev(uint x) internal pure returns(uint r){
+        assembly ("memory-safe"){
+            x:=or(shl(8,and(x,0x00ff00ff00ff00ff)),and(shr(8,x),0x00ff00ff00ff00ff))
+            x:=or(shl(16,and(x,0x0000ffff0000ffff)),and(shr(16,x),0x0000ffff0000ffff))
+            r:=or(shl(32,and(x,0xffffffff)),shr(32,x))
+        }
+    }
+    function f(uint i) internal pure returns(uint x){
+        x=rev(uint(raw32(i))>>192);if(x>=P)revert Invalid(2);
+    }
+    function eAt(uint i) internal pure returns(uint){
+        unchecked{return f(i)|(f(i+8)<<64)|(f(i+16)<<128);}
+    }
+    function sample(bytes32 h) internal pure returns(bytes32,uint){
+        uint t;uint n;uint r;
+        while(true){
+            uint x=(uint(h)>>(64*t))&M;
+            if(x<P){r|=x<<(64*n);if(++n==3)return(h,r);}
+            if(++t==4){h=keccak256(abi.encodePacked(h));t=0;}
+        }
+        revert Invalid(3);
+    }
+    function transcript(State memory s) internal pure returns(uint alpha){
+        bytes32 h=keccak256(abi.encodePacked(hex"@S@",raw32(T),msg.data[:T]));
+        (h,alpha)=sample(h);
+        (h,s.z)=sample(keccak256(abi.encodePacked(h,raw32(T+32),raw32(T+64))));
+        (h,s.batch)=sample(keccak256(abi.encodePacked(h,hex"@C@",msg.data[O:ROOT])));
+        for(uint j;j<R;j++){
+            bytes memory prefix=j==0?bytes(hex"@F@"):bytes("");
+            (h,s.beta[j])=sample(keccak256(abi.encodePacked(h,prefix,raw32(ROOT+32*j))));
+        }
+        h=keccak256(abi.encodePacked(h,msg.data[FINAL:NONCE]));
+        f(NONCE);
+        h=keccak256(abi.encodePacked(h,msg.data[NONCE:START]));
+        if(uint(h)&((1<<@POW@)-1)!=0)revert Invalid(4);
+        for(uint i;i<Q;i++){
+            uint t=(i+1)%4;
+            if(t==0) h=keccak256(abi.encodePacked(h));
+            uint a=(uint(h)>>(64*t))&((1<<H)-1);
+            s.index[i]=a;
+            uint b;
+            for(uint j;j<H;j++){b=b*2+(a&1);a>>=1;}
+            s.x[i]=fpow(@GLDE@,b);
+        }
+    }
+    function air(State memory s,uint alpha) internal pure {
+        uint[] memory pv=new uint[](PUB);
+        for(uint i;i<PUB;i++){
+            pv[i]=f(8*i);
+            if((i<4 && pv[i]>>40!=0) || (((i>=4 && i<16)||i==40) && pv[i]>>32!=0))revert Invalid(5);
+        }
+        @DISTINCT@
+        uint[] memory a=new uint[](W);
+        uint[] memory b=new uint[](W);
+        s.claims=new uint[](L);
+        for(uint i;i<L;i++)s.claims[i]=eAt(O+24*i);
+        for(uint i;i<W;i++){a[i]=s.claims[D+i];b[i]=s.claims[D+A+i];}
+        uint zn=powE(s.z,N);
+        uint zh=subE(zn,1);
+        if(zh==0)revert Invalid(6);
+        uint lhs=constraints(a,b,pv,s.z,alpha,zh);
+        // 商多项式的分块落在不同陪集，插值变量为 z^N。
+        uint[K] memory points;
+        points[0]=fpow(7,N);
+        uint g=fpow(@GQ@,N);
+        for(uint i=1;i<K;i++)points[i]=mulmod(points[i-1],g,P);
+        uint sum;
+        for(uint i;i<K;i++){
+            uint num=1;uint den=1;
+            for(uint j;j<K;j++)if(j!=i){
+                num=mulE(num,subE(zn,points[j]));
+                den=mulmod(den,P+points[i]-points[j],P);
+            }
+            uint d=Z+D*i;
+            uint v=addE(addE(s.claims[d],mulE(1<<64,s.claims[d+1])),mulE(1<<128,s.claims[d+2]));
+            sum=addE(sum,mulE(v,mulE(num,fpow(den,P-2))));
+        }
+        if(lhs!=mulE(sum,zh))revert Invalid(7);
+    }
+    function hash2(bytes32 a,bytes32 b) internal pure returns(bytes32 h){
+        assembly ("memory-safe"){mstore(0,a) mstore(32,b) h:=keccak256(0,64)}
+    }
+    // 所有查询共享一份剪枝路径，重复下标必须给出相同叶子。
+    function auth(State memory s,bytes32[Q] memory hashes,uint skip,uint ptr,bytes32 root,uint stage) internal pure returns(uint){
+        unchecked{
+            uint[Q] memory keys;
+            uint count;
+            for(uint i;i<Q;i++){
+                uint k=s.index[i]>>skip;
+                bytes32 v=hashes[i];
+                uint j=count;
+                while(j>0 && keys[j-1]>k){keys[j]=keys[j-1];hashes[j]=hashes[j-1];--j;}
+                keys[j]=k;hashes[j]=v;++count;
+            }
+            uint m;
+            for(uint j;j<count;j++){
+                if(m!=0 && keys[m-1]==keys[j]){
+                    if(hashes[m-1]!=hashes[j])revert Invalid(8);
+                }else{keys[m]=keys[j];hashes[m++]=hashes[j];}
+            }
+            for(uint level=skip;level<H;level++){
+                count=m;m=0;
+                for(uint i;i<count;i++){
+                    uint k=keys[i];
+                    bytes32 v=hashes[i];
+                    if((k&1)==0 && i+1<count && keys[i+1]==k+1){
+                        v=hash2(v,hashes[++i]);
+                    }else{
+                        bytes32 u=raw32(ptr);ptr+=32;
+                        v=(k&1)==0?hash2(v,u):hash2(u,v);
+                    }
+                    keys[m]=k>>1;hashes[m++]=v;
+                }
+            }
+            if(m!=1||hashes[0]!=root)revert Invalid(stage);
+            return ptr;
+        }
+    }
+    function batchRows(State memory s,uint ptr,uint size,uint root,uint stage) internal pure returns(uint){
+        bytes32[Q] memory h;
+        unchecked{
+            for(uint i;i<Q;i++){
+                for(uint j;j<size;j+=8) f(ptr+j);
+                assembly ("memory-safe"){
+                    let mem:=mload(64)
+                    calldatacopy(mem,ptr,size)
+                    mstore(add(h,shl(5,i)),keccak256(mem,size))
+                }
+                ptr+=size;
+            }
+            return auth(s,h,0,ptr,raw32(root),stage);
+        }
+    }
+    function reduce(State memory s) internal pure returns(uint ptr){
+        unchecked {
+            uint a=START;
+            uint b=batchRows(s,a,88,T+64,10);
+            uint c=batchRows(s,b,8*(A+4),T,11);
+            ptr=batchRows(s,c,88*K,T+32,12);
+            uint[] memory w=new uint[](L);
+            w[0]=1;
+            uint d0;uint d1;
+            for(uint j;j<L;j++){
+                if(j!=0)w[j]=mulE(w[j-1],s.batch);
+                uint t=mulE(w[j],s.claims[j]);
+                if(j>=D+A && j<Z)d1=addE(d1,t);
+                else d0=addE(d0,t);
+            }
+            for(uint i;i<Q;i++){
+                uint u=d0;uint v=d1;
+                for(uint j;j<D;j++)u=subE(u,scale(w[j],f(a+8*j)));
+                for(uint j;j<A;j++){
+                    uint t=f(b+8*j);
+                    u=subE(u,scale(w[D+j],t));
+                    v=subE(v,scale(w[D+A+j],t));
+                }
+                for(uint j;j<K;j++)
+                    for(uint k;k<D;k++)u=subE(u,scale(w[Z+D*j+k],f(c+88*j+8*k)));
+                uint x=mulmod(7,s.x[i],P);
+                s.y[i]=addE(mulE(u,invE(subE(s.z,x))),mulE(v,invE(subE(scale(s.z,@G@),x))));
+                a+=88;b+=8*(A+4);c+=88*K;
+            }
+        }
+    }
+    // Omit precisely the queried value. Hash the full row in bit-reversed order plus salt.
+    function friLeaf(uint[8] memory row,uint pos,uint ptr,uint y) private pure returns(bytes32 digest){
+        unchecked {
+            for(uint k;k<8;k++){
+                if(k==pos)row[k]=y;
+                else {row[k]=eAt(ptr);ptr+=24;}
+            }
+            for(uint i;i<32;i+=8)f(ptr+i);
+            uint encoded=(rev(y)<<192)|(rev(y>>64)<<128)|(rev(y>>128)<<64);
+            assembly ("memory-safe"){
+                let a:=mload(64)
+                let off:=mul(pos,24)
+                calldatacopy(a,sub(ptr,168),off)
+                mstore(add(a,off),encoded)
+                calldatacopy(add(add(a,off),24),add(sub(ptr,168),off),sub(200,off))
+                digest:=keccak256(a,224)
+            }
+        }
+    }
+    function fold8(uint[8] memory row,uint t,uint[8] memory omega) private pure returns(uint){
+        unchecked {
+            // t = beta / subgroup_start. Pair x and -x, then square the challenge ratio.
+            for(uint n=4;n>0;n>>=1){
+                for(uint k;k<n;k++){
+                    uint a=row[2*k];uint b=row[2*k+1];
+                    uint ratio=scale(t,omega[(8-((k&1)*2+(k>>1)))&7]);
+                    row[k]=addE(addE(a,b),mulE(subE(a,b),ratio));
+                }
+                t=mulE(t,t);
+            }
+            return scale(row[0],P-(P-1)/8);
+        }
+    }
+    function folds(State memory s,uint ptr) internal pure {
+        unchecked {
+            uint[8] memory omega;
+            omega[0]=1;
+            for(uint i=1;i<8;i++)omega[i]=mulmod(omega[i-1],@G8@,P);
+            uint[8] memory row;
+            for(uint j;j<R;j++){
+                bytes32[Q] memory digests;
+                for(uint i;i<Q;i++){
+                    uint x=s.x[i];
+                    uint pos=(s.index[i]>>(3*j))&7;
+                    digests[i]=friLeaf(row,pos,ptr,s.y[i]);
+                    uint w=omega[((pos&1)<<2)|(pos&2)|(pos>>2)];
+                    uint t=scale(s.beta[j],mulmod(w,fpow(x,P-2),P));
+                    s.y[i]=fold8(row,t,omega);
+                    s.x[i]=fpow(x,8);
+                    ptr+=200;
+                }
+                ptr=auth(s,digests,3*(j+1),ptr,raw32(ROOT+j*32),20+j);
+            }
+            if(ptr!=msg.data.length)revert Invalid(30);
+            uint[@END@] memory coeff;
+            for(uint j;j<@END@;j++)coeff[j]=eAt(FINAL+24*j);
+            for(uint i;i<Q;i++){
+                uint v;
+                for(uint j=@END@;j!=0;)v=addE(scale(v,s.x[i]),coeff[--j]);
+                if(v!=s.y[i])revert Invalid(31);
+            }
+        }
+    }
+    fallback(bytes calldata) external returns(bytes memory){
+        if(msg.data.length<START)revert Invalid(0);
+        State memory s;
+        uint alpha=transcript(s);
+        air(s,alpha);
+        uint ptr=reduce(s);
+        folds(s,ptr);
+        return abi.encode(true);
+    }
+    @AIR@
+}

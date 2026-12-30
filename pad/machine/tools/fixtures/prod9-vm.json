@@ -1,0 +1,9 @@
+[
+  {
+    "cpu_count": 8,
+    "hotplug_off": false,
+    "hugepages": false,
+    "memory_size": 17179869184,
+    "qemu_version": "8.0.0"
+  }
+]

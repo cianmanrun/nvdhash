@@ -1,0 +1,114 @@
+{
+  "origin": "https://ad9280fe239c32709cc851b1745642615d0265f9-41240.dstack-pha1-prod9.phala.network",
+  "at": "2026-12-29T22:50:52.132Z",
+  "samples": [
+    {
+      "path": "/health",
+      "reused": false,
+      "ttfbMs": 463.28,
+      "totalMs": 464.57,
+      "bytes": 11
+    },
+    {
+      "path": "/health",
+      "reused": true,
+      "ttfbMs": 85.6,
+      "totalMs": 85.86,
+      "bytes": 11
+    },
+    {
+      "path": "/health",
+      "reused": true,
+      "ttfbMs": 91.85,
+      "totalMs": 92.1,
+      "bytes": 11
+    },
+    {
+      "path": "/health",
+      "reused": true,
+      "ttfbMs": 80.68,
+      "totalMs": 80.87,
+      "bytes": 11
+    },
+    {
+      "path": "/health",
+      "reused": true,
+      "ttfbMs": 86.7,
+      "totalMs": 86.87,
+      "bytes": 11
+    },
+    {
+      "path": "/health",
+      "reused": true,
+      "ttfbMs": 85.32,
+      "totalMs": 85.53,
+      "bytes": 11
+    },
+    {
+      "path": "/health",
+      "reused": true,
+      "ttfbMs": 83.94,
+      "totalMs": 84.13,
+      "bytes": 11
+    },
+    {
+      "path": "/health",
+      "reused": true,
+      "ttfbMs": 83.4,
+      "totalMs": 83.62,
+      "bytes": 11
+    },
+    {
+      "path": "/status",
+      "reused": true,
+      "ttfbMs": 165.41,
+      "totalMs": 165.62,
+      "bytes": 550
+    },
+    {
+      "path": "/attestation",
+      "reused": true,
+      "ttfbMs": 143.55,
+      "totalMs": 144.01,
+      "bytes": 12171,
+      "instance-id": "9a9280c721db8d02992cf0956a1c31ef29eed4e6",
+      "os-image-hash": "ab7d37e4c0b16cad5131c564787ff17c68d7fa4581d05e1ab1ccbda4d9da77e0"
+    },
+    {
+      "path": "/attestation",
+      "reused": true,
+      "ttfbMs": 93.06,
+      "totalMs": 93.76,
+      "bytes": 12171,
+      "instance-id": "9a9280c721db8d02992cf0956a1c31ef29eed4e6",
+      "os-image-hash": "ab7d37e4c0b16cad5131c564787ff17c68d7fa4581d05e1ab1ccbda4d9da77e0"
+    },
+    {
+      "path": "/attestation",
+      "reused": true,
+      "ttfbMs": 95.56,
+      "totalMs": 95.88,
+      "bytes": 12171,
+      "instance-id": "9a9280c721db8d02992cf0956a1c31ef29eed4e6",
+      "os-image-hash": "ab7d37e4c0b16cad5131c564787ff17c68d7fa4581d05e1ab1ccbda4d9da77e0"
+    },
+    {
+      "path": "/attestation",
+      "reused": true,
+      "ttfbMs": 114.89,
+      "totalMs": 115.17,
+      "bytes": 12171,
+      "instance-id": "9a9280c721db8d02992cf0956a1c31ef29eed4e6",
+      "os-image-hash": "ab7d37e4c0b16cad5131c564787ff17c68d7fa4581d05e1ab1ccbda4d9da77e0"
+    },
+    {
+      "path": "/attestation",
+      "reused": true,
+      "ttfbMs": 126.95,
+      "totalMs": 127.19,
+      "bytes": 12171,
+      "instance-id": "9a9280c721db8d02992cf0956a1c31ef29eed4e6",
+      "os-image-hash": "ab7d37e4c0b16cad5131c564787ff17c68d7fa4581d05e1ab1ccbda4d9da77e0"
+    }
+  ]
+}

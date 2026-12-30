@@ -1,0 +1,20 @@
+[Unit]
+Description=Selora
+After=network-online.target
+Wants=network-online.target
+[Service]
+User=selora
+WorkingDirectory=/opt/selora/current
+Environment=NODE_ENV=production HOST=127.0.0.1 PORT=41112 TRUST_PROXY=1 SITE_ORIGIN=https://__DOMAIN__ DATA_DIR=/var/lib/selora KEY_FILE=/var/lib/selora/receipt-key.pem
+EnvironmentFile=-/etc/selora/env
+ExecStart=/usr/bin/env node --disable-warning=ExperimentalWarning --max-old-space-size=300 server/index.mjs
+Restart=always
+RestartSec=2
+MemoryMax=550M
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/selora
+[Install]
+WantedBy=multi-user.target

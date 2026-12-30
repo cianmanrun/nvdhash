@@ -1,0 +1,97 @@
+name: selora-vm
+x-base: &base
+  image: ${SELORA_IMAGE:?Set the local tag from docker load}
+  pull_policy: never
+  platform: linux/amd64
+  init: true
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  ulimits:
+    core: 0
+  logging:
+    driver: none
+
+services:
+  quote:
+    <<: *base
+    command: ["node", "vm-tsm.mjs"]
+    user: "0:1000"
+    network_mode: none
+    pids_limit: 64
+    mem_limit: 256m
+    memswap_limit: 256m
+    volumes:
+      - type: bind
+        source: /sys/kernel/config/tsm/report
+        target: /run/tsm-report
+        bind:
+          create_host_path: false
+      - type: volume
+        source: socket
+        target: /run/selora-tdx
+        volume:
+          nocopy: true
+    healthcheck:
+      test: ["CMD-SHELL", "test -S /run/selora-tdx/quote.sock"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  machine:
+    <<: *base
+    user: "1000:1000"
+    depends_on:
+      quote:
+        condition: service_healthy
+    pids_limit: 256
+    mem_limit: 96g
+    memswap_limit: 96g
+    shm_size: 94gb
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["0"]
+              capabilities: [gpu]
+    environment:
+      MACHINE_PLATFORM: tdx-vm
+      MEMORY_GIB: "96"
+      VRAM_GIB: "72"
+      DISK_GIB: "100"
+      INFERENCE_DEVICE: cuda
+      LLAMA_SERVER: /opt/cuda/llama-server
+      SELORA_GPU_ATTEST: "1"
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+      MINTS_FILE: /var/lib/selora/mints.json
+      CORS_ORIGIN: ${CORS_ORIGIN:?Set the exact HTTPS website origin}
+    volumes:
+      - type: bind
+        source: /var/lib/selora-vm/data
+        target: /var/lib/selora
+        bind:
+          create_host_path: false
+      - type: volume
+        source: socket
+        target: /run/selora-tdx
+        read_only: true
+        volume:
+          nocopy: true
+    ports:
+      - "127.0.0.1:41240:41240"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:41240/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 360s
+
+volumes:
+  socket:
+    driver: local
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+      o: size=1m,uid=0,gid=1000,mode=0750,nosuid,nodev,noexec

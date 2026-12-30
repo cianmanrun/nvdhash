@@ -1,0 +1,96 @@
+{
+  "node": "v24.13.0",
+  "spend": {
+    "arity": 8,
+    "batched": 147,
+    "blowup": 32,
+    "chunks": 8,
+    "constraints": 71,
+    "end": 64,
+    "list": 104,
+    "maxDegree": 4,
+    "pow": 17,
+    "proven": 104,
+    "queries": 35,
+    "rows": 2048,
+    "unique": 50,
+    "width": 38
+  },
+  "day": {
+    "arity": 8,
+    "batched": 127,
+    "blowup": 16,
+    "chunks": 8,
+    "constraints": 48,
+    "end": 32,
+    "list": 107,
+    "maxDegree": 4,
+    "pow": 0,
+    "proven": 107,
+    "queries": 54,
+    "rows": 1024,
+    "unique": 49,
+    "width": 28
+  },
+  "runs": [
+    {
+      "type": "buy",
+      "ms": 1434.79,
+      "proofBytes": 114232
+    },
+    {
+      "type": "meter",
+      "ms": 1438.76,
+      "proofBytes": 113272
+    },
+    {
+      "type": "exit",
+      "ms": 1324.46,
+      "proofBytes": 112632
+    },
+    {
+      "type": "day",
+      "ms": 350.26,
+      "proofBytes": 139672
+    },
+    {
+      "type": "sell",
+      "ms": 1273.54,
+      "proofBytes": 111032
+    }
+  ],
+  "spendVerify": {
+    "coldMs": 21.92,
+    "warmMs": 7.62,
+    "warm": [
+      8.27,
+      7.71,
+      7.6,
+      7.62,
+      7.28
+    ],
+    "firstRssDelta": 7757824,
+    "firstRss": 73601024,
+    "peakRss": 77897728,
+    "rejected": 91,
+    "oversizedMs": 0.13
+  },
+  "dayVerify": {
+    "coldMs": 25.57,
+    "warmMs": 9.08,
+    "warm": [
+      10.52,
+      8.89,
+      9.08,
+      8.97,
+      10.23
+    ],
+    "firstRssDelta": 8896512,
+    "firstRss": 74842112,
+    "peakRss": 76984320,
+    "rejected": 63,
+    "oversizedMs": 0.08
+  },
+  "medianSpendMs": 1379.63,
+  "totalMs": 9267.87
+}
