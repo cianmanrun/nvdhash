@@ -20,20 +20,15 @@
 <link rel="preload" href="sea/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="sea/onest.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="styles.css?v=ca1">
-<link rel="stylesheet" href="css/model.css">
-<link rel="stylesheet" href="css/flow.css">
-<link rel="stylesheet" href="sea/theme.css?v=prod11">
-<link rel="stylesheet" href="css/lab.css?v=prod9">
 <script type="importmap">
-{"imports": {"./sea/tour.js":"./sea/tour.js?v=prod11", "./js/copy.js": "./js/copy.js?v=prod5", "./js/ui.js": "./js/ui.js?v=prod5", "./js/order.js": "./js/order.js?v=prod5", "./js/view-account.js": "./js/view-account.js?v=prod5", "./js/pad.js": "./js/pad.js?v=prod10", "./js/pages/launch.js": "./js/pages/launch.js?v=prod8", "./js/flow/core.js": "./js/flow/core.js?v=prod8", "./js/flow/launch.js": "./js/flow/launch.js?v=prod5", "./js/service.js": "./js/service.js?v=prod8", "./js/gguf.js": "./js/gguf.js?v=prod5", "./js/pages/creator.js": "./js/pages/creator.js?v=prod5", "./js/fees.js": "./js/fees.js?v=prod5", "./js/pages/lab.js": "./js/pages/lab.js?v=prod5", "./js/model/migrate.js":"./js/model/migrate.js?v=prod5"}}
+{"imports": {"./sea/tour.js":"./sea/tour.js?v=prod12", "./js/copy.js": "./js/copy.js?v=prod5", "./js/ui.js": "./js/ui.js?v=prod5", "./js/order.js": "./js/order.js?v=prod5", "./js/view-account.js": "./js/view-account.js?v=prod5", "./js/pad.js": "./js/pad.js?v=prod10", "./js/pages/launch.js": "./js/pages/launch.js?v=prod8", "./js/flow/core.js": "./js/flow/core.js?v=prod8", "./js/flow/launch.js": "./js/flow/launch.js?v=prod5", "./js/service.js": "./js/service.js?v=prod8", "./js/gguf.js": "./js/gguf.js?v=prod5", "./js/pages/creator.js": "./js/pages/creator.js?v=prod5", "./js/fees.js": "./js/fees.js?v=prod5", "./js/pages/lab.js": "./js/pages/lab.js?v=prod5", "./js/model/migrate.js":"./js/model/migrate.js?v=prod5"}}
 </script>
 <script>
 if (!new URLSearchParams(location.search).get('p') && (location.pathname === new URL('.',document.baseURI).pathname || location.pathname.endsWith('/index.html'))) {
   const portrait = matchMedia('(max-aspect-ratio:92/100)').matches
   for (const [asset,type] of [
-    [portrait ? 'tall-664d4e49ef88.webp' : 'wide-bfa8a1ab4cda.webp','image'],
-    ['scene-ecf38a385f98.js','script'],
+    [portrait ? 'tall.jpg' : 'wide.jpg','image'],
+    ['scene-edcf705eebd9.js','script'],
     ['dawn-1f9f5e994a47.bin','fetch']
   ]) {
     const link = document.createElement('link')
@@ -46,6 +41,11 @@ if (!new URLSearchParams(location.search).get('p') && (location.pathname === new
   }
 }
 </script>
+<link rel="stylesheet" href="styles.css?v=ca1">
+<link rel="stylesheet" href="css/model.css">
+<link rel="stylesheet" href="css/flow.css">
+<link rel="stylesheet" href="sea/theme.css?v=prod12">
+<link rel="stylesheet" href="css/lab.css?v=prod9">
 </head>
 <body>
 <header class="nav" id="nav"></header>
