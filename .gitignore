@@ -7,5 +7,6 @@ node_modules/
 *.pem
 pad/launch/fixtures/*.so
 *.gguf
+__pycache__/
 *.sqlite*
 *.key

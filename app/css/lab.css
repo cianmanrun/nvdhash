@@ -33,3 +33,8 @@
 @media(max-width:760px){.lab-layout{grid-template-columns:1fr;gap:26px}.lab header{margin-bottom:25px}.lab{padding-top:110px}}
 
 .wallet-migration{margin-top:1rem;line-height:1.55;font-size:.92rem;overflow-wrap:anywhere}.wallet-migration [hidden]{display:none!important}.wallet-migration code,.wallet-migration strong{display:block;margin:.35rem 0 1rem;word-break:break-all}.wallet-migration button{margin:.4rem .3rem .4rem 0}
+
+.lobby [data-official] .official-tag {color:var(--ink);font-weight:650}
+.lobby .official-tag::before {content:'';display:inline-block;width:.55em;height:.55em;margin-right:.48em;vertical-align:.09em;background:#d44c20;transform:rotate(45deg)}
+.lobby [data-official] a[aria-disabled=true],.lobby [data-official][data-mint=""] {cursor:default}
+.lobby .tile[data-official] .coin {border-radius:8px}

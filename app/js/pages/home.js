@@ -4,8 +4,8 @@ import { mountOcean } from '../../sea/tour.js'
 const LABS = [['qwen', 'Qwen'], ['deepseek', 'DeepSeek'], ['mistral', 'Mistral'], ['huggingface', 'SmolLM'], ['granite', 'Granite'], ['phi', 'Phi'], ['olmo', 'OLMo']]
 export const count = (n) => /^\d+$/.test(n) ? BigInt(n).toLocaleString('en-US') : '—'
 export const bytes = (n) => n >= 1e9 ? (n / 1e9).toFixed(2) + ' GB' : (n / 1e6).toFixed(1) + ' MB'
-export const board = (L, n = 12) => {
-  if (!L.length) return `<p class="empty">${t('pad.board.empty')}</p>`
+export const board = (L, n = 12, pinned = null) => {
+  if (!L.length && !pinned) return `<p class="empty">${t('pad.board.empty')}</p>`
   const cols = [...t('pad.board.cols'), t('trade.age')]
   const row = (m) => {
     const icon = m.image ? `<img class="coin" src="${esc(m.image)}" alt="">` : '<span class="coin"></span>'
@@ -18,7 +18,16 @@ export const board = (L, n = 12) => {
       marketValue(m.volume24hUsd, m.volume24hSol, m.volume24hUsdEstimated), curve, esc(m.machines?.length ?? m.machines ?? 0), date]
     return `<tr data-mint="${esc(m.mint)}">${cells.map((v, i) => `<td class="b${i}" data-label="${esc(cols[i])}">${v}</td>`).join('')}</tr>`
   }
-  return `<table class="bd"><thead><tr>${cols.map((c, i) => `<th class="b${i}">${c}</th>`).join('')}</tr></thead><tbody>${L.slice(0, n).map(row).join('')}</tbody></table>`
+  let first = ''
+  if (pinned) {
+    const m = pinned, missing = m.mint ? '—' : 'TBA'
+    const target = m.mint ? `href="https://pump.fun/coin/${encodeURIComponent(m.mint)}" target="_blank" rel="noopener noreferrer"` : 'aria-disabled="true"'
+    const name = `<a class="ord" ${target}><img class="coin" src="img/icon.png?v=prod9" alt=""><b>$TENSUM</b><span class="nm official-tag">Official token</span></a>`
+    const cells = [name,'N/A',m.marketCapUsd == null && m.marketCapSol == null ? missing : marketValue(m.marketCapUsd,m.marketCapSol),
+      m.change24h==null ? missing : move(m.change24h),m.volume24hUsd==null ? missing : marketValue(m.volume24hUsd,null),esc(m.venue),'N/A',missing]
+    first = `<tr data-official data-mint="${esc(m.mint||'')}">${cells.map((v,i)=>`<td class="b${i}" data-label="${esc(cols[i])}">${v}</td>`).join('')}</tr>`
+  }
+  return `<table class="bd"><thead><tr>${cols.map((c, i) => `<th class="b${i}">${c}</th>`).join('')}</tr></thead><tbody>${first}${L.slice(0, n).map(row).join('')}</tbody></table>`
 }
 
 // 首页是技术介绍：发行和交易各有自己的页面

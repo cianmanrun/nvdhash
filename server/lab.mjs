@@ -88,6 +88,9 @@ export function lab(env, {request=fetch,api,check}={}) {
       const {items,...state}=await check()
       send(res,200,state);return true
     }
+    if(req.method==='GET' && api && ['/lab-api/official','/lab-api/official/live'].includes(url.pathname)){
+      return api.route(req,res,new URL('/api'+url.pathname.slice(8),'http://localhost'))
+    }
     if(req.method==='GET' && api && url.pathname==='/lab-api/catalog'){
       return api.route(req,res,new URL('/api/models','http://localhost'))
     }

@@ -53,8 +53,9 @@ export function officialToken({config,ca,rpc,usd,now,signal,say,fetch=globalThis
     const marketCapSol=curve?.marketCapSol ?? null
     const marketCapUsd=marketCapSol && fx ? marketCapSol*fx : positive(pair?.marketCap)
     const volume=pair?.volume?.h24
+    const change24h=Number.isFinite(pair?.priceChange?.h24)?pair.priceChange.h24:null
     const official={kind:'official',mint,name,symbol,venue:graduated?'PumpSwap':coin.venue,
-      priceSol,priceUsd,marketCapSol,marketCapUsd,volume24hUsd:volume===0 || volume==='0' ? 0 : positive(volume)}
+      ...change24h!=null?{change24h}:{},priceSol,priceUsd,marketCapSol,marketCapUsd,volume24hUsd:volume===0 || volume==='0' ? 0 : positive(volume)}
     if (JSON.stringify(current?.official)===JSON.stringify(official)) return
     current={ca:ca || mint,official}
     say('official',current)

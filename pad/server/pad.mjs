@@ -16,6 +16,7 @@ import { payments } from './payments.mjs'
 import { migrationQueue } from './keeper.mjs'
 import { rebroadcast } from './rebroadcast.mjs'
 import { platformConsole } from './admin.mjs'
+import { liveOfficial } from './official-live.mjs'
 import { officialToken } from './official.mjs'
 
 function send(res,value,status=200) {
@@ -74,13 +75,15 @@ export function pad(env={},deps={}) {
     const value = Number(deps.solUsd ? deps.solUsd(at) : refPool ? (fresh ? fx : null) : env.SOL_USD)
     return value>0 && Number.isFinite(value) ? value : null
   }
-  const feed = new Set(), online=()=>feed.size>0
+  const feed = new Set(), officialFeed = new Set(), online=()=>feed.size>0
   const event = (name,data) => 'event: '+name+'\ndata: '+json(data)+'\n\n'
   function say(name,data) {
     const text = event(name,data)
+    if(name==='official') for (const r of officialFeed) if(!r.write(text) && r.writableLength>65536) r.destroy()
     for (const r of feed) if (!r.write(text) && r.writableLength>1024*1024) r.destroy()
   }
-  const official=officialToken({config,ca:env.CA,rpc,usd,now,signal,say,fetch:deps.fetch})
+  const options={config,ca:env.CA,rpc,usd,now,signal,say,fetch:deps.fetch}
+  const official=env.OFFICIAL_VERIFY_KEY && !env.CA ? liveOfficial(options,db,env.OFFICIAL_VERIFY_KEY) : officialToken(options)
   const chain = { ...launchChain({config,rpc,machines,db,connected:!!(env.RPC_URL || deps.rpc)}),...deps.chain }
   async function exchange() {
     // 报价冲突立即停用。仅传输故障允许沿用尚未过期的上次有效值。
@@ -148,15 +151,14 @@ export function pad(env={},deps={}) {
       if (refPool && !deps.solUsd) schedule('reference',exchange,30000)
       schedule('scan',()=>index.tick(follow()),500)
       if (official) {
-        // 币出现前每 3 秒查一次，出现后秒级生效；出现以后每三次才读一次行情，约 9 秒
         let beat=0
-        schedule('official',()=>official.snapshot() && ++beat%3 ? undefined : official.tick(),3000)
+        schedule('official',()=>official.update ? official.tick() : official.snapshot() && ++beat%3 ? undefined : official.tick(),3000)
       }
       schedule('prices',()=>desk.refresh(),1000)
       schedule('migration',keeper.tick,keeper.automatic?3200:10000)
     }
     if (!deps.offline) schedule('machines',host.tick,30000)
-    timers.push(setInterval(()=>{ for(const r of feed) r.write(': \n\n') },25000).unref())
+    timers.push(setInterval(()=>{ for(const r of [...feed,...officialFeed]) r.write(': \n\n') },25000).unref())
   }
   deps.ready?.({db,index,host,desk,issue,rpc,follow,chain,exchange,recover,pay,keeper,official})
   async function creator(wallet) {
@@ -171,12 +173,31 @@ export function pad(env={},deps={}) {
   async function handle(req,res,path,q) {
     const post = /^\/api\/(launch|version)\/(prepare|confirm)$/.exec(path)
     const payment=/^\/api\/(payments\/(prepare|confirm)|quota\/(verify|consume))$/.exec(path)
-    const write=payment || path==='/api/send' || path==='/api/trade-rpc' || path==='/api/launch/resume' ||
+    const write=payment || path==='/api/official/update' || path==='/api/send' || path==='/api/trade-rpc' || path==='/api/launch/resume' ||
       path==='/api/migrations/prepare' || path==='/api/admin/claim'
     if (post || write ? req.method!=='POST' : !['GET','HEAD'].includes(req.method)) throw new Fault('METHOD','This method is not supported.',405)
     const limited=write || path==='/api/admin/challenge' || path==='/api/receipt'
     const retry = limit(clientIp(req,/^(1|true)$/i.test(env.TRUST_PROXY || '')),limited?path:post ? post[2]==='prepare'?'launch':'confirm':'read')
     if (retry) { res.setHeader('Retry-After',retry); throw new Fault('RATE_LIMIT','The request limit has been reached.',429) }
+    if (path==='/api/official/update') {
+      if(!official?.update) throw missing()
+      const updated=official.update(await body(req,512))
+      send(res,updated)
+      if(official.active) {
+        const job=Promise.resolve(official.tick()).catch(()=>{}).finally(()=>pending.delete(job))
+        pending.add(job)
+      }
+      return
+    }
+    if(path==='/api/official/live') {
+      if(officialFeed.size>=2000) throw new Fault('BUSY','The feed is at capacity.',503)
+      res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-store','X-Accel-Buffering':'no'})
+      if(req.method==='HEAD') return res.end()
+      officialFeed.add(res)
+      res.on('close',()=>officialFeed.delete(res))
+      res.write(event('official',official?.snapshot()??{ca:null}))
+      return
+    }
     if (payment) {
       const data=await body(req,2048)
       if(payment[2]==='prepare') return send(res,tx.remember(await pay.prepare(data)))
@@ -304,7 +325,7 @@ export function pad(env={},deps={}) {
     stop() {
       return stopping ??= (async()=>{
         ac.abort(); for(const t of timers) clearInterval(t)
-        for(const r of feed) r.end()
+        for(const r of [...feed,...officialFeed]) r.end()
         await Promise.allSettled([...pending])
         try { await host.close() } finally { db.close() }
       })()

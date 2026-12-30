@@ -2,9 +2,9 @@ import { watchCA } from './ca.js'
 import { S, t, cfg, $, $$, link, href, setView, copyText, esc, shut, short } from './ui.js'
 import { A, resume } from './acct.js'
 import { openWallet, openAccount } from './order.js'
-import { watchOfficial } from './pad.js'
-import home from './pages/home.js?v=prod5'
-import models from './pages/models.js?v=prod5'
+import { setCA, watchOfficial } from './pad.js'
+import home from './pages/home.js?v=prod9'
+import models from './pages/models.js?v=prod9'
 import model from './pages/model.js'
 
 // 静态草稿只在用到费率的页面加载发行模块，行情首屏不加载钱包交易库。
@@ -96,13 +96,8 @@ document.addEventListener('click', (e) => {
 addEventListener('popstate', () => go(here(), { push: false }))
 document.addEventListener('account', () => { const b = $('[data-wallet]'); if (b) { b.textContent = A.on ? short(A.address) : t('nav.connect'); b.classList.toggle('at', !!A.on) } })
 
-if (cfg.pages || cfg.draft || cfg.hotCA) {
-  watchCA(mint => {
-    if ((cfg.ca || '') === mint) return
-    cfg.ca = mint || null
-    refreshCA()
-  })
-} else watchOfficial()
+if (cfg.liveCA || (!cfg.pages && !cfg.hotCA && !cfg.draft)) watchOfficial()
+else if (!cfg.draft) watchCA(setCA)
 resume(); foot(); await go(here(), { push: false })
 document.documentElement.classList.add('ready')
 if (cfg.draft && new URLSearchParams(location.search).get('wallet') === 'platform') openAccount()

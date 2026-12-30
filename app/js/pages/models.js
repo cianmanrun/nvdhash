@@ -1,6 +1,6 @@
 import { t, $, $$, cfg, esc, link, marketValue, price, solValue, usd, move, load, save } from '../ui.js'
 import { models, live, official } from '../pad.js'
-import { board, count } from './home.js?v=tensum'
+import { board, count } from './home.js?v=prod9'
 import { meter, copyButton, copyClick } from '../model/common.js'
 
 const B = 'pad.board.', pref = 'selora.market.view'
@@ -17,12 +17,12 @@ const sorts = {
 }
 let sort = 'mcap', show = 'all', q = ''
 
-// 官方代币和模型卡用同一种卡片，排在 Trending 和 All models 的第一位。它不是模型币：没有参数个数，点开是 pump.fun。
 function officialTile(m, trending) {
   if (!m) return ''
-  const cap = m.marketCapUsd == null && m.marketCapSol == null ? '—' : marketValue(m.marketCapUsd, m.marketCapSol)
-  const content = `<img class="coin" src="img/official.png?v=prod2" alt=""><span class="tile-id"><b>$${esc(m.symbol)}</b><span title="${esc(m.name)}">${esc(m.name)}</span></span><small>${t('lobby.official')}</small><span class="tile-value"><span><small>${t('model.mcap')}</small><b>${cap}</b></span></span>${trending ? '' : `<span class="tile-stage">${esc(m.venue)}</span>`}`
-  return `<article class="card tile" data-official data-mint="${esc(m.mint)}"><a href="https://pump.fun/coin/${encodeURIComponent(m.mint)}" target="_blank" rel="noopener noreferrer">${content}</a>${trending ? '' : copyButton(m.mint)}</article>`
+  const cap = m.marketCapUsd == null && m.marketCapSol == null ? (m.mint ? '—' : 'TBA') : marketValue(m.marketCapUsd, m.marketCapSol)
+  const content = `<img class="coin" src="img/icon.png?v=prod9" alt=""><span class="tile-id"><b>$TENSUM</b><span>Tensum</span></span><small class="official-tag">Official token</small><span class="tile-value"><span><small>Market cap</small><b>${cap}</b></span><span>${m.change24h==null?'':move(m.change24h)}</span></span>${trending ? '' : `<span class="tile-stage">${esc(m.venue)}${m.mint?'':' · CA TBA'}</span>`}`
+  const target = m.mint ? `href="https://pump.fun/coin/${encodeURIComponent(m.mint)}" target="_blank" rel="noopener noreferrer"` : 'aria-disabled="true"'
+  return `<article class="card tile" data-official data-mint="${esc(m.mint||'')}"><a ${target}>${content}</a>${trending || !m.mint ? '' : copyButton(m.mint)}</article>`
 }
 
 function tile(m, trending) {
@@ -47,6 +47,12 @@ function patch(host, html) {
   const rows = new Map([...list.children].map((el) => [el.dataset.mint, el]))
   for (const [i, el] of [...next.children].entries()) {
     const key = el.dataset.mint, old = rows.get(key)
+    if (old && !old.isEqualNode(el) && (old.hasAttribute('data-official') || el.hasAttribute('data-official'))) {
+      old.replaceWith(el)
+      rows.delete(key)
+      if (list.children[i] !== el) list.insertBefore(el, list.children[i] || null)
+      continue
+    }
     if (old && !old.isEqualNode(el)) {
       const a = old.matches('article') ? old.firstElementChild : old
       const b = el.matches('article') ? el.firstElementChild : el
@@ -68,17 +74,17 @@ export default async function () {
   const index = new Map((initial || []).map((m) => [m.mint, m]))
   const blank = (n) => '<span class="hot-empty" aria-hidden="true"></span>'.repeat(n)
   const trending = () => {
-    const first = officialTile(official(), true), n = first ? 4 : 5
-    return first + (index.size ? [...index.values()].sort(sorts.volume).slice(0, n).map((m) => tile(m, true)).join('') : blank(n))
+    const o = official(), first = officialTile(o, true), n = first ? 4 : 5
+    return first + (index.size ? [...index.values()].filter(m=>m.mint!==o?.mint).sort(sorts.volume).slice(0, n).map((m) => tile(m, true)).join('') : blank(n))
   }
   function rows() {
     const term = q.trim().replace(/^\$/, '').toLowerCase()
-    const items = [...index.values()].filter((m) => (show === 'all' || (show === 'grad') === !!m.curve?.graduated) &&
+    const o = official()
+    const items = [...index.values()].filter((m) => m.mint !== o?.mint && (show === 'all' || (show === 'grad') === !!m.curve?.graduated) &&
       [m.name, m.symbol, m.mint].some((s) => s?.toLowerCase().includes(term))).sort(sorts[sort])
-    const o = official(), first = view === 'grid' && o && (show === 'all' || (show === 'grad') === (o.venue === 'PumpSwap')) &&
-      [o.name, o.symbol, o.mint].some((x) => x?.toLowerCase().includes(term)) ? officialTile(o, false) : ''
-    if (!items.length && !first) return `<p class="empty">${t(B + (index.size ? 'none' : 'empty'))}</p>`
-    return view === 'list' ? board(items, items.length) : first + items.map((m) => tile(m, false)).join('')
+    if (view === 'list') return board(items, items.length, o)
+    const first = officialTile(o, false)
+    return first + (items.length ? items.map(m=>tile(m,false)).join('') : (q || show!=='all' || !first) ? `<p class="empty">${t(B + (index.size ? 'none' : 'empty'))}</p>` : '')
   }
   const tabs = (k, cur) => Object.entries(t(B + k)).map(([v, s]) => `<button data-${k}="${v}" aria-pressed="${v === cur}">${s}</button>`).join('')
   const intro = `<p class="model-rule">${t(B + 'p')}</p>`
@@ -100,6 +106,7 @@ export default async function () {
     else notice.textContent='Market data unavailable. Reconnecting…'
     $('[data-hot]', r).hidden = !index.size && !official()
     document.addEventListener('official', refreshPin)
+    draw(true)
     function draw(all = false) {
       if (all) patch($('.hot-models', r), trending())
       $('[data-hot]', r).hidden = !index.size && !official()
@@ -110,7 +117,7 @@ export default async function () {
     r.onclick = (e) => {
       if (e.target.closest('.mint-copy')) return copyClick(e)
       const row = e.target.closest('tr[data-mint]')
-      if (row && !e.target.closest('a')) return $('a', row).click()
+      if (row && !e.target.closest('a')) return $('a[href]', row)?.click()
       const b = e.target.closest('[data-sort],[data-show],[data-layout]')
       if (!b) return
       if (b.dataset.sort) sort = b.dataset.sort
