@@ -1,5 +1,6 @@
 import { $, $$, cfg, t, link, coin, esc, marketValue, toast } from '../ui.js'
 import { A } from '../acct.js'
+import { fingerprint } from '../tensors.js'
 import { inspect } from '../gguf.js'
 import { claim } from '../flow/claim.js'
 import { creatorMore, openFlow, previewFlow, watchPending } from '../flow/launch.js'
@@ -77,7 +78,7 @@ export default async function () {
         return
       }
       if (cfg.pages) {
-        box.innerHTML = blank('<p>Wallet connected. Creator positions and fee claims require the active launch service.</p>')
+        box.innerHTML = blank('<p>View your launches, check available fees and manage model versions with this wallet on the Tensum server.</p><a class="buy" href="'+esc(cfg.lab)+'/creator">Open creator dashboard</a>')
         return
       }
       stop = new AbortController()
@@ -141,6 +142,9 @@ export default async function () {
             file.value = ''
             if (selected) run(async () => {
               const info = await inspectVersion(selected, model)
+              const digest = await fingerprint(selected,{signal})
+              if (digest.params !== String(info.params)) throw Error('Unexpected parameter count')
+              info.commitment = digest.commitment
               if (current()) close = openFlow({ file: selected, info, model })
             })
           }

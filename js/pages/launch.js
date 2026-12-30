@@ -1,6 +1,7 @@
 import { t, $, $$, esc, cfg } from '../ui.js'
 import { A } from '../acct.js'
 import { openWallet } from '../order.js'
+import { fingerprint, compareRecord } from '../tensors.js'
 import { inspect } from '../gguf.js'
 import { describe, exportJSON } from '../service.js'
 import { pick, machines, COST } from '../pad.js'
@@ -42,7 +43,13 @@ export default async function () {
   <section class="card"><h2>${t(L + 's1')}</h2><p class="hint">${t('pad.local')}</p>
     <div class="dropz" data-drop><b data-dt></b><span>${t(L + 'fileHint')}</span><button type="button" class="ghost" data-pickf></button></div>
     ${selector}
-    <dl class="kv" data-info></dl><button type="button" hidden class="ghost" data-export>Export inspection</button><p class="err" data-e1 role="alert"></p><input type="file" accept=".gguf" hidden data-file></section>
+    <dl class="kv" data-info></dl>
+    <div class="tensor-check" data-tensors hidden>
+      <span role="status" data-scan></span><progress max="1" value="0"></progress>
+      <code data-root></code><button type="button" class="ghost" data-stop>Cancel</button>
+      <button type="button" class="ghost" data-compare hidden>Compare a record</button>
+      <input type="file" accept=".json" hidden data-record><p class="hint" role="status" data-match></p>
+    </div><button type="button" hidden class="ghost" data-export>Export inspection</button><p class="err" data-e1 role="alert"></p><input type="file" accept=".gguf" hidden data-file></section>
   <section class="card"><h2>${t(L + 's2')}</h2><p class="hint">${t(L + 'fixed')}</p>
     <div class="two">${inp('name')}${inp('symbol')}</div>
     <div class="fld"><span>${t(L + 'image')}</span><button type="button" class="imgz" data-img><i class="im" data-im></i><span><b>${t(L + 'choose')}</b><small>${t(L + 'imageHint')}</small></span></button><input type="file" accept="image/png,image/jpeg,image/webp" hidden data-image></div>
@@ -75,6 +82,29 @@ export default async function () {
     save.onclick = () => {
       if (pick.info) exportJSON('tensum-inspection', { type: 'tensum.local-inspection.v1', ...pick.info, params: String(pick.info.params), supply: String(pick.info.params), launched: false })
     }
+    const box = $('[data-tensors]', r), meter = $('progress', box), root = $('[data-root]', box)
+    const cancel = $('[data-stop]', box), compare = $('[data-compare]', box), record = $('[data-record]', box)
+    const scan = $('[data-scan]', box), match = $('[data-match]', box)
+    let currentRead, expected
+    function resetScan() {
+      currentRead?.abort()
+      box.hidden = cancel.hidden = compare.hidden = meter.hidden = true
+      root.textContent = match.textContent = scan.textContent = ''
+    }
+    cancel.onclick = () => currentRead?.abort()
+    compare.onclick = () => record.click()
+    record.onchange = async () => {
+      const selected = record.files[0], before = pick.info
+      record.value = ''
+      if (!selected || !before) return
+      try {
+        if (selected.size > 64 * 1024) throw Error()
+        const result = await compareRecord(JSON.parse(await selected.text()),before)
+        if (before === pick.info) match.textContent = result
+      } catch {
+        if (before === pick.info) match.textContent = 'No match. Check the weights, record format and signature.'
+      }
+    }
     const note = $('[data-note]', r), input = $('[data-json]', r)
     $('[data-import]', r).onclick = () => input.click()
     input.onchange = async () => {
@@ -98,6 +128,8 @@ export default async function () {
         if (!r.isConnected) return
         for (const k of fields) F[k].value = loaded[k]
         Object.assign(form, loaded)
+        resetScan()
+        expected = { params:d.params, commitment:d.commitment }
         pick.file = pick.info = null
         fileSeq++
         err.textContent = e1.textContent = ''
@@ -118,6 +150,11 @@ export default async function () {
       if (url) URL.revokeObjectURL(url); url = form.image && URL.createObjectURL(form.image); $$('[data-im]', r).forEach((e) => e.style.backgroundImage = url ? `url(${url})` : '')
       submit.textContent = t(resuming ? 'flow.resume' : L + (cfg.draft || A.on ? 'go' : 'connect'))
       save.hidden = !info
+      if (info?.commitment) {
+        box.hidden = compare.hidden = false
+        root.textContent = info.commitment
+        scan.textContent = 'Weight commitment · calculated on this device'
+      }
       if (!M.length) submit.textContent = 'Save launch file'
       card.update(info, form.buy.replace(/^\./, '0.'), file?.size)
     }
@@ -137,6 +174,9 @@ export default async function () {
     }
     const take = async (x) => {
       if (!x) return
+      resetScan()
+      currentRead = new AbortController()
+      const {signal} = currentRead
       const seq = ++fileSeq
       resuming = false
       pick.file = pick.info = null
@@ -145,9 +185,30 @@ export default async function () {
       try {
         const info = await inspect(x)
         if (seq !== fileSeq) return
+        if (expected && String(info.params)!==expected.params) throw Error('Wrong parameter count for this launch file.')
+        if (BigInt(info.params)*1000000n > 18446744073709551615n) throw Error('Too many parameters for a six-decimal token.')
+        box.hidden = meter.hidden = cancel.hidden = false
+        meter.value = 0
+        scan.textContent = 'Checking tensor data locally…'
+        const digest = await fingerprint(x,{signal, progress: fraction => {
+          meter.value = fraction
+          scan.textContent = 'Reading weights locally · ' + Math.floor(fraction*100) + '%'
+        }})
+        if (seq !== fileSeq) return
+        if (digest.params!==String(info.params)) throw Error('The parameter count changed while reading the model.')
+        if (expected?.commitment && expected.commitment!==digest.commitment) throw Error('The model weights differ from the saved launch file.')
+        info.commitment = digest.commitment
+        if (expected) note.textContent = expected.commitment ? 'Model weights match the saved launch file.' : 'Parameter count matches. This older file has no weight commitment.'
+        expected = null
+        cancel.hidden = meter.hidden = true
         Object.assign(pick, { file: x, info })
         await restore()
-      } catch (e) { if (seq === fileSeq) e1.textContent = e.code === 'INVALID_GGUF' ? e.message : t('pad.err.' + e.code) || t('pad.err.other') }
+      } catch (e) {
+        if (seq !== fileSeq) return
+        resetScan()
+        e1.textContent = e.name==='AbortError' ? 'Inspection cancelled. Select a file to retry.' : e.code==='FORMAT' ? t('pad.err.FORMAT') : e.message
+        if (expected) note.textContent = 'Choose the matching model or reload this page to start a new launch.'
+      }
     }
     $('[data-pickf]', r).onclick = () => inp.click(); inp.onchange = () => { take(inp.files[0]); inp.value = '' }
     drop.ondragover = (e) => { e.preventDefault(); drop.classList.add('over') }; drop.ondragleave = () => drop.classList.remove('over'); drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove('over'); take(e.dataTransfer.files[0]) }
@@ -197,7 +258,7 @@ export default async function () {
           bitmap.close()
           const details = await metadata({ ...form, buy })
           if (revision !== current || !r.isConnected) return
-          exportJSON('tensum-launch', {type:'tensum.launch-file.v1', launched:false, ...details, mime, params})
+          exportJSON('tensum-launch', {type:'tensum.launch-file.v1', launched:false, ...details, mime, params, commitment:pick.info.commitment})
           note.textContent = 'Saved artwork and settings. No weights, transaction or wallet details included.'
           $('[data-local]', r).textContent = 'Launch file saved. No tokens were minted.'
         } catch { err.textContent = 'Unable to read the artwork. Choose another image.' }
@@ -220,10 +281,12 @@ export default async function () {
         onIncomplete: () => pending.refresh(true), onClose: () => { restore(); pending.refresh() } })
     }
     document.addEventListener('account', restore)
-    restore()
+    if(pick.file && !pick.info?.commitment) take(pick.file)
+    else restore()
     active = previewFlow()
     return () => {
       fileSeq++; revision++
+      resetScan()
       active?.()
       card.off()
       pending.off()

@@ -218,7 +218,7 @@ export function createFlow({ owner, file, info, form, model, quote, machineClass
     }
     if (step !== 'card') update('card')
     const card = await client.verifyCard(receipt, peer.machine).catch(() => { throw fail('card') })
-    if (card.owner !== owner || card.params !== params || card.machine !== peer.machine) throw fail('card')
+    if (card.owner !== owner || card.params !== params || card.machine !== peer.machine || (info.commitment && card.commitment !== info.commitment)) throw fail('card')
     if (!receipts.has(file)) receipts.set(file, new Map())
     receipts.get(file).set(key, { receipt, uploadProof })
     if (session) await persist('delete')

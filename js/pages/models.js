@@ -93,7 +93,9 @@ export default async function () {
     const r = $('.lobby', root), input = $('.find', r), results = $('[data-results]', r)
     let turn = 0, pending = null
     const refreshPin = () => draw(true)
-    import('../service.js').then(m => m.describe($('[data-service]', r)))
+    const notice=$('[data-service]', r)
+    const describe=()=>import('../service.js').then(m => m.describe(notice,undefined,index.size>0))
+    describe()
     $('[data-hot]', r).hidden = !index.size && !official()
     document.addEventListener('official', refreshPin)
     function draw(all = false) {
@@ -133,8 +135,8 @@ export default async function () {
       pending = []
       const items = await models(null)
       if (turn !== id) return
-      if (!items) { pending = null; return }
-      index.clear(); update(items); update(pending); pending = null; draw(true)
+      if (!items) { pending = null; notice.hidden=false; notice.textContent='Market data unavailable. Reconnecting…';return }
+      index.clear(); update(items); update(pending); pending = null; draw(true); describe()
     })
     return () => { ++turn; close(); document.removeEventListener('keydown', keydown); document.removeEventListener('official', refreshPin) }
   }

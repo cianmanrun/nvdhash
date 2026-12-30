@@ -1,5 +1,9 @@
 #nav.nav nav a[data-go="/lab"]{display:block}
 .caption small{display:block;margin-top:6px;font-weight:600;text-shadow:0 1px 3px #000}
+.tensor-check{margin:1rem 0;font-size:.94rem;overflow-wrap:anywhere}
+.tensor-check progress{width:100%;margin:10px 0;accent-color:var(--ring)}
+.tensor-check code{display:block;font:13px/1.6 monospace;margin:10px 0;overflow-wrap:anywhere;user-select:all}
+.tensor-check[hidden],.tensor-check [hidden]{display:none!important}
 .import-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:25px}
 .import-row span{overflow-wrap:anywhere;font-size:15px;color:var(--soft)}
 .lab{width:min(1100px,90vw);margin:auto;padding:clamp(100px,10vw,152px) 0 90px}
