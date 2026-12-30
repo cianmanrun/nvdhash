@@ -1,3 +1,7 @@
+#nav.nav nav a[data-go="/lab"]{display:block}
+.caption small{display:block;margin-top:6px;font-weight:600;text-shadow:0 1px 3px #000}
+.import-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:25px}
+.import-row span{overflow-wrap:anywhere;font-size:15px;color:var(--soft)}
 .lab{width:min(1100px,90vw);margin:auto;padding:clamp(100px,10vw,152px) 0 90px}
 .lab header{max-width:710px;margin-bottom:42px}
 .lab h1{font:700 clamp(46px,6vw,84px)/1.16 Unb,sans-serif;letter-spacing:-.055em;margin:14px 0}

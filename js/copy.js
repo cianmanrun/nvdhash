@@ -59,7 +59,7 @@ export const copy = {
       },
       onlineGpu: 'GPU machines online', gpuName: 'NVIDIA H100',
       h: 'Launch a model', p: 'The model file is encrypted in this browser and sent to an attested machine. The parameter count determines the token supply.',
-      s1: 'Model file', s2: 'Token details', s4: 'Author and links', s5: 'Creator purchase', sum: 'Launch summary', drop: 'Select or drop a GGUF file', fileHint: 'GGUF format, up to 4 GB', change: 'Select another file', size: 'File size',
+      s1: 'Model file', s2: 'Token details', s4: 'Author and links', s5: 'Creator purchase', sum: 'Launch summary', drop: 'Select or drop a GGUF file', fileHint: 'GGUF v3, up to 32 GiB for local inspection', change: 'Select another file', size: 'File size',
       fixed: 'The name, the symbol and the supply cannot be changed after launch.', name: 'Name', symbol: 'Symbol', image: 'Image', choose: 'Select a PNG, JPEG or WebP', imageHint: 'Square image, up to 4 MB', about: 'Description', aboutPh: 'Information the creator chooses to disclose', optional: 'Optional',
       linksHint: 'Optional. The links identify the author of the model and are stored in the token metadata.', hf: 'Hugging Face', gh: 'GitHub', x: 'X', site: 'Website',
       ph: { name: 'e.g. Tensum X', symbol: 'e.g. TNSX', hf: 'https://huggingface.co/author', gh: 'https://github.com/author', x: 'https://x.com/project', site: 'https://' }, max: { name: 'Maximum 32 bytes in UTF-8', symbol: 'Maximum 10 letters or digits' },

@@ -3,15 +3,15 @@ import { S, t, cfg, $, $$, link, href, setView, copyText, esc, shut, short } fro
 import { A, resume } from './acct.js'
 import { openWallet, openAccount } from './order.js'
 import { watchOfficial } from './pad.js'
-import home from './pages/home.js?v=prod1'
-import models from './pages/models.js?v=prod1'
+import home from './pages/home.js?v=prod2'
+import models from './pages/models.js?v=prod2'
 import model from './pages/model.js'
 
 // 静态草稿只在用到费率的页面加载发行模块，行情首屏不加载钱包交易库。
 const launch = async () => (await import('./pages/launch.js')).default()
 const creator = async () => (await import('./pages/creator.js')).default()
 const admin = async () => (await import('./pages/admin.js')).default()
-const docs = async slug => (await import('./pages/docs.js?v=prod1')).default(slug)
+const docs = async slug => (await import('./pages/docs.js?v=prod2')).default(slug)
 
 S.lang = 'en'
 const modelRoute = cfg.draft ? /^\/model\/([1-9A-HJ-NP-Za-km-z]{32,44}|d[1-9]\d?)$/ : /^\/model\/([1-9A-HJ-NP-Za-km-z]{32,44})$/
