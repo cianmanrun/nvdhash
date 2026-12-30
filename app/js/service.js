@@ -8,6 +8,7 @@ export async function describe(el, machines, listed=false) {
     const response=await service('readiness')
     if (!response.ok) throw Error()
     const state=await response.json()
+    if(state.ready && !machines){el.hidden=true;return}
     if(state.ready && cfg.pages){
       const a=document.createElement('a')
       a.href=cfg.lab+'/launch'
@@ -15,7 +16,6 @@ export async function describe(el, machines, listed=false) {
       el.replaceChildren('Sealed service available. ',a)
       return
     }
-    if(state.ready && !machines){el.hidden=true;return}
     if(state.ready && machines){el.textContent='Machine list temporarily unavailable. Reload to check again.';return}
   } catch {
     el.textContent='Could not check the launch service. You can still inspect files locally.'

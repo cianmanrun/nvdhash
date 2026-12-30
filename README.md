@@ -8,7 +8,7 @@ GitHub Pages serves the interface. The AI Lab calls a separate HTTPS origin for 
 
 The Lab's Ed25519 signature covers the UTF-8 payload string in the receipt. The signed fields include the prompt, reply, server model digest, server time and a fresh client challenge. Verification pins a public key and model digest in the client. Changing the reply invalidates the signature. An independent verifier can check the exact payload bytes using the SPKI key displayed on the Lab page. Never reserialize the signed payload first. A valid signature identifies the signing service. It cannot establish hardware isolation, which weights ran, or answer accuracy. Downloads contain your prompt and reply.
 
-No sealed machine, platform payment address, sponsored migration payer or official token is configured on this deployment. Reading a finalized slot does not move funds. Wallet connection does not sign a transaction. Never submit a seed phrase.
+The launch service uses a verified TDX CPU node, a separate platform receiving address and Solana mainnet. Check /lab-api/readiness for current availability. A wallet must approve and pay for pool migration at graduation. There is no automatic migration sponsor. Homepage token configuration is independent of creator launches. Reading a finalized slot does not move funds. Wallet connection does not sign a transaction. Never submit a seed phrase.
 
 ## Local development
 
