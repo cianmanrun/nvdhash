@@ -5,7 +5,7 @@ import { openWallet, openAccount } from './order.js'
 import { setCA, watchOfficial } from './pad.js'
 import home from './pages/home.js?v=paramis3'
 import models from './pages/models.js?v=paramis3'
-import model from './pages/model.js'
+import model from './pages/model.js?v=paramis4'
 
 // 静态草稿只在用到费率的页面加载发行模块，行情首屏不加载钱包交易库。
 const launch = async () => (await import('./pages/launch.js')).default()
