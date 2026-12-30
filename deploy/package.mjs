@@ -66,7 +66,7 @@ async function bundle() {
 const files = {
   '': 'index.html styles.css',
   css:'flow.css model.css lab.css',
-  sea:'engine.js onest.woff2 scene.js stop1.jpg stop2.jpg stop3.jpg stop4.jpg stop5.jpg tall.jpg theme.css three.core.js three.module.js tour.js unbounded.woff2 wide.jpg world.bin',
+  sea:'scene-ecf38a385f98.js dawn-1f9f5e994a47.bin wide-bfa8a1ab4cda.webp tall-664d4e49ef88.webp engine.js onest.woff2 scene.js stop1.jpg stop2.jpg stop3.jpg stop4.jpg stop5.jpg tall.jpg theme.css three.core.js three.module.js tour.js unbounded.woff2 wide.jpg world.bin',
   js:'tensors tensor-worker ca service acct api app chart copy docs-content fees gguf her order pad platform ui view-account wallet-tx',
   'js/pages':'lab home models model launch creator admin docs',
   'js/flow':'broadcast claim core launch resume sessions',

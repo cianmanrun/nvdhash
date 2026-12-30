@@ -8,7 +8,14 @@ vec3 fogCol(vec3 d){ return sky(normalize(vec3(d.x,max(d.y,.015),d.z)))*vec3(.92
 float airD(vec3 p){ return 1.; }`
 export async function start(canvas, options) {
   const { signal, lines } = options
-  const w = await load(new URL('./world.bin',import.meta.url), signal), M = w.marks, [CX, CY, HZ] = M.C, SEA = M.SEA
+  const full = () => load(new URL('./world.bin?v=d329a3f6',import.meta.url), signal)
+  let preview = true
+  const w = await load(new URL('./dawn-1f9f5e994a47.bin',import.meta.url),signal,true).catch(e=>{
+    if(signal.aborted) throw e
+    preview=false
+    return full()
+  })
+  const M = w.marks, [CX, CY, HZ] = M.C, SEA = M.SEA
   if (signal.aborted) return
   const E = make(canvas, w, { signal, sky: SKY, gcol: [0.55, 1, 0.8], fogK: 0.0007, air: 0.0022, exposure: 0.98, bloom: 0.13, bloomAt: 1.5, vig: 0.3, sat: 1.1, far: 5000, near: 2, mirror: SEA, actors: 2600,
     build: 'vec3 build(vec3 p, vec3 c, vec2 h){ return p; }' })
@@ -29,6 +36,17 @@ export async function start(canvas, options) {
   const S = (p, e, t, f, te, tt, tf) => ({ p, wide: { e, t, f }, tall: { e: te, t: tt, f: tf } })
   const stops = [S(0, [CX, 30, 446], [CX, 111, 112], 44, [CX, 32, 520], [CX, 120, 112], 54), S(0.2, [139, 24, 268], [156, 78, 140], 56, [146, 24, 276], [152, 90, 140], 70), S(0.4, [268, 104, 236], [186, 88, 116], 45, [262, 108, 262], [190, 92, 116], 56), S(0.6, [196, 80, 214], [167, 78, 158], 46, [186, 80, 222], [172, 82, 158], 54), S(0.7, [173, 80, 172], [172, 80, 130], 52, [173, 80, 172], [172, 80, 130], 60), S(0.79, [176, 98, 148], [147, 74, 98], 64, [160, 92, 146], [150, 74, 96], 76), S(1, [136, 62, 149], [152, 80, 104], 58, [140, 60, 149], [151, 80, 104], 70)]
   const r = rig(E, stops, {progress:options.progress,signal,sway:0.021, minY: SEA + 5 })
+  const paint = options.onFrame
+  options.onFrame = (p,n) => {
+    paint(p,n)
+    if(n!==1 || !preview || r.reduce || navigator.connection?.saveData) return
+    // Let the first interactive frame reach the compositor before streaming detail.
+    setTimeout(() => {
+      if (signal.aborted) return
+      full().then(detail=>{if (!signal.aborted) E.refine(detail)})
+        .catch(e=>{if (!signal.aborted) console.warn('Retaining compact scene',e)})
+    },450)
+  }
   run(E, r, (p, t) => { const A = E.actor; lay(); E.U.uTa.value = 1 - ss(0.03, 0.1, p); title.visible = p < 0.1; E.P.uFlash.value.set(0.72, 1, 0.88, .38 * ss(0.655, 0.735, p) * (1 - ss(0.735, 0.785, p))); E.P.uFogA.value = p > 0.735 ? 0.0011 : 0.0017
     M.bots.forEach(([x, y, z, role, o], i) => { const T = t + i * 1.37, k = { c: o.c, t: T, seed: i }; let X = x, yaw = o.yaw || 0
       if (role === 'walk' || role === 'carry') { const L = o.span, v = (T * 4 + i * 7) % (L * 2 + 6), a = v < L ? v : v < L + 3 ? L : v < L * 2 + 3 ? L * 2 + 3 - v : 0; X = x - L / 2 + a; yaw = v < L + 1.5 ? 1.25 : -1.25; k.walk = v < L || (v > L + 3 && v < L * 2 + 3); if (role === 'carry') k.arm = 1.35 }

@@ -78,7 +78,32 @@ const AF = `precision highp float; in vec3 vW, vN; in vec2 q; flat in vec4 c, e;
 void main(){ if(uClip>-1e3 && vW.y<uClip) discard; vec3 n=normalize(vN); if(c.a<0.){ o=vec4(0.,0.,0.,-c.a*(1.-smoothstep(.2,.5,length(q)))); return; } vec4 L=volAt(vW+n*2.2)*.75+volAt(vW+n*5.)*.35; float up=.82+.24*n.y+.08*n.x; vec3 light=(L.rgb+uGcol*L.a*uExpG)*up; vec2 g=.5-abs(q); float px=length(fwidth(q)); float r=1.-smoothstep(0.,max(.05,px*.8),min(g.x,g.y)); vec3 V=normalize(uEye-vW); float fr=pow(1.-clamp(dot(V,n),0.,1.),3.); vec3 k=c.rgb*light*(1.+r*.35)+light*fr*.12*c.a; o=vec4(fogged((k+e.rgb*e.a)*uDark,vW),1.); }`
 const FS = `precision highp float; in vec3 position; out vec2 uv; void main(){ uv=position.xy*.5+.5; gl_Position=vec4(position.xy,0.,1.); }`
 
-export async function load(url, signal) { const r = await fetch(url, {signal}); if (!r.ok) throw new Error("Scene unavailable"); const buf = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), n = new DataView(buf).getUint32(0, true), head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))); let o = 4 + n; const nf = head.nf, inter = (T, st) => { const a = new T(buf.slice(o, (o += T.BYTES_PER_ELEMENT * nf * st))), b = new T(nf * st); for (let s = 0; s < st; s++) for (let i = 0, q = s * nf; i < nf; i++) b[i * st + s] = a[q + i]; return b }; const pos = inter(Uint16Array, 4), mv = inter(Uint8Array, 4), lit = inter(Uint8Array, 16), vn = head.vdim[0] * head.vdim[1] * head.vdim[2] * 4; return { ...head, pos, mv, lit, vol: new Uint8Array(buf, o, vn), fogv: new Uint8Array(buf, o + vn, vn) } }
+export async function load(url, signal, preview = false) {
+  const response = await fetch(url, { signal, cache:'force-cache', priority:preview ? 'high' : 'low' })
+  if (!response.ok) throw Error('Scene unavailable')
+  const buf = await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+  const n = new DataView(buf).getUint32(0,true)
+  const head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,n)))
+  let o = n+4
+  const { nf, vdim } = head, vn = vdim.reduce((a,b)=>a*b,4)
+  if (buf.byteLength !== o + nf*(preview ? 13 : 28) + 2*vn) throw Error('Incomplete scene')
+  function unpack(T,channels,stride=channels) {
+    const count = nf*channels, length = count*T.BYTES_PER_ELEMENT
+    const src = o%T.BYTES_PER_ELEMENT ? new T(buf.slice(o,o+length)) : new T(buf,o,count)
+    o += length
+    const dst = new T(nf*stride)
+    for (let c=0;c<channels;c++) for(let i=0;i<nf;i++) dst[i*stride+c]=src[c*nf+i]
+    return dst
+  }
+  const pos=unpack(Uint16Array,4), mv=unpack(Uint8Array,preview?1:4,4), lit=unpack(Uint8Array,preview?4:16,16)
+  if (preview) {
+    for (let i=0;i<nf;i++) {
+      mv[4*i+1] = mv[4*i+2] = 128
+      for (let k=4;k<16;k++) lit[16*i+k]=lit[16*i+k%4]
+    }
+  }
+  return { ...head, pos, mv, lit, vol:new Uint8Array(buf,o,vn), fogv:new Uint8Array(buf,o+vn,vn) }
+}
 
 export function make(canvas, w, cfg) {
   const phone = matchMedia('(pointer: coarse)').matches || innerWidth < 700, Q = new URLSearchParams(location.search), low = Q.has('low') || (phone && !Q.has('high'))
@@ -110,7 +135,7 @@ export function make(canvas, w, cfg) {
       const hy = 6 + bob; actor.box(0, hy, 0, 3.9, 3.1, 3.3, c).box(0, hy, 1.66, 3.2, 2.2, 0.16, '#0c1213'); const bl = Math.sin(t * 0.9 + (o.seed || 0)) > 0.985 ? 0.15 : 1; actor.box(-0.72, hy + 0.05, 1.77, 0.62, 0.95 * bl, 0.08, g, g, o.ei ?? 2.2).box(0.72, hy + 0.05, 1.77, 0.62, 0.95 * bl, 0.08, g, g, o.ei ?? 2.2); if (o.ant !== false) actor.box(1.1, hy + 2.1, 0, 0.25, 1.2, 0.25, d).box(1.1, hy + 2.8, 0, 0.55, 0.55, 0.55, g, g, 1.6); return actor } }
   // 天空、合成
   const tri = new THREE.BufferGeometry(); tri.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3)); const fsS = new THREE.Scene(), fsM = new THREE.Mesh(tri); fsM.frustumCulled = false; fsS.add(fsM); const fc = new THREE.Camera()
-  const P = { iVP: { value: new THREE.Matrix4() }, tA: { value: null }, tB: { value: null }, tC: { value: null }, tD: { value: null }, px: { value: new THREE.Vector2() }, k: { value: 0 }, uFogV: { value: fogv }, uFmax: { value: w.fmax }, uFogA: { value: cfg.air ?? 0.01 }, uSteps: { value: low ? 10 : 26 }, uAR: { value: 1 }, uExp: { value: cfg.exposure || 1 }, uBloom: { value: cfg.bloom ?? 0.5 }, uVig: { value: cfg.vig ?? 0.35 }, uSat: { value: cfg.sat ?? 1.05 }, uLift: { value: new V3(...(cfg.lift || [0, 0, 0])) }, uGain: { value: new V3(...(cfg.gain || [1, 1, 1])) }, uFade: { value: 1 }, uFlash: { value: new THREE.Vector4(0, 0, 0, 0) } }
+  const P = { iVP: { value: new THREE.Matrix4() }, tA: { value: null }, tB: { value: null }, tC: { value: null }, tD: { value: null }, px: { value: new THREE.Vector2() }, k: { value: 0 }, uFogV: { value: fogv }, uFmax: { value: w.fmax }, uFogA: { value: cfg.air ?? 0.01 }, uSteps: { value: low ? 10 : Q.has('high') ? 26 : 16 }, uAR: { value: 1 }, uExp: { value: cfg.exposure || 1 }, uBloom: { value: cfg.bloom ?? 0.5 }, uVig: { value: cfg.vig ?? 0.35 }, uSat: { value: cfg.sat ?? 1.05 }, uLift: { value: new V3(...(cfg.lift || [0, 0, 0])) }, uGain: { value: new V3(...(cfg.gain || [1, 1, 1])) }, uFade: { value: 1 }, uFlash: { value: new THREE.Vector4(0, 0, 0, 0) } }
   const fsMat = (f, o) => { const u = { ...U, ...P }; return new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: FS, fragmentShader: `precision highp float; precision highp int; in vec2 uv; out vec4 o; uniform mat4 iVP; uniform highp sampler2D tA,tB,tC,tD; uniform vec2 px; uniform float k,uFmax,uFogA,uAR,uExp,uBloom,uVig,uSat,uFade; uniform int uSteps; uniform highp sampler3D uFogV; uniform vec3 uLift,uGain; uniform vec4 uFlash; ${fix(COMMON)} vec3 dirAt(vec2 q){ vec4 a=iVP*vec4(q*2.-1.,1.,1.); return normalize(a.xyz/a.w-uEye); } ${f}`, uniforms: u, depthTest: false, depthWrite: false, ...o }) }
   const M = { sky: fsMat('void main(){ o=vec4(sky(dirAt(uv))*uDark,1.); }'),
     air: fsMat(`void main(){ float z=texture(tB,uv).x; vec4 a=iVP*vec4(uv*2.-1.,z*2.-1.,1.); vec3 w=a.xyz/a.w, d=w-uEye; float l=length(d); d/=l; if(z>=.99999) l=1e5; vec3 i=1./d, t0=-uEye*i, t1=(uDim-uEye)*i, mn=min(t0,t1), mx=max(t0,t1); float s=max(0.,max(mn.x,max(mn.y,mn.z))), e=min(l,min(mx.x,min(mx.y,mx.z))); vec3 c=vec3(0.); if(e>s){ float n=float(uSteps), h=(e-s)/n, j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))); for(int q=0;q<uSteps;q++){ vec3 p=uEye+d*(s+h*(float(q)+j)); vec4 v=texture(uFogV,p/uDim); v*=v*uFmax; c+=(v.rgb+uGcol*v.a*uExpG)*h*airD(p); } } o=vec4(c*uFogA*uDark,1.); }`),
@@ -121,7 +146,7 @@ export function make(canvas, w, cfg) {
       void main(){ vec3 c=texture(tA,uv).rgb; vec3 n=texture(tA,uv+px*vec2(1,0)).rgb+texture(tA,uv-px*vec2(1,0)).rgb+texture(tA,uv+px*vec2(0,1)).rgb+texture(tA,uv-px*vec2(0,1)).rgb; vec3 sh=c+(c-n*.25)*.22; c=clamp(sh,min(c,n*.25)*.75,max(c,n*.25)*1.25); c+=texture(tC,uv).rgb; c+=texture(tD,uv).rgb*uBloom; vec2 q=(uv-.5)*vec2(min(uAR,1.6)/1.3,1.); c*=1.-uVig*smoothstep(.25,.95,length(q)); c=GRADE(c); c=pow(clamp(c,0.,1.),vec3(1./2.2)); c=mix(c,uFlash.rgb,uFlash.a); c+=(h21(gl_FragCoord.xy+fract(uT)*97.)-.5)*.012; o=vec4(c,1.); }`.replace('GRADE(c)', cfg.grade || '(c*=uExp, c=aces(c*1.25), c=max(vec3(0.),mix(vec3(dot(c,vec3(.25,.65,.1))),c,uSat)*uGain+uLift*(1.-c)))')) }
   const pass = (m, rt, u = {}) => { for (const k in u) P[k].value = u[k]; fsM.material = m; R.setRenderTarget(rt); R.render(fsS, fc) }
   const HF = { type: THREE.HalfFloatType, format: THREE.RGBAFormat, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }; let rt, air1, air2, bl = [], ref, W = 0, Hh = 0, scale = 1
-  const size = () => { W = canvas.clientWidth; Hh = canvas.clientHeight; const pr = Math.min(devicePixelRatio || 1, low ? 1.5 : 1.7, Math.sqrt((low ? 1250000 : 2650000) / (W*Hh))) * scale, a = Math.max(2, Math.round(W * pr)), b = Math.max(2, Math.round(Hh * pr)); R.setSize(a, b, false); for (const t of [rt, air1, air2, ref, ...bl]) t && t.dispose(); rt = new THREE.WebGLRenderTarget(a, b, { ...HF, depthBuffer: true, samples: low ? 0 : 4 }); rt.depthTexture = new THREE.DepthTexture(a, b, THREE.UnsignedIntType); const q = low ? 5 : 3; air1 = new THREE.WebGLRenderTarget(Math.ceil(a / q), Math.ceil(b / q), HF); air2 = air1.clone(); bl = []; for (let i = 1; i <= 6; i++) bl.push(new THREE.WebGLRenderTarget(Math.max(2, a >> i), Math.max(2, b >> i), HF)); if (cfg.mirror !== undefined) ref = new THREE.WebGLRenderTarget(a >> 1, b >> 1, { ...HF, depthBuffer: true }); P.uAR.value = W / Hh; cam.aspect = W / Hh }
+  const size = () => { W = canvas.clientWidth; Hh = canvas.clientHeight; const pr = Math.min(devicePixelRatio || 1, low ? 1.5 : 1.7, Math.sqrt((low ? 840000 : Q.has('high') ? 2650000 : 1900000) / (W*Hh))) * scale, a = Math.max(2, Math.round(W * pr)), b = Math.max(2, Math.round(Hh * pr)); if(rt && rt.width===a && rt.height===b){P.uAR.value=cam.aspect=W/Hh;return} R.setSize(a, b, false); for (const t of [rt, air1, air2, ref, ...bl]) t && t.dispose(); rt = new THREE.WebGLRenderTarget(a, b, { ...HF, depthBuffer: true, samples: !low && Q.has('high') ? 4 : 0 }); rt.depthTexture = new THREE.DepthTexture(a, b, THREE.UnsignedIntType); const q = low ? 5 : Q.has('high') ? 3 : 4; air1 = new THREE.WebGLRenderTarget(Math.ceil(a / q), Math.ceil(b / q), HF); air2 = air1.clone(); bl = []; for (let i = 1; i <= 6; i++) bl.push(new THREE.WebGLRenderTarget(Math.max(2, a >> i), Math.max(2, b >> i), HF)); if (cfg.mirror !== undefined) ref = new THREE.WebGLRenderTarget(a >> 1, b >> 1, { ...HF, depthBuffer: true }); P.uAR.value = W / Hh; cam.aspect = W / Hh }
   addEventListener('resize', size, {signal:cfg.signal}); size()
   const blank = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); blank.needsUpdate = true; U.uRef.value = blank; const mc = new THREE.PerspectiveCamera(), px = (t, k = 1) => new THREE.Vector2(k / t.width, k / t.height)
   const skyPass = (c, t) => { P.iVP.value.copy(c.projectionMatrix).multiply(c.matrixWorldInverse).invert(); pass(M.sky, t) }
@@ -133,11 +158,24 @@ export function make(canvas, w, cfg) {
       if (P.uFogA.value > 0) { pass(M.air, air1, { tB: rt.depthTexture }); pass(M.blur, air2, { tA: air1.texture, px: px(air1) }); pass(M.blur, air1, { tA: air2.texture, px: px(air1, 2) }) } else { R.setRenderTarget(air1); R.setClearColor(0, 1); R.clear() }
       let s = rt; bl.forEach((b, i) => { pass(M.down, b, { tA: s.texture, px: px(s), k: i ? 0 : cfg.bloomAt ?? 0.9 }); s = b }); for (let i = bl.length - 1; i > 0; i--) pass(M.up, bl[i - 1], { tA: bl[i].texture, px: px(bl[i]), k: [0, 0.5, 0.55, 0.6, 0.6, 0.6][i] })
       pass(M.out, null, { tA: rt.texture, tC: air1.texture, tD: bl[0].texture, px: px(rt) }) } }
+  // Update the existing GPU buffers in place without replacing the camera, clock or actors.
+  E.refine = full => {
+    if (full.nf !== w.nf || full.vol.length !== w.vol.length) return
+    w.lit.set(full.lit)
+    w.mv.set(full.mv)
+    for (const mesh of grp.children) {
+      mesh.geometry.attributes.L0.data.needsUpdate = true
+      mesh.geometry.attributes.aM.needsUpdate = true
+    }
+    w.vol.set(full.vol)
+    w.fogv.set(full.fogv)
+    vol.needsUpdate = fogv.needsUpdate = true
+  }
   return E
 }
 // —— 滚动和镜头：stops = [{p, wide:{e,t,f}, tall:{e,t,f}}]，e 眼睛 t 看哪 f 视角 ——
 export function rig(E, stops, o = {}) {
-  const lock = null, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; let p = lock ?? 0, mx = 0, my = 0, sx = 0, sy = 0
+  const lock = null, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; let p = lock ?? o.progress(), mx = 0, my = 0, sx = 0, sy = 0
   addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { mx = (e.clientX / innerWidth) * 2 - 1; my = (e.clientY / innerHeight) * 2 - 1 } }, {signal:o.signal})
   const flat = (s, a) => { const k = clamp((a - 0.5) / (1.6 - 0.5)), t = s.tall || s.wide, w = s.wide, m = (x, y) => x + (y - x) * k, v = [...w.e.map((q, i) => m(t.e[i], q)), ...w.t.map((q, i) => m(t.t[i], q)), m(Math.log(t.f), Math.log(w.f))]; if (a > 1.9 && !s.fix) v[6] += Math.log(1) ; return v }
   const at = (p, a) => { const K = stops.map((s) => flat(s, a)), n = stops.length; let i = 0; while (i < n - 2 && p > stops[i + 1].p) i++; const p0 = stops[i].p, p1 = stops[i + 1].p, h = p1 - p0, u = clamp((p - p0) / h), T = (j) => { if (j === 0 || j === n - 1 || stops[j].rest) return K[j].map(() => 0); const d0 = stops[j].p - stops[j - 1].p, d1 = stops[j + 1].p - stops[j].p; return K[j].map((v, q) => { const a = (v - K[j - 1][q]) / d0, b = (K[j + 1][q] - v) / d1; return a * b <= 0 ? 0 : (3 * (d0 + d1)) / ((2 * d1 + d0) / a + (d1 + 2 * d0) / b) }) }, a0 = T(i), a1 = T(i + 1), u2 = u * u, u3 = u2 * u; return K[i].map((v, q) => (2 * u3 - 3 * u2 + 1) * v + (u3 - 2 * u2 + u) * h * a0[q] + (-2 * u3 + 3 * u2) * K[i + 1][q] + (u3 - u2) * h * a1[q]) }
@@ -146,12 +184,15 @@ export function rig(E, stops, o = {}) {
     const a = E.aspect, k = at(p, a), c = E.cam, e = new V3(k[0], k[1], k[2]), g = new V3(k[3], k[4], k[5]), d = g.clone().sub(e), l = d.length(), r = new V3().crossVectors(d, new V3(0, 1, 0)).normalize(), w = o.sway ?? 0.03, idle = reduce || lock !== null ? 0 : 1; e.addScaledVector(r, l * w * (sx + Math.sin(t * 0.23) * 0.22 * idle)); e.y += l * w * 0.6 * (-sy + Math.sin(t * 0.31) * 0.2 * idle); if (o.minY) e.y = Math.max(o.minY, e.y); c.position.copy(e); c.up.set(0, 1, 0); c.lookAt(g); c.fov = Math.exp(k[6]); return p } }
 }
 export function run(E, r, frame, {signal, onFrame, onError, paused}) {
-  let last = 0, t = 0, n = 0, slow = 0, scale = 1
+  let last = 0, t = 0, n = 0, slow = 0, scale = 1, next = 0
+  const target = 1000/(E.phone ? 30 : 60)
+  const adaptive = !new URLSearchParams(location.search).has('high')
   const tick = now => {
     if (signal.aborted || document.hidden || !E.R.domElement.isConnected) return
     const hold = r.reduce || paused()
     if (n && hold && Math.abs(r.p - r.want()) < 1e-4) return
-    if (now - last < (E.phone ? 28 : 13)) return
+    if (now+1 < next) return
+    next = next + target <= now ? now + target : next + target
     const dt = Math.min(.16, (now-last)/1000 || .016)
     last = now
     if (!hold) t += Math.min(dt, .065)
@@ -161,9 +202,9 @@ export function run(E, r, frame, {signal, onFrame, onError, paused}) {
       frame(p, t, dt)
       E.render(t)
       onFrame(p, ++n)
-      if (n > 12 && scale > .58) {
-        slow = Math.max(0, slow + (dt > (E.phone ? .046 : .037) ? 1 : -.7))
-        if (slow > 12) { slow = 0; scale *= .82; E.setScale(scale) }
+      if (adaptive && !hold && n > 12 && scale > .64) {
+        slow = Math.max(0, slow + (dt*1000 > target*1.45 ? 1 : -.75))
+        if (slow > 16) { slow = 0; scale = Math.max(.64, scale*.86); E.setScale(scale) }
       }
     } catch (e) { E.R.setAnimationLoop(null); onError(e) }
   }

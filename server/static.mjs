@@ -15,7 +15,7 @@ const types = {
 // 线上走干净路径，页面基准改成根目录；config.js 换成服务器给的正式一份
 export function staticFiles(root = fileURLToPath(new URL('../app/', import.meta.url)), site, machines=[]) {
   const files = new Map(), scripts = new Set()
-  let budget = 6 * 1024 * 1024
+  let budget = 12 * 1024 * 1024
   function walk(dir, prefix) {
     for (const e of readdirSync(dir, { withFileTypes: true })) {
       if (e.name.startsWith('.') || e.isSymbolicLink() || (!prefix && (e.name === 'dev' || site?.draft===false && e.name==='data')) || e.name.endsWith('.test.mjs')) continue
@@ -28,7 +28,7 @@ export function staticFiles(root = fileURLToPath(new URL('../app/', import.meta.
       const data = { type: types[ext] || 'application/octet-stream', cache: immutable ? 'public, max-age=31536000, immutable' : 'no-cache' }
       files.set(path, data)
       // 图片和视频随币种增加，避免在启动时把所有媒体读进内存。
-      const stream = !(site && ['/config.js','/index.html'].includes(path)) && (size > budget || /\.(?:woff2?|jpe?g|png|webp|avif|mp4)$/i.test(path))
+      const stream = !(site && ['/config.js','/index.html'].includes(path)) && (size > budget || ext === '.bin' || /\.(?:woff2?|jpe?g|png|webp|avif|mp4)$/i.test(path))
       let raw = !stream || ext === '.html' ? readFileSync(file) : null
       if (site && path === '/config.js') raw = Buffer.from('window.SELORA = ' + JSON.stringify(site) + '\n')
       if (site && path === '/index.html') raw = Buffer.from(raw.toString().replace('<base href="./">', '<base href="/">'))
