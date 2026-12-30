@@ -25,7 +25,7 @@ export function fieldError({ name, symbol, about }) {
 }
 const LINKS = [['hf', 'huggingface', /^https:\/\/huggingface\.co\/[\w.-]+/], ['gh', 'github', /^https:\/\/github\.com\/[\w.-]+/], ['x', 'x', /^https:\/\/(x|twitter)\.com\/\w+/], ['site', '', /^https:\/\/[^\s.]+\.[^\s]+$/]]
 export default async function () {
-  const items = await machines(), M = Array.isArray(items) ? items : [], L = 'launch.'
+  const items = await machines(true), M = Array.isArray(items) ? items : [], L = 'launch.'
   const gpu = M.filter(m => machineClass(m) === 'gpu').length, mixed = gpu > 0 && gpu < M.length
   const selector = mixed ? `<fieldset class="machine-class" aria-describedby="machine-hint">
     <legend>${t(L + 'machine')}</legend><p class="hint" id="machine-hint">${t(L + 'machineHint')}</p>
@@ -35,7 +35,7 @@ export default async function () {
   const [main, ...others] = feeRows().filter(([key]) => !['prepay', 'cost'].includes(key))
   const inp = k => `<label class="fld"><span>${t(L + k)}</span><input name="${k}" placeholder="${t(L + 'ph.' + k)}" value="${esc(form[k])}"><small>${t(L + 'max.' + k)}</small></label>`
   const url = ([k, logo]) => `<label class="fld"><span>${logo ? `<img src="img/${logo === 'x' ? 'x' : 'brands/' + logo}.png" alt="">` : ''}${t(L + k)}</span><input name="${k}" type="url" maxlength="120" placeholder="${t(L + 'ph.' + k)}" value="${esc(form[k])}"></label>`
-  const html = `<div class="create"><header><h1>${t(L + 'h')}</h1><p class="sub">${t(L + 'p')}</p></header>
+  const html = `<div class="create"><header><h1>${t(L + 'h')}</h1><p class="sub">${M.length ? t(L + 'p') : 'Choose a GGUF file to count its parameters and check its weights. Your model stays on this device.'}</p></header>
 <p class="service-note" data-service>Checking the launch network…</p>
 <div class="import-row"><button type="button" class="ghost" data-import>Load launch file</button><input type="file" accept=".json" hidden data-json><span role="status" data-note></span></div>
 <div data-pending aria-live="polite"></div>
@@ -126,6 +126,7 @@ export default async function () {
         const bitmap = await createImageBitmap(image)
         bitmap.close()
         if (!r.isConnected) return
+        if (d.commitment != null && !/^[a-f0-9]{64}$/.test(d.commitment)) throw Error()
         for (const k of fields) F[k].value = loaded[k]
         Object.assign(form, loaded)
         resetScan()
@@ -265,6 +266,8 @@ export default async function () {
         finally { submit.disabled = false }
         return
       }
+      if (!cfg.draft && $('[data-proof]', r).dataset.proof !== 'ok')
+        return err.textContent = 'Hardware verification must finish successfully before you can launch. Reload to retry.'
       if (!cfg.draft && !A.on) return openWallet(() => { if (f.isConnected && A.on) f.requestSubmit() })
       if (!cfg.draft && fees.prepay && cfg.platform && A.address === cfg.platform)
         return err.textContent = 'Prepayment requires a creator wallet distinct from the platform wallet.'

@@ -34,7 +34,7 @@ export default async function () {
     <div class="block"><i><img src="img/labs/${k}.png" alt="${n}"></i><i></i><i></i><i></i><i></i><i></i></div>
     <span>${n} · ${t(P + 'labs')}</span></div>`).join('')}</div>
   <h1 class="sea-sr" data-l="fixed">${t(P + 'h')}</h1>
-  <div class="caption"><p>${t(P + 'p')}</p>${cfg.pages || !cfg.platform ? '<small data-availability>Checking sealed launches…</small>' : ''}
+  <div class="caption"><p>${t(P + 'p')}</p><small data-availability>Checking sealed launches…</small>
   <div>${link('/launch', t(P + 'cta.launch'), 'buy')}${cfg.pages || !cfg.platform ? link('/lab','Try AI Lab','ghost') : link('/market', t(P + 'cta.trade'), 'ghost')}</div></div>
 </section>
 <section class="chapter steps"><header><h2>${t(P + 'steps.h')}</h2><p>${t(P + 'steps.p')}</p></header><ol>${t(P + 'steps.list').map(([a, p, v], i) => `<li style="--i:${i}"><b>${v}</b><h3>${a}</h3><p>${p}</p></li>`).join('')}</ol></section>

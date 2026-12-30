@@ -64,7 +64,8 @@ export default async function () {
   const params = new URLSearchParams(cfg.draft ? location.search : '')
   let view = (params.get('view') || load(pref)) === 'list' ? 'list' : 'grid'
   if (params.has('q')) q = params.get('q')
-  const index = new Map((await models()).map((m) => [m.mint, m]))
+  const initial = await models(null)
+  const index = new Map((initial || []).map((m) => [m.mint, m]))
   const blank = (n) => '<span class="hot-empty" aria-hidden="true"></span>'.repeat(n)
   const trending = () => {
     const first = officialTile(official(), true), n = first ? 4 : 5
@@ -95,7 +96,8 @@ export default async function () {
     const refreshPin = () => draw(true)
     const notice=$('[data-service]', r)
     const describe=()=>import('../service.js').then(m => m.describe(notice,undefined,index.size>0))
-    describe()
+    if (initial) describe()
+    else notice.textContent='Market data unavailable. Reconnecting…'
     $('[data-hot]', r).hidden = !index.size && !official()
     document.addEventListener('official', refreshPin)
     function draw(all = false) {

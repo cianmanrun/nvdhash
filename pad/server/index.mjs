@@ -28,7 +28,7 @@ export function servePad(env,deps,site) {
       catch { throw new Fault('INVALID_INPUT','The URL is invalid.') }
       if (await serveLab(req,res,url)) return
       if (site.hotCA!==undefined && !deps.rpc && !deps.machines) {
-        if (url.pathname==='/api/machines' && req.method==='GET') {
+        if (url.pathname==='/api/machines' && url.searchParams.get('purpose')==='launch' && req.method==='GET') {
           const {items}=await check()
           res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'})
           res.end(JSON.stringify({items}));return

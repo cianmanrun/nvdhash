@@ -46,7 +46,7 @@ export async function models(fallback = []) {
   if (d?.solUsd) S.sol = +d.solUsd
   return d?.items?.map(modelItem).filter(Boolean) || fallback
 }
-export const machines = async () => cfg.pages ? [] : (await json(cfg.draft ? 'data/machines.json' : '/api/machines'))?.items || []
+export const machines = async (launch=false) => cfg.pages ? [] : (await json(cfg.draft ? 'data/machines.json' : launch ? '/api/machines?purpose=launch' : '/api/machines'))?.items || []
 export async function model(mint, missing) {
   if (cfg.pages) { missing?.(); return null }
   if (!mintOK(mint)) return null
