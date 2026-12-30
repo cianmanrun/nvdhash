@@ -13,6 +13,7 @@
     "@solana/kit": "8.7.0"
   },
   "devDependencies": {
+    "@noble/hashes": "2.0.1",
     "esbuild": "0.28.2"
   }
 }

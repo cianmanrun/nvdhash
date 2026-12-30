@@ -1,8 +1,25 @@
 import { cfg, link } from './ui.js'
 export const service = (path, options={}) => fetch((cfg.lab || '')+'/lab-api/'+path, {cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000),...options})
-export function describe(el, machines) {
+export async function describe(el, machines, listed=false) {
   if (!el) return
-  if (machines?.length || (!cfg.pages && !machines && cfg.platform)) { el.hidden=true;return }
+  if (machines?.length || listed) { el.hidden=true;return }
+  el.hidden=false
+  try{
+    const response=await service('readiness')
+    if (!response.ok) throw Error()
+    const state=await response.json()
+    if(state.ready && cfg.pages){
+      const a=document.createElement('a')
+      a.href=cfg.lab+'/launch'
+      a.textContent='Continue to secure launch'
+      el.replaceChildren('Sealed service available. ',a)
+      return
+    }
+    if(state.ready && !machines){el.hidden=true;return}
+  } catch {
+    el.textContent='Could not check the launch service. You can still inspect files locally.'
+    return
+  }
   el.innerHTML = (machines ? 'Check a GGUF file locally and export its parameter count. Sealed launches require a verified node.' :
     'No model coins are listed here yet. Sealed launches are offline.') + ' ' + link('/lab','Try the hosted AI Lab')
 }

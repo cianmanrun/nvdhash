@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const template = readFileSync(new URL('../docker-compose.phala.yml',import.meta.url),'utf8').replaceAll('\r\n','\n')
+export const tensumRepository='154.213.180.100/tensum-cpu'
+export const tensumDigest='e091c6baf4f0dae5c3b3f301e5b5c9428e51f049aec399bbadcb30dcb0199830'
 const repository = /^(?:[a-z0-9]+(?:-[a-z0-9]+)*\.)+[a-z]+(?:\/[a-z0-9]+(?:[._-]+[a-z0-9]+)*)+$/
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
 // 新版本须先离线审阅原文，不能从 prepare 响应自动登记。
@@ -14,13 +16,17 @@ const historical = new Set([
 ])
 
 export function renderPhala(repo,profile=16) {
-  if (typeof repo !== 'string' || repo.length > 255 || !repository.test(repo) ||
+  if (typeof repo !== 'string' || repo.length > 255 || (repo!==tensumRepository && !repository.test(repo)) ||
       ![8,16,'8','16'].includes(profile))
     throw Error('Supply a registry/repository without a tag or digest and an 8 or 16 GB profile.')
   // 规格里的内存是标称值：Phala 的 16 GB 保密虚拟机里系统实际只看得到约 14.7 GiB（2026-12-30 真机实测），
   // 容器的内存预算要留出这部分和系统自用，16 GB 的机器给容器 13 GiB，8 GB 的给 6 GiB。核数照规格。
   const cores = Number(profile)/2, ram = Number(profile) === 16 ? 13 : 6
-  const yaml = template.replace(/\$\{SELORA_REPOSITORY:[^}]+\}/,repo)
+  const release=repo===tensumRepository ? template
+    .replace(/@sha256:[a-f0-9]{64}/,'@sha256:'+tensumDigest)
+    .replace('CORS_ORIGIN: https://seloradark.com','CORS_ORIGIN: https://154.213.180.100')
+    .replace('name: selora-machine-v1','name: tensum-sealed-v1') : template
+  const yaml = release.replace(/\$\{SELORA_REPOSITORY:[^}]+\}/,repo)
     .replace('cpus: 8','cpus: '+cores)
     .replaceAll('_limit: 13g','_limit: '+ram+'g')
     .replace('shm_size: 11gb','shm_size: '+(ram-2)+'gb')

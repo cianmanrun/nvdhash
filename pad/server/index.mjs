@@ -1,4 +1,4 @@
-import { lab } from '../../server/lab.mjs'
+import { lab, launchCheck } from '../../server/lab.mjs'
 import { createServer } from 'node:http'
 import { pathToFileURL } from 'node:url'
 import { Fault } from '../../server/common.mjs'
@@ -15,7 +15,8 @@ export function start(env=process.env,deps={}) {
 export function servePad(env,deps,site) {
   const port=env.PORT
   const api = pad(env,deps)
-  const serveLab=lab(env)
+  const check=launchCheck(env,api)
+  const serveLab=lab(env,{api,check})
   const files = staticFiles(undefined,{...site,get ca(){ return api.ca }},api.origins)
   const server = createServer((req,res)=>{
     res.setHeader('Content-Security-Policy',files.csp)
@@ -26,6 +27,15 @@ export function servePad(env,deps,site) {
       try { url=new URL(req.url,'http://localhost'); path=decodeURIComponent(url.pathname) }
       catch { throw new Fault('INVALID_INPUT','The URL is invalid.') }
       if (await serveLab(req,res,url)) return
+      if (site.hotCA!==undefined && !deps.rpc && !deps.machines) {
+        if (url.pathname==='/api/machines' && req.method==='GET') {
+          const {items}=await check()
+          res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'})
+          res.end(JSON.stringify({items}));return
+        }
+        if (url.pathname==='/api/launch/prepare' && !(await check()).ready)
+          throw new Fault('UNAVAILABLE','Sealed issuance is unavailable.',503)
+      }
       if (await api.route(req,res,url)) return
       if (!['GET','HEAD'].includes(req.method)) throw new Fault('METHOD','This method is not supported.',405)
       if (!files.serve(req,res,path)) throw new Fault('NOT_FOUND','The requested resource does not exist.',404)

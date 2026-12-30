@@ -9,7 +9,38 @@ const send=(res,status,data)=>{
   res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'})
   res.end(JSON.stringify(data))
 }
-export function lab(env, {request=fetch}={}) {
+// This is an availability check. The browser still verifies fresh TDX evidence before upload.
+export function launchCheck(env,api,request=fetch) {
+  let expires=0, value
+  return function check(){
+    if(value && Date.now()<expires) return value
+    expires=Date.now()+10000
+    value=(async()=>{
+      const info=api.info()
+      const configured=Boolean(info.platformConfigured && env.RPC_URL && /^https:\/\//.test(env.PUBLIC_ORIGIN||''))
+      const pins=info.machinesLive ? api.pins.filter(p=>!p.mint && !p.simulator && p.address.startsWith('https://') &&
+        (p.platform==='tdx-vm'||(p.appId && p.bootHash && p.composeHash))) : []
+      const rpc=async method=>{
+        if(!configured) return null
+        const r=await request(env.RPC_URL,{method:'POST',redirect:'error',signal:AbortSignal.timeout(4000),
+          headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',method,id:1,
+          params:method==='getSlot'?[{commitment:'finalized'}]:[]})})
+        return r.ok?(await r.json()).result:null
+      }
+      const [chain,slot,...nodes]=await Promise.allSettled([rpc('getGenesisHash'),rpc('getSlot'),...pins.map(async p=>{
+        const r=await request(p.address+'/status',{signal:AbortSignal.timeout(4000),redirect:'error'})
+        const state=r.ok&&await r.json()
+        return state.machine===p.publicKey && Number.isSafeInteger(state.maxBytes) && state.maxBytes>0 ? p : null
+      })])
+      const mainnet=chain.value==='5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d' && Number.isSafeInteger(slot.value) && slot.value>0
+      const available=nodes.map(n=>n.value).filter(Boolean)
+      const ready=!!(mainnet && available.length && configured && env.MIGRATION_PAYER_FILE)
+      return {ready,mainnet,configured,nodes:available.length,items:ready?available:[],checked:new Date().toISOString()}
+    })()
+    return value
+  }
+}
+export function lab(env, {request=fetch,api,check}={}) {
   const origin=env.PAGES_ORIGIN || 'https://cianmanrun.github.io'
   const key=env.LAB_KEY_FILE && createPrivateKey(readFileSync(env.LAB_KEY_FILE))
   if(key && key.asymmetricKeyType!=='ed25519') throw Error('Invalid answer signing key')
@@ -52,6 +83,13 @@ export function lab(env, {request=fetch}={}) {
       send(res,403,{error:'Origin refused'}); return true
     }
     if(req.method==='OPTIONS'){res.writeHead(204);res.end();return true}
+    if(req.method==='GET' && check && url.pathname==='/lab-api/readiness'){
+      const {items,...state}=await check()
+      send(res,200,state);return true
+    }
+    if(req.method==='GET' && api && url.pathname==='/lab-api/catalog'){
+      return api.route(req,res,new URL('/api/models','http://localhost'))
+    }
     if(url.pathname==='/lab-api/status' && req.method==='GET'){send(res,200,await health());return true}
     if(url.pathname!=='/lab-api/ask'||req.method!=='POST'){send(res,404,{});return true}
     if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']||'')){send(res,415,{});return true}

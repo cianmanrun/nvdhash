@@ -34,7 +34,7 @@ export default async function () {
     <div class="block"><i><img src="img/labs/${k}.png" alt="${n}"></i><i></i><i></i><i></i><i></i><i></i></div>
     <span>${n} · ${t(P + 'labs')}</span></div>`).join('')}</div>
   <h1 class="sea-sr" data-l="fixed">${t(P + 'h')}</h1>
-  <div class="caption"><p>${t(P + 'p')}</p>${cfg.pages || !cfg.platform ? '<small>Sealed launches are offline</small>' : ''}
+  <div class="caption"><p>${t(P + 'p')}</p>${cfg.pages || !cfg.platform ? '<small data-availability>Checking sealed launches…</small>' : ''}
   <div>${link('/launch', t(P + 'cta.launch'), 'buy')}${cfg.pages || !cfg.platform ? link('/lab','Try AI Lab','ghost') : link('/market', t(P + 'cta.trade'), 'ghost')}</div></div>
 </section>
 <section class="chapter steps"><header><h2>${t(P + 'steps.h')}</h2><p>${t(P + 'steps.p')}</p></header><ol>${t(P + 'steps.list').map(([a, p, v], i) => `<li style="--i:${i}"><b>${v}</b><h3>${a}</h3><p>${p}</p></li>`).join('')}</ol></section>
@@ -52,5 +52,16 @@ export default async function () {
 <section class="chapter tests"><div><h2>${t(P + 'test.h')}</h2><p>${t(P + 'test.p')}</p><dl>${t(P + 'test.rows').map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>${link('/lab', 'Run Qwen and verify a reply', 'buy')} ${link('/docs/evaluation', t(P + 'test.more'), 'tx')}</div></section>
 <section class="harbour"><h2>${t(P + 'end.h')}</h2>${link('/docs', t(P + 'end.go'), 'buy')}</section></div>`
 
-  return { html, mount: mountOcean, title: t('title.home') }
+  return { html, mount(root){
+    const note=root.querySelector('[data-availability]')
+    if(note) import('../service.js').then(async ({service})=>{
+      try{
+        const r=await service('readiness')
+        if(!r.ok) throw Error()
+        const status=await r.json()
+        note.textContent=status.ready?'Sealed service available':'Sealed launches are offline'
+      }catch{note.textContent='Launch service status unavailable'}
+    })
+    return mountOcean(root)
+  }, title: t('title.home') }
 }

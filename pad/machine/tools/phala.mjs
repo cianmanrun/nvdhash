@@ -6,7 +6,7 @@ import { unbase58 } from '../client/wire.js'
 import { createCompose, platformPins, renderPhala, updateCompose, verifyCompose } from './compose-hash.mjs'
 
 const api = 'https://cloud-api.phala.com/api/v1', version = '2026-12-25'
-const envFile = process.platform === 'win32' ? 'G:\\Build\\API密钥\\phala.env' : '/mnt/g/Build/API密钥/phala.env'
+const envFile = process.env.PHALA_CREDENTIAL_FILE || '.cache/phala.env'
 const fields = {
   whoami:[], sizes:[], create:['repo','name','os','node','memory','out'], status:['id'],
   update:['repo','name','id','app','memory','from','out'],
@@ -282,6 +282,9 @@ export async function run(args,io) {
 
 if (import.meta.main) {
   try {
+    if (process.argv.includes('--live') && ['create','update'].includes(process.argv[2]) &&
+        process.argv[process.argv.indexOf('--repo')+1]!=='154.213.180.100/tensum-cpu')
+      throw new Failure('Use the reviewed Tensum release repository.')
     const io={read:readFile,save:writeFile,confirm:approve,tty:process.stdin.isTTY && process.stderr.isTTY}
     console.log(JSON.stringify(await run(process.argv.slice(2),io)))
   } catch (err) {

@@ -283,7 +283,7 @@ export function pad(env={},deps={}) {
   }
   let stopping
   return {
-    origins:pins.map(m=>m.address),
+    pins,origins:pins.map(m=>m.address),
     get ca() { return official?.snapshot()?.ca ?? null },
     async route(req,res,url=new URL(req.url,'http://localhost')) {
       if (!url.pathname.startsWith('/api/') && !url.pathname.startsWith('/m/')) return false

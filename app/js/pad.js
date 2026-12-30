@@ -37,12 +37,11 @@ function modelItem(m) {
   if (!m || !mintOK(m.mint)) return null
   if (+m.solUsd > 0) S.sol = +m.solUsd
   const image = cfg.draft ? /^img\/[\w/-]+\.(?:webp|png|jpg)$/.test(m.image) : m.image === '/api/image/' + m.mint
-  return 'image' in m ? { ...m, image: image ? m.image : null } : m
+  return 'image' in m ? { ...m, image: image ? (cfg.pages?cfg.lab:'')+m.image : null } : m
 }
 export async function models(fallback = []) {
-  if (cfg.pages) return fallback
   const initial = token
-  const d = await json(cfg.draft ? 'data/models.json' : '/api/models')
+  const d = await json(cfg.pages ? cfg.lab+'/lab-api/catalog' : cfg.draft ? 'data/models.json' : '/api/models')
   if (initial === token) applyOfficial(d)
   if (d?.solUsd) S.sol = +d.solUsd
   return d?.items?.map(modelItem).filter(Boolean) || fallback
@@ -98,6 +97,18 @@ export async function candles(mint, tf) {
 }
 
 export function live(mint, onItems, reset) {
+  if (cfg.pages && !mint && reset) {
+    let busy=false
+    const refresh=async()=>{
+      if(document.hidden || busy || !navigator.onLine) return
+      busy=true
+      try{await reset()}finally{busy=false}
+    }
+    const timer=setInterval(refresh,15000)
+    document.addEventListener('visibilitychange',refresh)
+    window.addEventListener('online',refresh)
+    return ()=>{clearInterval(timer);document.removeEventListener('visibilitychange',refresh);window.removeEventListener('online',refresh)}
+  }
   if (cfg.draft || cfg.pages) return () => {}
   const source = new EventSource('/api/live' + (mint ? '?a=' + mint : ''))
   // 打开连接后补上读快照期间的空档，重连也需要补读。
