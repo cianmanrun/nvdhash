@@ -59,7 +59,7 @@ export async function verifyPin(pin, { base, signal, client } = {}) {
 }
 
 export async function verifyMachine({ base, signal, client, model, items, machineClass: selected } = {}) {
-  items ??= (await api('machines', { base, signal })).items
+  items ??= (await api(model ? 'machines' : 'machines?purpose=launch', { base, signal })).items
   const original = model?.card?.machine ?? model?.machine
   selected ??= items.some(m => machineClass(m) === 'cpu') ? 'cpu' : 'gpu'
   const choices = items.filter(m => model

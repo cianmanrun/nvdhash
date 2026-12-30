@@ -20,7 +20,7 @@ export async function describe(el, machines, listed=false) {
     el.textContent='Could not check the launch service. You can still inspect files locally.'
     return
   }
-  el.innerHTML = (machines ? 'Check a GGUF file locally and export its parameter count. Sealed launches require a verified node.' :
+  el.innerHTML = (machines ? 'Issuance is paused. You can save a launch file and return later. No wallet or payment needed.' :
     'No model coins are listed here yet. Sealed launches are offline.') + ' ' + link('/lab','Try the hosted AI Lab')
 }
 export function exportJSON(name,data) {
