@@ -1,0 +1,28 @@
+name: Verify Tensum CPU boot reference
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Recompute dstack 0.6.9 measurements from the official OS and pinned source
+        working-directory: pad/machine
+        run: |
+          set -eu
+          mkdir -p .cache/dstack
+          curl --retry 3 -fsSL https://codeload.github.com/Dstack-TEE/dstack/tar.gz/refs/tags/v0.6.9 -o .cache/dstack/dstack.tar.gz
+          curl --retry 3 -fsSL https://github.com/Dstack-TEE/dstack/releases/download/os-v0.6.9/dstack-0.6.9.tar.gz -o .cache/os-v0.6.9.tar.gz
+          command -v protoc || (sudo apt-get update -qq && sudo apt-get install -y protobuf-compiler)
+          bash tools/boot-reference.sh tools/fixtures/tensum-vm.json > .cache/tdx-reference.json
+          jq -e '.profile.cpu_count==4 and .profile.memory_size==8589934592' .cache/tdx-reference.json
+          sha256sum .cache/tdx-reference.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: tensum-tdx-reference
+          path: pad/machine/.cache/tdx-reference.json
+          retention-days: 14
