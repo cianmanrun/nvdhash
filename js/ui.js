@@ -9,8 +9,7 @@ export const save = (k, v) => { try { localStorage.setItem(k, v) } catch {} }
 export const load = get
 
 const q = new URLSearchParams(location.search)
-export const S = { lang: cfg.draft ? q.get('lang') || get('selora.lang') || 'en' : 'en', priv: q.has('private'), markets: null, by: new Map() }
-if (!copy[S.lang]) S.lang = 'en'
+export const S = { lang: 'en', priv: q.has('private'), markets: null, by: new Map() }
 // 系统关了动画：停换页和滚动视差这类大幅移动，漂浮、眨眼留着。网址带 ?motion 可以强制全开
 if (q.has('motion')) save('selora.motion', '1')
 S.calm = matchMedia('(prefers-reduced-motion: reduce)').matches && !q.has('motion') && !get('selora.motion')
