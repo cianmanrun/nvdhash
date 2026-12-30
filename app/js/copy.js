@@ -1,7 +1,7 @@
 // 全站的字都在这里。同一样东西只用一个叫法：encrypted balance 加密余额、owner view 本人视角、chain view 链上视角、relayer 代发方
 export const copy = {
   en: {
-    nav: { creator: 'Creator', market: 'Market', launch: 'Launch', ask: 'Ask', trade: 'Trade', orders: 'Orders', balance: 'Balance', docs: 'Docs', search: 'Search', connect: 'Connect wallet', menu: 'Menu', lang: '中文' },
+    nav: { creator: 'Creator', market: 'Market', launch: 'Launch', ask: 'Ask', trade: 'Trade', orders: 'Orders', balance: 'Balance', docs: 'Docs', search: 'Search', connect: 'Connect wallet', menu: 'Menu' },
     view: { owner: 'Creator view', chain: 'Public view', hidden: 'Not recorded on chain' },
     title: { model: '{s} · Selora', creator: 'Creator · Selora', models: 'Market · Selora', launch: 'Launch · Selora', ask: 'Ask · Selora', home: 'Selora · Launchpad for AI models with sealed weights', trade: '{s} · Selora', orders: 'Orders · Selora', balance: 'Balance · Selora', docs: 'Docs · Selora' },
     hero: { h: 'Private trading on Solana', p: 'Deposits become an encrypted balance. Orders execute from the Selora program, and the chain records the trade without the trader.', buy: 'Buy', wallet: 'Wallet', after: 'Balance after', amount: 'Amount', go: 'Review order' },
@@ -142,148 +142,7 @@ export const copy = {
     foot: { p: 'A launchpad for models with sealed weights', contract: 'Selora program', source: 'View on Solscan', ca: 'Mint address', nf: 'This page does not exist.', home: 'Return to the home page' },
     ago: { s: '{n}s', m: '{n}m', h: '{n}h', d: '{n}d' },
   },
-  zh: {
-    nav: { creator: '创作者', market: '市场', launch: '发行', ask: '提问', trade: '交易', orders: '订单', balance: '余额', docs: '文档', search: '搜索', connect: '连接钱包', menu: '菜单', lang: 'EN' },
-    view: { owner: '创作者视角', chain: '公开视角', hidden: '链上没有记录' },
-    title: { model: '{s} · Selora', creator: '创作者 · Selora', models: '市场 · Selora', launch: '发行 · Selora', ask: '提问 · Selora', home: 'Selora · 权重封存的 AI 模型发行平台', trade: '{s} · Selora', orders: '订单 · Selora', balance: '余额 · Selora', docs: '文档 · Selora' },
-    hero: { h: 'Solana 上的隐私交易', p: '存入的资金成为加密余额。订单由 Selora 程序执行，链上记录成交，不记录交易者。', buy: '买入', wallet: '钱包', after: '成交后余额', amount: '数量', go: '核对订单' },
-    record: {
-      h: '一笔订单，两份记录', p: 'Solana 上显示的买方是 Selora 程序。钱包地址、剩余余额和两笔订单之间的关联，只有持有密钥的本人可以读取。',
-      cols: ['字段', '本人', 'Solana'],
-      rows: [['买方', '7xKq…9fRd', 'Selora 程序'], ['代币', '{s}', '{s}'], ['支付数量', '2.00 SOL', '2.00 SOL'], ['成交后余额', '2.80 SOL', '0x51c0…e27b', '承诺'], ['历史订单', '14 笔', '无关联记录']],
-      note: '存入和取出是公开的。短时间内存入又取出相同数量，两笔可以被对应起来。',
-    },
-    line: {
-      h: '一句话下单', p: '句子在本机解析。离开浏览器的只有订单条款和证明。',
-      eg: ['{a} 跌到 {l} 市值买 2 SOL', '{a} 涨到 {h} 市值卖一半', '买 0.5 SOL {b}，24 小时内有效'],
-      tags: { side: '方向', amount: '数量', token: '代币', trigger: '触发条件', expiry: '有效期' }, go: '核对订单', label: '订单句子',
-      miss: { side: '需要指定买入或卖出。', amount: '需要指定数量。', token: '需要指定代币。', trigger: '需要指定触发的市值或价格。' },
-      bad: { ambiguous: '有 {n} 个代币符合这个名字，请选择：', zero_amount: '数量必须大于零。', too_long: '句子超过 280 个字符。', unknown_token: '没有符合这个名字的代币。', type_conflict: '订单类型与触发条件不符。限价单在低于现价时买入，或在高于现价时卖出。', direction_conflict: '触发方向与当前价格矛盾。', multiple_tokens: '一笔订单只能指定一个代币。', multiple_amounts: '一笔订单只能指定一个数量。', ambiguous_trigger: '需要说明触发条件是市值还是价格。', invalid_trigger: '触发数值无效。', unknown_word: '句子里有未能识别的部分。', other: '无法解析这条订单。' },
-    },
-    ask: {
-      h: '不需要账号的隐私 AI', p: '问题在浏览器里加密，只在经过认证的硬件里解密。费用从加密余额支付，不指向任何钱包或个人。',
-      ph: '输入问题', send: '发送', stop: '停止', model: '模型', rate: '每百万 token 输入 ${a}，输出 ${b}', server: '服务器视角', wire: '密文，{n} 字节',
-      eg: ['检查一份劳动合同里的异常条款', '解释一份血液检查的结果', '{a} 市值跌到 {l} 时买入 1 SOL'],
-      credit: '会话额度', free: '每日额度', spent: '已用', none: '没有打开的会话', open: '打开会话', add: '增加额度', close: '关闭并退款', closed: '没用完的额度已经回到加密余额。', claim: '领取每日额度', claimP: '锁定的 $SELORA 余额可以领取。领取时证明锁仓存在，不说明是哪一份。',
-      pay: { h: '打开 AI 会话', p: '这笔金额从加密余额转入 Solana 上的计费器。会话关闭时，没用完的部分回到加密余额。' },
-      hw: { h: '硬件认证', run: '核对', wait: '核对中', ok: '已核对', bad: '未通过', y: '有效', n: '无效', na: '无法核对', p: '认证报告由这个浏览器直接索取并核对，不经过 Selora 的服务器。', vmNote: '这台机器是由 Selora 运营的机密虚拟机，证明中不包含机器软件的度量值。', k: { nonce: '本浏览器生成的随机数', chip: '处理器签名链', debug: '调试模式已关闭', key: '加密钥匙与报告绑定', boot: '启动度量值', gpu: 'GPU 认证', code: '软件度量值' } },
-      steps: { search_token: '搜索代币', token_market: '行情', token_candles: '价格历史', token_trades: '最近成交', inspect_token: '持仓、权限和流动性', my_positions: '加密余额，在本机读取', propose_order: '订单条款' }, order: '拟定的订单',
-      err: { ATTESTATION: '硬件认证无效，问题没有发出。', CREDIT: '会话额度已用完。', OVERCHARGE: '服务器要求的金额超过记录的用量，会话已停止。', AI_UNAVAILABLE: '模型暂时不可用。', STREAM: '连接中断。会话已关闭，没用完的额度已退回。', SESSION: '会话已过期，请重新打开。', STEP_LIMIT: '这次提问需要的查询超过八次，已停止。', RATE_LIMIT: '请求过多，请一分钟后再发送。', other: '这次提问没有完成。' },
-    },
-    pad: {
-      h: '发行你的第一个模型币', p: '模型在 Selora 上线时权重保持封存，代币总量等于参数个数。它返回的每个回答都由运行它的机器签名。',
-      cta: { launch: '发行', trade: '立即交易' }, labs: '开源权重',
-      file: '权重', params: '参数个数', supply: '代币总量', select: '选择文件', local: '文件只在这台设备上读取，这一步不上传任何内容。',
-      err: { FORMAT: '这个文件不是有效的 GGUF 模型。', VERSION: '不支持这个 GGUF 版本。', other: '文件无法读取。' },
-      steps: { h: '从模型文件到市场', p: '一次发行需要一个模型文件和一个钱包。', list: [
-        ['封存', '浏览器核对机器的硬件证明，再把模型文件加密给它。文件只在机器内部解密。', 'TDX'],
-        ['计数', '机器数出参数个数，计算权重指纹，并把两者签进出生证。', '1 : 1'],
-        ['发行', '创作者铸造代币，总量等于参数个数。代币在以 SOL 计价的联合曲线上开盘。', 'SOL'],
-        ['运行', '机器载入模型，通过公开接口提供服务。每个回答附带签名回执。', '签名'],
-      ] },
-      rule: { h: '参数个数就是总量', p: ['一枚代币对应一个参数。参数个数是模型文件里全部张量的元素个数之和。', '量化只改变每个元素的大小，不改变个数。任何人拿到同一个文件，都会数出同一个数。'], cols: ['公开模型', '参数个数', '代币总量'], rows: [['SmolLM2 1.7B', '1,711,376,384', '1,711,376,384'], ['Qwen3 0.6B', '596,049,920', '596,049,920']], note: '数字读自各模型公开的 GGUF 文件。' },
-      record: { h: '市场公开，权重封存', p: '权重留在创作者手里和机器内部。参数个数、权重指纹和每个回答都公开，并且可以核对。', cols: ['字段', '创作者', '公开'],
-        rows: [['权重', '模型文件', '不公开'], ['参数个数', '从文件数出', '由机器签名'], ['权重指纹', '可由文件复现', '记录在 Solana'], ['代币总量', '等于参数个数', '可在 Solana 核对'], ['回答', '由机器生成', '附带签名回执']],
-        note: '创作者可以随时公开模型结构、训练数据或权重。机器不公开其中任何一项。' },
-      cert: { h: '出生证和硬件证明', p: ['机器为每个模型签一份出生证。发行交易把它写入备注，任何人都可以把参数个数和代币总量对照。', '机器的签名密钥绑定在 Intel TDX 报告里。浏览器先核对报告，再发送模型文件。'], a: '出生证', b: '发行备注',
-        chain: [['Intel 根公钥', '签署处理器证书链'], ['TDX 报告', '带有机器软件的度量值'], ['机器密钥', '在经过度量的机器内部派生'], ['出生证和回执', '由机器密钥签名']] },
-      board: { h: '市场', p: '每个代币的总量等于对应模型的参数个数。', cols: ['模型', '参数个数', '市值', '24 小时', '24 小时成交额', '曲线', '机器'], grad: '已毕业', empty: '还没有模型发行。', none: '没有符合搜索的模型。', find: '按名称、符号或代币地址搜索',
-        sort: { mcap: '市值', new: '最新', volume: '24 小时成交额', params: '参数个数', curve: '最接近毕业' }, show: { all: '全部', curve: '联合曲线', grad: '已毕业' } },
-      test: { h: '评测对所有人开放', p: 'Selora 不运行基准测试，也不发布分数。每个模型通过 OpenAI 兼容接口回答，每个回答由生成它的机器签名。任何一方发布的评测结果都可以对照模型的权重指纹核对。',
-        rows: [['接口', 'OpenAI 兼容'], ['回执', 'Ed25519，由机器签名'], ['硬件', 'Intel TDX，在浏览器内核对'], ['Selora 发布的分数', '无']], more: '评测和回执' },
-      end: { h: '协议文档', go: '阅读文档' },
-    },
-    launch: {
-      machine: '机器', machineHint: '机器类别决定硬件和证明覆盖的范围。',
-      cls: {
-        cpu: { t: 'CPU · Intel TDX', d: '机器运行经过度量的镜像。证明覆盖处理器和机器软件，运营方没有登录权限。' },
-        gpu: { t: 'NVIDIA H100 · Intel TDX', d: '机器是由 Selora 运营的机密虚拟机。证明覆盖处理器、启动度量和 GPU，不覆盖机器软件，运营方拥有管理员权限。' }
-      },
-      onlineGpu: '在线 GPU 机器', gpuName: 'NVIDIA H100',
-      h: '发行模型', p: '模型文件在这个浏览器里加密，再发给经过硬件证明的机器。参数个数决定代币总量。',
-      s1: '模型文件', s2: '代币信息', s4: '作者和链接', s5: '创作者首买', sum: '发行摘要', drop: '选择或拖入 GGUF 文件', fileHint: 'GGUF 格式，不超过 4 GB', change: '换一个文件', size: '文件大小',
-      fixed: '名称、符号和总量在发行后不能修改。', name: '名称', symbol: '符号', image: '图片', choose: '选择 PNG、JPEG 或 WebP', imageHint: '方形图片，不超过 4 MB', about: '说明', aboutPh: '创作者自愿公开的信息', optional: '选填',
-      linksHint: '选填。链接用于标明模型的作者，并写入代币元数据。', hf: 'Hugging Face', gh: 'GitHub', x: 'X', site: '官网',
-      ph: { name: '例如 Selora X', symbol: '例如 SELX', hf: 'https://huggingface.co/author', gh: 'https://github.com/author', x: 'https://x.com/project', site: 'https://' }, max: { name: '最多 32 个 UTF-8 字节', symbol: '最多 10 个字母或数字' },
-      buyHint: '选填。首买在发行交易内执行，先于其他任何订单。', amount: '数量', noBuy: '无', decimals: '小数位', quote: '计价资产', cost: '账户租金和网络费', online: '在线机器', prepay: '预付机器时间', prepayV: '{gb} GB × {d} 天', total: '发行时合计', resume: '这个钱包有一次没有完成的发行。', resumeGo: '继续发行', resumeWsol: '为首买预留的 wSOL 须留在钱包里，直到发行完成。', costChanged: '发行费用有变化，新的合计已显示在上方。', pendingError: '未完成的发行读取失败。',
-      go: '加密并上传', connect: '连接钱包', risk: '模型代币不代表对模型、权重或创作者的任何权利。价格可能归零。',
-      err: { file: '请选择 GGUF 模型文件。', name: '请输入名称。', symbol: '符号为 2 到 10 个字母或数字。', image: '请选择图片。', big: '图片超过 4 MB。', hf: 'Hugging Face 链接须以 https://huggingface.co/ 开头。', gh: 'GitHub 链接须以 https://github.com/ 开头。', x: 'X 链接须以 https://x.com/ 开头。', site: '官网链接须以 https:// 开头。', buy: '请输入以 SOL 计的首买数量。', machine: '没有在线的机器，文件没有发出。' },
-    },
-    lobby: { official: 'Selora 官方代币', trending: '热门', all: '全部模型', grid: '卡片视图', list: '列表视图', paramsN: '{n} 个参数', copyCa: '复制代币地址', copied: '已复制' },
-    model: {
-      back: '市场', bonding: '联合曲线', graduated: '已毕业', price: '代币价格', mcap: '市值', vol: '24 小时成交额', liq: '流动性', params: '参数个数',
-      chart: '图表', byPrice: '价格', byMcap: '市值', noChart: '这个代币没有价格历史。', busyChart: '价格历史暂时不可用。',
-      swap: '兑换', selling: '卖出', buying: '买入', balance: '余额', flip: '切换方向', max: '最大', slip: '滑点上限', custom: '自定义', min: '最少收到', impact: '价格影响', fee: '交易手续费', route: '路径', routeCurve: '联合曲线', routePool: 'Meteora DAMM v2 池',
-      buy: '买入 {s}', sell: '卖出 {s}', connect: '连接钱包', sign: '请在钱包中确认', sending: '正在提交交易', done: '订单已确认。', view: '查看交易',
-      err: { amount: '请输入数量。', low: '数量超过钱包余额。', slip: '价格变动超出滑点上限，没有扣款。', rejected: '钱包拒绝了请求。', failed: '交易失败，没有扣款。', quote: '报价暂时不可用。' }, errMore: { timeout: '交易没有在规定时间内确认，状态可在 Solscan 查看。', balance: '钱包余额读取失败。', slippageInput: '滑点上限须在 0.1% 到 50% 之间。', onchainFailed: '交易在 Solana 上执行失败，网络费已扣除。', onchainSlip: '价格变动超出滑点上限，交易执行失败，网络费已扣除。' }, matchUnknown: '总量核对结果暂不可用。', copyCommitment: '复制权重指纹', copyMachine: '复制机器公钥', copyEndpoint: '复制接口地址', holdersPartial: '列表只包含持币最多的账户。',
-      curve: '联合曲线进度', raised: '已募集 {a} / {b} SOL', gradNote: '毕业时流动性已迁入 Meteora DAMM v2 池。', migrate: { h: '等待迁移', p: '联合曲线已经完成。流动性迁入 Meteora DAMM v2 池之后恢复交易。任何钱包都可以执行迁移。', cost: '网络费和账户费用', go: '执行迁移', busy: '正在提交迁移', done: '流动性已迁移，交易已恢复。', taken: '迁移已由另一个钱包执行。', err: '迁移失败，没有扣款。' },
-      holders: '持币排行', trades: '成交', info: '信息', holderCols: ['排名', '持币地址', '数量', '占比', '价值'], tradeCols: ['时间', '方向', 'SOL', '数量', '价格', '交易者'], noHolders: '没有持币数据。', noTrades: '还没有成交记录。', pool: '流动性池', curveAcct: '联合曲线账户',
-      about: '说明', links: '链接', creator: '创作者', launched: '发行时间', launchTx: '发行交易', supply: '代币总量', decimals: '小数位', mint: '代币地址', authorities: '增发和冻结权限', revoked: '已放弃',
-      cert: '模型', commitment: '权重指纹', machine: '机器公钥', signed: '出生证签发时间', match: '总量等于参数个数', versions: '版本', version: '第 {n} 版', verify: '核对硬件证明', verifying: '正在核对 TDX 报告', verified: '硬件证明已核对', unverified: '硬件证明无法核对。', offline: '模型当前离线。', endpoint: '接口地址', calls: '24 小时请求数', machines: '机器', budget: '算力账余额', budgetIn: '累计收入', ledgerMore: { reversal: '冲正', trading: '交易手续费', credit: '入账' }, budgetOut: '机器时间支出', ledger: '算力账流水', ledgerCols: ['时间', '项目', '金额', '交易'], ledgerKinds: { prepay: '发行预付', migration: '毕业费', topup: '充值', api: 'API 收入', machine: '机器时间' }, noLedger: '还没有流水。',
-      ask: '向模型提问', askPh: '输入提示词', send: '发送', receipt: '回执已核对', receiptBad: '回执无效，这个回答不能归属于这个模型。', askErr: '模型没有返回回答。', limit: '已达到请求上限。',
-      missing: '这个地址没有模型。', backAll: '查看全部模型', ext: { solscan: 'Solscan', dex: 'DexScreener', gecko: 'GeckoTerminal' },
-    },
-    flow: { h: '正在发行', steps: { verify: '核对机器', upload: '加密并上传模型文件', card: '数参数并签发出生证', prepare: '准备发行交易', sign: '在钱包中确认', confirm: '等待 Solana 确认' }, uploadPct: '已上传 {n}%', resume: '继续上传', cancel: '取消', done: '模型已上线。', open: '打开模型页面', keep: '发行确认前须保持本页打开。',
-      err: { expired: '这笔交易在确认前已过期，没有执行，也没有扣款。请重试当前这一笔。', unknown: '暂时无法核实这笔交易的状态。请勿重新发行或另签一笔，重试会先检查原来的签名。', attest: '机器的硬件证明无法核对，文件没有发出。', upload: '上传中断，没有创建代币。', size: '文件超过机器的大小上限。', load: '机器无法载入这个模型，没有创建代币。', exists: '这个模型已经发行过。', balance: '钱包余额不足以支付发行费用。', rejected: '钱包拒绝了请求，没有创建代币。', confirm: '交易没有得到确认。钱包的历史记录会显示它是否已经提交。', other: '发行无法完成。' } }, flowMore: { leave: '发行正在进行，离开本页会中止上传。', retrySecond: '重试第二笔交易', partial: '第一笔交易已确认，第二笔没有确认，代币没有创建。第二笔交易可以重试。', duplicateUpload: '机器已经存有这个模型，它的链上状态无法确定。', card: '机器返回的出生证无法核对，没有创建代币。', storage: '这个浏览器无法保存上传进度，上传中断后须从头开始。', nameLong: '名称超过 32 个字节。', symbolLong: '符号超过 10 个字节。', about: '说明超出长度上限，或含有控制字符。' },
-    fees: { trading: '曲线和池子上的交易手续费', protocol: 'Meteora 协议份额', creator: '创作者份额', platform: 'Selora 份额', migration: '毕业费', migrationV: '募集到的 SOL 的 {n}%，记入这个模型的算力账', prepay: '发行时预付的机器时间', prepayV: '每 GB 每天 {n} SOL，{d} 天', cost: '发行时的账户租金和网络费', costV: '约 {n} SOL' },
-    admin: { hidden: '已屏蔽', h: '平台后台', p: '待迁移的代币、平台收入和算力账。', denied: '这个页面只对平台钱包开放。', connect: '连接钱包', migrations: '待迁移', noMigrations: '没有等待迁移的代币。', run: '执行迁移', revenue: '可领取的收入', noRevenue: '没有可领取的收入。', curveFees: '曲线手续费', poolFees: '池子手续费', gradFee: '毕业费', total: '合计', claimAll: '全部领取', claiming: '正在领取第 {a} 笔，共 {b} 笔', claimed: '收入已领取。', ledger: '算力账', ledgerCols: ['模型', '累计收入', '机器时间', '余额', '平台垫付'], advance: '平台垫付' },
-    creator: { h: '创作者后台', p: '当前钱包发行的模型。', connect: '连接钱包', cols: ['模型', '参数个数', '市值', '创作者手续费', '24 小时请求数', ''], claim: '领取', claimed: '手续费已领取。', newVersion: '上传新版本', versionNote: '新版本的参数个数必须等于代币总量。', versionBad: '这个文件的参数个数和代币总量不一致。', empty: '这个钱包还没有发行模型。', launch: '发行模型' }, creatorMore: { loadError: '列表读取失败。', claimError: '手续费领取失败。', claimEmpty: '没有可领取的手续费。', versionH: '正在登记新版本', versionPrepare: '准备版本记录', versionDone: '新版本已登记。', versionLeave: '上传正在进行，离开本页会中止上传。' },
-    markets: { h: '市场', p: '以 SOL 计价的 Solana 代币。', sort: { volume: '成交额', mcap: '市值', gain: '24 小时涨跌', new: '最新' }, cols: ['代币', '市值', '价格', '1 小时', '24 小时', '24 小时成交额', '流动性', '场所'], curve: '曲线', pair: 'PumpSwap', more: '全部 {n} 个代币', less: '前 12 个', empty: '行情暂不可用，最近一次请求 pump.fun 没有返回代币。' },
-    settle: {
-      h: '原子结算', p: '成交和新余额在同一笔交易里完成。任何一步失败，全部回滚。',
-      steps: [
-        ['证明', '浏览器证明本人拥有一份加密余额，且不指明是哪一份。证明在本机生成。', '4.3 秒'],
-        ['作废号', '程序验证证明并记录作废号。已记录作废号的余额不能再次使用。', '104 位'],
-        ['成交', '程序在代币的 SOL 池子里买卖。实得低于最低数量时，整笔交易回滚。', '原子执行'],
-        ['承诺', '程序按实际到账数量生成新的加密余额。', '116 KB'],
-      ],
-    },
-    crypto: {
-      h: '不使用椭圆曲线', p: '证明、承诺和余额加密只依赖哈希函数和对称加密。余额的归属由一把 256 位随机密钥决定，与钱包的 Ed25519 私钥无关。',
-      rows: [['证明系统', 'STARK 加 FRI，透明设置'], ['哈希函数', 'Keccak-256、Poseidon2'], ['有限域', 'Goldilocks 三次扩域'], ['余额加密', 'AES-256-GCM'], ['代发回执', 'ML-DSA-65'], ['可证明安全性', '104 位']],
-      more: '证明参数和限制',
-    },
-    end: { h: '用加密余额交易', go: '打开交易台' },
-    trade: {
-      mcap: '市值', price: '价格', vol: '24 小时成交额', liq: '流动性', venue: '场所', age: '创建', curve: '联合曲线', pair: 'PumpSwap', change: '24 小时 {n}',
-      recent: '最近成交', cols: ['时间', '方向', 'SOL', '数量', '价格', '交易者'], selora: 'Selora 程序', noTrades: '最近 24 小时没有成交记录。', loading: '正在从 Solana 读取成交', busyChart: '价格历史暂时无法读取。', busyTrades: '成交记录暂时无法读取。',
-      about: '代币', ca: '代币地址', pool: '流动性池', site: '官网', x: 'X 账号', peers: '同名代币', peersV: '共 {n} 个', first: '最早', top: '市值最大', none: '未提供', tax: '代币税', noChart: '这个代币没有价格历史。', trig: '触发', chart: '市值走势', copy: '复制地址', copied: '已复制',
-      missing: '没有这个地址的市场。', back: '查看全部市场',
-    },
-    ticket: {
-      buy: '买入', sell: '卖出', type: { market: '市价', limit: '限价', stop: '止损' }, amount: '数量', avail: '可用', trigger: '触发市值', expiry: '有效期', exp: { 3600: '1 小时', 86400: '24 小时', 604800: '7 天', 2592000: '30 天' },
-      expected: '预计到账', min: '最低到账', impact: '价格影响', fee: '协议手续费', relay: '代发和网络费', slip: '滑点上限', review: '核对订单', connect: '连接钱包', deposit: '存入 SOL', sentence: '用一句话输入订单', max: '全部',
-      err: { amount: '请输入数量。', low: '数量超过加密余额。', trigger: '请输入触发市值。', limitBuy: '限价买入的触发市值须低于当前市值。', limitSell: '限价卖出的触发市值须高于当前市值。', stopBuy: '止损买入的触发市值须高于当前市值。', stopSell: '止损卖出的触发市值须低于当前市值。' },
-      drag: '拖动图上的横线可以设置触发市值。',
-    },
-    review: {
-      h: '核对订单', settled: '订单已成交', placed: '订单已提交', order: '订单', cond: '条件', at: '市价', when: { lte: '市值不高于 {v}', gte: '市值不低于 {v}' }, expires: '{v}后到期', onchain: '记录在 Solana', offchain: '只有本人可读', confirm: '确认订单', cancel: '取消', close: '关闭', view: '查看交易', orders: '查看订单', retry: '重试', merge: '合并余额',
-      stage: { witness: '准备见证数据', prove: '在本机生成证明', submit: '提交给代发方', settle: '在 Solana 结算', hold: '向代发方登记订单' },
-      chain: { buyer: '买方', token: '代币', paid: '支付数量', sold: '卖出数量', nf: '作废号' }, own: { wallet: '钱包', after: '成交后余额', link: '历史订单' },
-      hold: '为这笔订单提供资金的那部分余额会被占用，直到成交或撤销。',
-      note: '证明与以上条款绑定。代发方不能更改代币、数量或最低到账。',
-    },
-    wallet: { h: '连接钱包', p: '钱包用于签署模型上传和发行交易，并接收创作者手续费。', detected: '已检测到', install: '安装', disconnect: '断开连接', copy: '复制地址', open: '在 Solscan 查看', rejected: '钱包拒绝了连接请求。' },
-    orders: {
-      h: '订单', p: '未成交订单连同证明由代发方保管。代发方只能按订单写明的条款执行。', open: '未成交', done: '历史', cols: ['订单', '条件', '距离', '有效期', ''], hist: ['订单', '到账', '状态', '时间', '交易'], cancel: '撤销订单', cancelled: '已撤销', settled: '已成交', expired: '已过期', none: '没有未成交订单。', noneH: '没有历史订单。', connect: '连接钱包后显示订单。Solana 上没有订单归属的记录。', now: '当前 {v}',
-      chainP: 'Solana 逐笔记录结算。没有任何字段把一行和另一行关联起来。', chainCols: ['交易', '程序', '成交', '作废号', '时间'],
-    },
-    balance: {
-      h: '加密余额', total: '总价值', deposit: '存入', withdraw: '取出', cols: ['资产', '数量', '价值', '24 小时'], empty: '没有余额。首次存入会生成第一份加密余额。', connect: '连接钱包以打开加密余额。', trade: '交易',
-      phrase: '恢复词', phraseP: '凭 24 个单词可以在任何设备上从 Solana 事件恢复全部余额。Selora 不保存副本。', reveal: '显示恢复词', hide: '隐藏恢复词', restore: '用恢复词恢复', copyP: '复制恢复词', restoreP: '按顺序输入 24 个单词。', restoreGo: '恢复余额', restoreBad: '恢复词无效，请检查顺序和拼写。', restored: '余额已恢复。',
-      act: '记录', actCols: ['类型', '数量', '可见性', '时间'], kinds: { deposit: '存入', withdraw: '取出', buy: '买入', sell: '卖出' }, vis: { public: '钱包有记录', private: '钱包无记录' },
-      chainH: 'Solana 保存的内容', chainP: '每产生一份余额，程序保存一个承诺，所有用户的承诺在同一棵树里。承诺不透露拥有者，也不透露数量。', leaf: '叶子', commit: '承诺',
-    },
-    backup: { h: '备份恢复词', p: '这 24 个单词是在其他设备上恢复这份余额的唯一方式。Selora 不保存副本，也无法补发。', next: '继续', h2: '确认恢复词', p2: '按所示位置输入单词。', word: '第 {n} 个', bad: '有单词与恢复词不符。', ok: '确认' },
-    move: {
-      dep: '存入 SOL', wd: '取出', amount: '数量', wallet: '钱包余额', avail: '可用', to: '收款地址', toPh: 'Solana 地址', asset: '资产', cap: '每个地址的存入上限', recv: '实际到账', go: { dep: '存入', wd: '取出' }, done: { dep: '存入已确认', wd: '取出已确认' }, warnDep: '存入交易会记录这个钱包和这笔数量。', warnWd: '取出会记录收款地址和数量。与近期存入相同的数量可以被对应起来。', suggest: '收款地址宜与存入钱包没有任何往来。',
-      err: { cap: '数量超过 {v} SOL 的存入上限。', low: '数量超过可用余额。', to: '请输入有效的 Solana 地址。', amount: '请输入数量。', curve: '这个代币毕业后才能取出。联合曲线阶段 pump.fun 禁止转账。' },
-    },
-    err: { REJECTED: '钱包拒绝了请求。', NETWORK: '钱包没有连接到 Solana。', WALLET: '钱包账户已切换，请重新连接。', BUSY: '这个账户有另一个操作正在进行。', STORAGE: '这个浏览器不允许加密的本机存储，无法打开余额。', BACKUP: '首次存入之前需要备份恢复词。', SYNC: '余额与 Solana 的状态不一致，同步完成前不显示。', BALANCE: '数量超过加密余额。', MERGE: '这个数量分布在两份以上的余额里，需要先合并。', QUOTE: '这笔订单暂时没有报价。', PROOF: '本机生成证明失败。', TIMEOUT: 'Solana 尚未确认这笔交易，确认后余额会更新。', RPC_UNAVAILABLE: 'Solana 没有响应，正在核对订单状态。', RELAY_OFF: '代发方不在线。取出可以由钱包直接提交。', RELAY_LOW: '代发方暂时不能接单。', GAS_HIGH: 'Solana 的 gas 价格超过代发方上限。', RATE_LIMIT: '请求过于频繁，请在一分钟后重新提交。', EXPIRED: '订单在成交前已过期。', MINIMUM: '实得低于最低到账，订单没有执行。', TRIGGER: '触发条件尚未满足。', ALREADY_SPENT: '这份余额已被另一笔订单使用。', CAP: '存入超过当前上限。', INVALID_AMOUNT: '数量低于最低存入数量。', PAUSED: '新的存入已暂停，订单和取出不受影响。', LOCKED_TOKEN: '这个代币毕业后才能取出。', NOT_HELD: '这笔订单已不在挂单状态。', AMOUNT: '请输入有效的数量。', ADDRESS: '请输入有效的 Solana 地址。', CLOSED: '存入和下单未开放。', OTHER: '交易没有完成，余额没有变化。' },
-    search: { ph: '代币名称、符号或程序地址', none: '没有符合“{q}”的代币。', top: '24 小时成交额最高' },
-    foot: { p: '权重封存的模型发行平台', contract: 'Selora 程序', source: '已在 Solscan 验证', ca: '代币程序', nf: '页面不存在。', home: '回到首页' },
-    ago: { s: '{n} 秒', m: '{n} 分钟', h: '{n} 小时', d: '{n} 天' },
-  },
+
 }
 
 // 自动迁移的状态和后台告警（2026-12-30 加）。合并进上面的文案表，键名不变。
@@ -318,36 +177,7 @@ const more41 = {
       }
     }
   },
-  "zh": {
-    "model": {
-      "migrate": {
-        "automatic": "自动迁移中",
-        "paused": "联合曲线已完成。流动性迁入 Meteora DAMM v2 池后，交易将自动恢复。"
-      }
-    },
-    "admin": {
-      "migration": {
-        "automatic": "自动迁移",
-        "payer": "迁移代付钱包",
-        "balance": "可用余额",
-        "shortfall": "迁移代付余额不足，还需补充",
-        "poolShortfall": "本池缺口",
-        "cost": "交易花费",
-        "pending": "等待处理",
-        "sending": "已提交",
-        "retrying": "等待自动重试",
-        "insufficient": "余额不足，迁移暂停",
-        "migrated": "已迁入 DAMM v2",
-        "confirmed": "已确认",
-        "failed": "失败",
-        "expired": "已过期",
-        "DISABLED": "自动迁移未启用。",
-        "PAYER_UNAVAILABLE": "迁移代付钱包不可用。",
-        "RPC_UNAVAILABLE": "暂时无法读取迁移数据。",
-        "SESSION_EXPIRED": "后台会话已过期，请重新登录以更新迁移数据。"
-      }
-    }
-  }
+
 }
 const merge = (a, b) => { for (const [k, v] of Object.entries(b)) a[k] = v && typeof v === 'object' && a[k] && typeof a[k] === 'object' ? merge(a[k], v) : v; return a }
 merge(copy, more41)
