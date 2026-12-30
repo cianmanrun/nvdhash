@@ -9,7 +9,7 @@ const registry = { register: (...L) => { L.forEach((w) => seen.add(w)); return (
 addEventListener('wallet-standard:register-wallet', (e) => typeof e.detail === 'function' && e.detail(registry))
 dispatchEvent(new CustomEvent('wallet-standard:app-ready', { detail: registry }))
 export function wallets() {
-  const E = [...seen].filter((w) => w.chains?.some((c) => c.startsWith('solana:')) && w.features?.['standard:connect']), icon = (w) => /^data:image\/(png|jpeg|webp|svg\+xml)[;,]/.test(w.icon || '') ? w.icon : ''
+  const E = [...seen].filter((w) => w.chains?.includes('solana:mainnet') && w.features?.['standard:connect']), icon = (w) => /^data:image\/(png|jpeg|webp|svg\+xml)[;,]/.test(w.icon || '') ? w.icon : ''
   const L = known.map(([name, url]) => { const w = E.find((x) => x.name.toLowerCase() === name.toLowerCase()); return { name, url, icon: `img/brands/${name.toLowerCase()}.png`, provider: w, found: !!w } })
   for (const w of E) if (!L.some((x) => x.provider === w)) L.push({ name: w.name, icon: icon(w), provider: w, found: true })
   return L.sort((a, b) => b.found - a.found)

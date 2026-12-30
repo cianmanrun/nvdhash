@@ -4,7 +4,7 @@ import { openWallet } from '../order.js'
 import { inspect } from '../gguf.js'
 import { describe, exportJSON } from '../service.js'
 import { pick, machines, COST } from '../pad.js'
-import { machineClass } from '../flow/core.js'
+import { machineClass, metadata } from '../flow/core.js'
 import { flowMore, openFlow, previewFlow, summary, watchPending } from '../flow/launch.js'
 import { feeRows, fees } from '../fees.js'
 import { count, bytes } from './home.js'
@@ -36,6 +36,7 @@ export default async function () {
   const url = ([k, logo]) => `<label class="fld"><span>${logo ? `<img src="img/${logo === 'x' ? 'x' : 'brands/' + logo}.png" alt="">` : ''}${t(L + k)}</span><input name="${k}" type="url" maxlength="120" placeholder="${t(L + 'ph.' + k)}" value="${esc(form[k])}"></label>`
   const html = `<div class="create"><header><h1>${t(L + 'h')}</h1><p class="sub">${t(L + 'p')}</p></header>
 <p class="service-note" data-service>Checking the launch network…</p>
+<div class="import-row"><button type="button" class="ghost" data-import>Load launch file</button><input type="file" accept=".json" hidden data-json><span role="status" data-note></span></div>
 <div data-pending aria-live="polite"></div>
 <form autocomplete="off" novalidate><div class="ccol">
   <section class="card"><h2>${t(L + 's1')}</h2><p class="hint">${t('pad.local')}</p>
@@ -64,7 +65,7 @@ export default async function () {
   ${main ? `<details><summary>${esc(main[1])} · ${esc(main[2])}</summary><dl class="kv">${others.map(([, label, value]) =>
     `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl></details>` : ''}
   ${gpu && !mixed ? `<p class="hint">${t(L + 'cls.gpu.d')}</p>` : ''}
-  <p class="err" data-err role="alert"></p><button class="buy" data-go3></button><p class="hint">${t(L + 'risk')}</p></aside>
+  <p class="err" data-err role="alert"></p><button class="buy" data-go3></button><p class="hint" data-local role="status">${M.length ? t(L + 'risk') : 'Save your launch settings and artwork locally. No weights will be uploaded and no tokens will be minted.'}</p></aside>
 </form></div>`
 
   function mount(r) {
@@ -73,6 +74,36 @@ export default async function () {
     const save = $('[data-export]', r)
     save.onclick = () => {
       if (pick.info) exportJSON('tensum-inspection', { type: 'tensum.local-inspection.v1', ...pick.info, params: String(pick.info.params), supply: String(pick.info.params), launched: false })
+    }
+    const note = $('[data-note]', r), input = $('[data-json]', r)
+    $('[data-import]', r).onclick = () => input.click()
+    input.onchange = async () => {
+      const x = input.files[0]
+      input.value = ''
+      if (!x) return
+      try {
+        if (x.size > 6 * 1024 * 1024) throw Error()
+        const d = JSON.parse(await x.text())
+        if (d.type !== 'tensum.launch-file.v1' || d.launched !== false || !/^\d{1,16}$/.test(d.params) ||
+            !['image/png','image/jpeg','image/webp'].includes(d.mime)) throw Error()
+        const raw = Uint8Array.from(atob(d.image), c => c.charCodeAt(0))
+        const image = new File([raw], 'artwork', { type:d.mime })
+        if (!raw.length || raw.length > 4 << 20) throw Error()
+        const loaded = { name:d.name, symbol:d.symbol, about:d.about, buy:d.initialBuySol, image }
+        for (const [k] of LINKS) loaded[k] = d.links[k]
+        if (fields.some(k => typeof loaded[k] !== 'string' || loaded[k].length > 2000) ||
+            fieldError(loaded) || !/^(0|[1-9]\d{0,10})(\.\d{1,9})?$/.test(loaded.buy)) throw Error()
+        const bitmap = await createImageBitmap(image)
+        bitmap.close()
+        if (!r.isConnected) return
+        for (const k of fields) F[k].value = loaded[k]
+        Object.assign(form, loaded)
+        pick.file = pick.info = null
+        fileSeq++
+        err.textContent = e1.textContent = ''
+        note.textContent = 'Loaded. Select the GGUF file again to recalculate its supply. Expected parameters: ' + d.params
+        show()
+      } catch { note.textContent = 'Invalid launch file. Select a JSON file saved by Tensum.' }
     }
     const card = summary(r, M), pending = watchPending(r), submit = $('[data-go3]', r)
     // 提交时会重读名单，仍只允许使用填表时显示的类别。
@@ -87,7 +118,7 @@ export default async function () {
       if (url) URL.revokeObjectURL(url); url = form.image && URL.createObjectURL(form.image); $$('[data-im]', r).forEach((e) => e.style.backgroundImage = url ? `url(${url})` : '')
       submit.textContent = t(resuming ? 'flow.resume' : L + (cfg.draft || A.on ? 'go' : 'connect'))
       save.hidden = !info
-      if (!M.length) { submit.disabled = true; submit.textContent = 'Waiting for a verified node' }
+      if (!M.length) submit.textContent = 'Save launch file'
       card.update(info, form.buy.replace(/^\./, '0.'), file?.size)
     }
     const restore = async () => {
@@ -142,7 +173,7 @@ export default async function () {
     $('.chips', r).onclick = (e) => { const b = e.target.closest('[data-buy]'); if (b) { F.buy.value = form.buy = b.dataset.buy; show() } }
     f.onsubmit = async (e) => {
       e.preventDefault()
-      if (submit.disabled || !M.length) return
+      if (submit.disabled) return
       if (!pick.info) return err.textContent = t('launch.err.file')
       const invalid = fieldError(form)
       if (invalid) return err.textContent = invalid
@@ -157,6 +188,22 @@ export default async function () {
       const bad = !form.image ? 'image' : link ? link[0] :
         buy && !/^(0|[1-9]\d{0,10})(\.\d{1,9})?$/.test(buy) ? 'buy' : ''
       if (bad) return err.textContent = t(L + 'err.' + bad)
+      if (Number(buy) >= 85) return err.textContent = 'The initial purchase must be below 85 SOL.'
+      if (!M.length) {
+        const current = revision, params = String(pick.info.params), mime = form.image.type
+        submit.disabled = true
+        try {
+          const bitmap = await createImageBitmap(form.image)
+          bitmap.close()
+          const details = await metadata({ ...form, buy })
+          if (revision !== current || !r.isConnected) return
+          exportJSON('tensum-launch', {type:'tensum.launch-file.v1', launched:false, ...details, mime, params})
+          note.textContent = 'Saved artwork and settings. No weights, transaction or wallet details included.'
+          $('[data-local]', r).textContent = 'Launch file saved. No tokens were minted.'
+        } catch { err.textContent = 'Unable to read the artwork. Choose another image.' }
+        finally { submit.disabled = false }
+        return
+      }
       if (!cfg.draft && !A.on) return openWallet(() => { if (f.isConnected && A.on) f.requestSubmit() })
       if (!cfg.draft && fees.prepay && cfg.platform && A.address === cfg.platform)
         return err.textContent = 'Prepayment requires a creator wallet distinct from the platform wallet.'

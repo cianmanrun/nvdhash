@@ -5,6 +5,7 @@ node_modules/
 .env*
 !.env.example
 *.pem
+pad/launch/fixtures/*.so
 *.gguf
 *.sqlite*
 *.key

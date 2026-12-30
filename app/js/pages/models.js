@@ -21,7 +21,7 @@ let sort = 'mcap', show = 'all', q = ''
 function officialTile(m, trending) {
   if (!m) return ''
   const cap = m.marketCapUsd == null && m.marketCapSol == null ? '—' : marketValue(m.marketCapUsd, m.marketCapSol)
-  const content = `<img class="coin" src="img/official.png?v=prod1" alt=""><span class="tile-id"><b>$${esc(m.symbol)}</b><span title="${esc(m.name)}">${esc(m.name)}</span></span><small>${t('lobby.official')}</small><span class="tile-value"><span><small>${t('model.mcap')}</small><b>${cap}</b></span></span>${trending ? '' : `<span class="tile-stage">${esc(m.venue)}</span>`}`
+  const content = `<img class="coin" src="img/official.png?v=prod2" alt=""><span class="tile-id"><b>$${esc(m.symbol)}</b><span title="${esc(m.name)}">${esc(m.name)}</span></span><small>${t('lobby.official')}</small><span class="tile-value"><span><small>${t('model.mcap')}</small><b>${cap}</b></span></span>${trending ? '' : `<span class="tile-stage">${esc(m.venue)}</span>`}`
   return `<article class="card tile" data-official data-mint="${esc(m.mint)}"><a href="https://pump.fun/coin/${encodeURIComponent(m.mint)}" target="_blank" rel="noopener noreferrer">${content}</a>${trending ? '' : copyButton(m.mint)}</article>`
 }
 

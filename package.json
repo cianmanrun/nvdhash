@@ -1,5 +1,5 @@
 {
-  "name": "selora",
+  "name": "tensum",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -8,7 +8,9 @@
   },
   "scripts": {
     "start": "node server/index.mjs",
-    "test": "node --test --test-concurrency=2 \"pad/server/test/*.test.mjs\" \"pad/machine/test/*.test.mjs\" \"app-test/*.test.mjs\"",
+    "programs": "node scripts/programs.mjs",
+    "fixtures": "node scripts/fixtures.mjs",
+    "test": "node --test --test-concurrency=1 \"pad/server/test/*.test.mjs\" \"pad/machine/test/*.test.mjs\" \"app-test/*.test.mjs\"",
     "build": "node scripts/build.mjs",
     "bootstrap": "npm ci --prefix server && npm ci --prefix pad/launch"
   },

@@ -105,7 +105,7 @@ async function proofFor(file, session, record, signal) {
     sum: hex(await sha(hashes)), accepted: record.accepted }
 }
 
-async function metadata(form) {
+export async function metadata(form) {
   const { name, symbol, about, buy, image } = form
   let encoded = image
   if (typeof image !== 'string') {

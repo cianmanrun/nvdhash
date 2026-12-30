@@ -18,10 +18,11 @@ export const terms = (o, m) => `${t('ticket.' + o.side)} ${o.side === 'buy' ? so
 export const expiry = (s) => t('ticket.exp')[s]
 
 export function openWallet(then) {
-  const d = dialog(`<div class="dl"><header><h2>${t('wallet.h')}</h2><button class="x" data-close aria-label="${t('review.close')}"></button></header><p class="soft">${t('wallet.p')}</p>
-  <ul class="wl">${wallets().map((w, i) => `<li><button data-w="${i}"><img src="${esc(w.icon)}" alt=""><b>${esc(w.name)}</b><span class="${w.found ? 'on' : ''}">${t(w.found ? 'wallet.detected' : 'wallet.install')}</span></button></li>`).join('')}</ul><p class="err" role="alert"></p></div>`, 'narrow')
   const L = wallets()
+  const d = dialog(`<div class="dl"><header><h2>${t('wallet.h')}</h2><button class="x" data-close aria-label="${t('review.close')}"></button></header><p class="soft">${t('wallet.p')}</p>
+  <ul class="wl">${L.map((w, i) => `<li><button data-w="${i}"><img src="${esc(w.icon)}" alt=""><b>${esc(w.name)}</b><span class="${w.found ? 'on' : ''}">${t(w.found ? 'wallet.detected' : 'wallet.install')}</span></button></li>`).join('')}</ul><p class="err" role="alert"></p></div>`, 'narrow')
   $$('[data-w]', d).forEach((b) => b.onclick = async () => {
+    if (d.dataset.busy) return
     const w = L[b.dataset.w]; if (!w.found) return void window.open(w.url, '_blank', 'noopener')
     b.classList.add('wait'); d.dataset.busy = 1
     try { await connect(w); delete d.dataset.busy; shut(d); then?.() } catch (e) { delete d.dataset.busy; b.classList.remove('wait'); $('.err', d).textContent = e?.code === 4001 || e?.code === 'REJECTED' ? t('wallet.rejected') : why(e) }
