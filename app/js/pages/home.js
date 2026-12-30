@@ -29,7 +29,7 @@ export default async function () {
 <div class="ocean" aria-hidden="true"><canvas></canvas></div>
 <div class="voyage-rail"></div>
 <section class="landing">
-  <div class="sea-sr" aria-hidden="true">SELORA</div>
+  <div class="sea-sr" aria-hidden="true">TENSUM</div>
   <div class="fleet">${LABS.map(([k, n], i) => `<div class="cargo" tabindex="0" style="--i:${i}">
     <div class="block"><i><img src="img/labs/${k}.png" alt="${n}"></i><i></i><i></i><i></i><i></i><i></i></div>
     <span>${n} · ${t(P + 'labs')}</span></div>`).join('')}</div>
@@ -44,8 +44,8 @@ export default async function () {
   <table><thead><tr>${t(P + 'record.cols').map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${t(P + 'record.rows').map(([k, a, c]) => `<tr><th>${k}</th><td>${pv(esc(a))}</td><td>${esc(c)}</td></tr>`).join('')}</tbody></table>
   <p class="note">${t(P + 'record.note')}</p></div></section>
 <section class="chapter proof"><div><h2>${t(P + 'cert.h')}</h2>${t(P + 'cert.p').map((x) => `<p>${x}</p>`).join('')}</div>
-  <div><h3>${t(P + 'cert.a')}</h3>${code('{"v":1,"commitment":"<merkle root, 32 bytes>","params":"1711376384","owner":"<creator wallet>","machine":"<machine key>","at":<unix time>}')}<h3>${t(P + 'cert.b')}</h3>${code('selora:1:<commitment>:<params>:<machine>:<signature>:<at>')}
-  ${code('s2:<base64(commitment, machine, signature, params_u48le, at_u32le)>[:<prepaid GB>]')}
+  <div><h3>${t(P + 'cert.a')}</h3>${code('{"v":1,"commitment":"<merkle root, 32 bytes>","params":"1711376384","owner":"<creator wallet>","machine":"<machine key>","at":<unix time>}')}<h3>${t(P + 'cert.b')}</h3>${code('s2:<base64(commitment, machine, signature, params_u48le, at_u32le)>[:<prepaid GB>]')}
+  <details class="memo-history"><summary>Legacy memo format</summary>${code('selora:1:<commitment>:<params>:<machine>:<signature>:<at>')}</details>
   <h3>${t('launch.cls.cpu.t')}</h3>
   <ol class="chain">${t(P + 'cert.chain').map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>
   <h3>${t('launch.cls.gpu.t')}</h3><p class="note">${t('launch.cls.gpu.d')}</p></div></section>

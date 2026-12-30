@@ -15,7 +15,7 @@ const output = (name, data, indent) => writeFileSync(new URL('../app/data/' + na
 
 // 名称、符号、参数、公开仓库、上线小时、曲线进度或毕业后美元市值、24 小时美元成交额与涨幅
 const catalog = [
-  [genesis.name, genesis.symbol, genesis.params, '', 720, 184000, 96000, 12.4],
+  ['Tensum X 1.0', 'TNSX', genesis.params, '', 720, 184000, 96000, 12.4],
   ['Granite 4.0 1B', 'GRAN', '1631750144', 'ibm-granite/granite-4.0-1b', 221, 0.74, 28400, -6.1],
   ['OLMo 2 1B', 'OLMO', '1484916736', 'allenai/OLMo-2-0425-1B', 74, 0.41, 9100, 3.2],
   ['Qwen3 0.6B', 'QWEN', '751632384', 'Qwen/Qwen3-0.6B', 38, 0.19, 31200, 48],
@@ -179,7 +179,7 @@ function sample([name, symbol, params, repo, hours, target, volume24hUsd, change
   const holders = owners(mint, creator, +params, graduated, fraction, rand)
   trades(mint, bars, holders, rand)
   const computeAccount = compute(mint, params, created, graduated, !!endpoint, 1 + Math.floor(rand() * 8))
-  const links = repo ? { huggingface: 'https://huggingface.co/' + repo } : { x: 'https://x.com/OnSelora' }
+  const links = repo ? { huggingface: 'https://huggingface.co/' + repo } : {}
   return {
     mint, address: mint, name, symbol, image, params, commitment, creator, createdAt: new Date(created * 1000).toISOString(),
     about: '', twitter: links.x || '', website: '', links, launchTx, card, versions, priceSol: priceUsd / solUsd,

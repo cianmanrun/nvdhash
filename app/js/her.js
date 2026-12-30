@@ -110,7 +110,7 @@ export function alive(box, extra = []) {
   if (!box) return () => {}
   let dead = false; movers = extra; seen = true
   const put = () => { if (dead || !g) return; host = box; box.append(cv); size(); way = pos = S.priv ? 1 : 0; prog = 1; draw(performance.now()); box.classList.add('gl') }
-  if (g && L.t) put(); else (ready ||= init()).then(put).catch((e) => { ready = Promise.reject(e); ready.catch(() => {}); e && console.warn('Selora artwork falls back to still images.', e.message || '') })
+  if (g && L.t) put(); else (ready ||= init()).then(put).catch((e) => { ready = Promise.reject(e); ready.catch(() => {}); e && console.warn('Tensum artwork falls back to still images.', e.message || '') })
   io.disconnect(); io.observe(box.closest('section, .vault') || box); wake()
   return () => { dead = true; if (host === box) host = null; movers = [] }
 }

@@ -135,7 +135,7 @@ body #nav.nav .mark{
 [data-page=home] .foot{position:relative;background:var(--ink);--soft:#ffe4c3;color:var(--bone);--line:#fff2e248}
 [data-page=home] .foot a:hover{color:#ff8953}
 [data-page=home] .foot img{filter:invert(1)}
-.foot .big{font:800 18.6vw/1 var(--d);height:.87em;letter-spacing:-.06em}
+.foot .big{font:800 17.45vw/1 var(--d);height:.87em;letter-spacing:-.06em}
 
 /* Secondary pages */
 .lobby h2,.model-page h2,.machine-ask h3,.create .card h2{font-family:Onest,sans-serif}
@@ -235,4 +235,19 @@ body #nav.nav .mark{
 @media(max-aspect-ratio:92/100) and (min-aspect-ratio:67/100){
  .cargo:nth-child(2),.cargo:nth-child(6){--y:30%}
  .cargo:nth-child(4),.cargo:nth-child(7){--y:38%}
+}
+
+
+body #nav.nav .mark{display:inline-flex;align-items:center;gap:.43em;flex-shrink:0}
+#nav .mark img{width:clamp(33px,2.65vw,52px);height:auto;border-radius:24%}
+#nav .xl[aria-disabled],.foot .xl[aria-disabled]{opacity:.72}
+.memo-history{margin:-.45em 0 1.4em}
+.memo-history summary{cursor:pointer;color:var(--soft);font-size:.92em}
+@media(max-width:560px){
+  #nav .mark img{width:29px}
+}
+@media(max-width:389px){
+  body #nav.nav .mark{gap:4px;font-size:13px}
+  #nav .mark img{width:24px}
+  #nav .r{gap:4px}
 }
