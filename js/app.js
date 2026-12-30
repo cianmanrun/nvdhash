@@ -51,7 +51,8 @@ export async function go(p, { push = true, keep = false } = {}) {
   if(cfg.pages && (p==='/launch'||p==='/creator') && navigator.onLine){
     try{
       const {service}=await import('./service.js')
-      const response=await service('readiness',{signal:AbortSignal.timeout(3000)})
+      // Allow the full readiness probe (4 s upstream plus TLS and network time).
+      const response=await service('readiness')
       if(response.ok && (await response.json()).ready===true && ticket===seq)
         return location.assign(cfg.lab+p)
     }catch{}
