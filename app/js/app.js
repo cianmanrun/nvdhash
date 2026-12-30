@@ -96,7 +96,7 @@ document.addEventListener('click', (e) => {
 addEventListener('popstate', () => go(here(), { push: false }))
 document.addEventListener('account', () => { const b = $('[data-wallet]'); if (b) { b.textContent = A.on ? short(A.address) : t('nav.connect'); b.classList.toggle('at', !!A.on) } })
 
-if (cfg.liveCA || (!cfg.pages && !cfg.hotCA && !cfg.draft)) watchOfficial()
+if (cfg.liveCA || (!cfg.pages && !cfg.hotCA && !cfg.draft)) watchOfficial(watchCA)
 else if (!cfg.draft) watchCA(setCA)
 resume(); foot(); await go(here(), { push: false })
 document.documentElement.classList.add('ready')

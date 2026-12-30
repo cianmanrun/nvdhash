@@ -40,20 +40,35 @@ function applyOfficial(data) {
   token={...m,name:'Tensum',symbol:'TENSUM'}
   document.dispatchEvent(new Event('official'))
 }
-export function watchOfficial(){
+export function watchOfficial(legacy){
   if(cfg.draft)return
   const base=(cfg.lab||'')+'/lab-api/official'
-  const refresh=async()=>{if(!document.hidden && navigator.onLine)applyOfficial(await json(base))}
-  let source, fallback
+  let source, fallback, legacyStarted=false, epoch=0
+  const refresh=async()=>{
+    if(document.hidden || !navigator.onLine)return
+    const data=await json(base)
+    applyOfficial(data)
+    if(cfg.pages && version<0 && !legacyStarted && legacy){
+      legacyStarted=true
+      legacy(mint=>{if(version<0)setCA(mint)})
+    }
+    return data
+  }
   function stop(){
+    epoch++
     source?.close()
     source=null
     clearInterval(fallback)
   }
-  function listen(){
+  async function listen(){
     stop()
+    const turn=epoch
     if(document.hidden||!navigator.onLine)return
-    refresh()
+    if(cfg.pages){
+      await refresh()
+      if(turn!==epoch)return
+      if(version<0){fallback=setInterval(listen,30000);return}
+    }else refresh()
     if(window.EventSource) {
       source=new EventSource(base+'/live')
       source.addEventListener('official',event=>{
