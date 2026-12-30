@@ -1,4 +1,3 @@
-#nav.nav nav a[data-go="/lab"]{display:block}
 .caption small{display:block;margin-top:6px;font-weight:600;text-shadow:0 1px 3px #000}
 .tensor-check{margin:1rem 0;font-size:.94rem;overflow-wrap:anywhere}
 .tensor-check progress{width:100%;margin:10px 0;accent-color:var(--ring)}
