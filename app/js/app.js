@@ -11,8 +11,9 @@ import model from './pages/model.js'
 const launch = async () => (await import('./pages/launch.js')).default()
 const creator = async () => (await import('./pages/creator.js')).default()
 const admin = async () => (await import('./pages/admin.js')).default()
-const docs = async slug => (await import('./pages/docs.js')).default(slug)
+const docs = async slug => (await import('./pages/docs.js?v=en1')).default(slug)
 
+S.lang = 'en'
 const modelRoute = cfg.draft ? /^\/model\/([1-9A-HJ-NP-Za-km-z]{32,44}|d[1-9]\d?)$/ : /^\/model\/([1-9A-HJ-NP-Za-km-z]{32,44})$/
 const routes = [[/^\/$/, home, 'home'], [/^\/(?:market|models)$/, models, 'market'], [/^\/launch$/, launch, 'launch'], [modelRoute, model, 'market'], [/^\/creator$/, creator, 'creator'], [/^\/admin$/, admin, 'admin'], [/^\/docs(?:\/([\w-]+))?$/, docs, 'docs']]
 const here = () => cfg.draft ? new URLSearchParams(location.search).get('p') || cfg.start || '/' : location.pathname.replace(/(.)\/$/, '$1')
